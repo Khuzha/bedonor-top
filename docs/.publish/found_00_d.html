@@ -1,0 +1,857 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §5]).</em></p>
+<h2>5. Part D — Shared conventions</h2>
+<p>The conventions below are written once and cited by every PRD (<code>[00 §5.2]</code>). The inventory&#39;s working rules for the PRD phase require each of them: the sensitivity class of every outbound message, a channel matrix with an offline and low-literacy section in every DON PRD, degraded-connection and paper-fallback behaviour in every BCP PRD, legal references by article and links to the open decisions register.</p>
+<h3>5.1 Message sensitivity classes</h3>
+<p>Every message template carries exactly one sensitivity class (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009"><code>NTF-03</code></a>). The class decides what the message may say and which channels may carry its content. Deferral notices take their class from the confidentiality class of the deferral reason [01 §5.4].</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Definition</th>
+<th>Channels that may carry the content</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>public</code></td>
+<td>Content meant for anyone. It says nothing about the recipient and names no identifiable person beyond what is already public.</td>
+<td>Every channel: regional Telegram channels (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905"><code>NTF-06</code></a>), bot, mini app and web, SMS, email, voice (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622962"><code>NTF-07</code></a>, V2), banners, posters and print</td>
+<td>An approved anonymised request posted to a regional channel; a centre closure or mobile-session notice; the Donor Week announcement; a change of need level</td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td>Content about the recipient or their own activity, with no health information about anyone. It may name the groups a request or appeal needs, never the recipient&#39;s own medical data.</td>
+<td>Bot (linked chat), mini app and web inbox, SMS (GSM-7 Latin variant), email, voice (V2); never a public channel; never a number marked foreign or dormant until it is re-verified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>)</td>
+<td>A one-time code; booking and intent confirmations and reminders; a request alert; &quot;approved&quot; to a requester; &quot;a donor cannot come&quot; and &quot;one donor could not donate today&quot; to a requester; a pledge credited; a badge earned; a document ready; an impact message (V1)</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>Content that states or implies the recipient&#39;s medical status, a medical decision about them or their results.</td>
+<td>The content only on authenticated surfaces (web and mini app status, health screen and inbox) behind login, PIN or a second factor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>); bot, SMS, email and voice carry only the neutral notice &quot;you have a new message&quot; with a deep link; in person at the desk or in the screening room</td>
+<td>A deferral notice for a class A or B reason; the &quot;eligible again&quot; message after a deferral (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201"><code>LCY-02</code></a>); new results released (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66399"><code>DPR-07</code></a>, V1); the follow-up of a reported reaction or illness (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819361"><code>ELG-04</code></a>, V1)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p><strong>Human contact only.</strong> Some content never travels in an automated message of any class: reactive, indeterminate or confirmed positive infection results, a blood-group discrepancy, class C deferral reasons and the reasons behind a look-back recall. Staff get a contact task; once staff have decided, the only automated message allowed is a <code>health</code>-class neutral &quot;please contact your centre&quot; [01 §8.3 N-01, N-02].</p>
+<table>
+<thead>
+<tr>
+<th>Deferral reason class [01 §5.4]</th>
+<th>Message class</th>
+<th>Bot, SMS, email and voice</th>
+<th>Authenticated view</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A Routine</td>
+<td><code>health</code></td>
+<td>Neutral notice with a deep link</td>
+<td>Reason in plain words and the end date</td>
+</tr>
+<tr>
+<td>B Confidential</td>
+<td><code>health</code></td>
+<td>Neutral notice with a deep link</td>
+<td>&quot;Deferred until DATE; your centre can explain&quot;</td>
+</tr>
+<tr>
+<td>C Restricted</td>
+<td>Human contact only</td>
+<td>Nothing until staff decide; then the neutral &quot;please contact your centre&quot;</td>
+<td>&quot;Please contact your centre&quot;, shown only after staff contact</td>
+</tr>
+</tbody></table>
+<p>Rules for every PRD:</p>
+<ul>
+<li><strong>MS-1 One class per template.</strong> Each outbound message is listed with its class in the PRD&#39;s message table (below); when in doubt the stricter class applies.</li>
+<li><strong>MS-2 Delivery type is a separate axis.</strong> Transactional messages (T) are always delivered and sit outside the contact budget; budgeted messages (B) count against the shared contact budget with their budget class: urgent request alerts, shortage appeals, recall or promotional (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>). Write side effects as in [02 §1.5]: Notify requester [personal, T]; Notify matched donors [personal, B].</li>
+<li><strong>MS-3 Third parties hear only neutral facts.</strong> Messages about a donor to anyone else (requester, invitees, host, organisation, hospital, another centre) are <code>personal</code> at most and use only the fixed neutral wordings ([02 R-12], [02 §4.2]).</li>
+<li><strong>MS-4 SMS stays clean.</strong> No health terms and no patient names; every SMS template has a GSM-7 Latin variant; Cyrillic only when the user chose it (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009"><code>NTF-03</code></a>, [01 §8.3 N-08], [03 §5]).</li>
+<li><strong>MS-5 Verified destinations only.</strong> <code>personal</code> and <code>health</code> messages go only to a verified, active number or linked chat. One-time codes and guest claim links are the exception: they go to the number being verified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447"><code>PRV-02</code></a>).</li>
+<li><strong>MS-6 Cascades win.</strong> Suspension, deletion and death cascades and the compassionate closure stop or override every message a feature would otherwise send ([02 R-9], <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434"><code>USR-09</code></a>).</li>
+<li><strong>MS-7 Wording.</strong> Non-emotive by default, in the recipient&#39;s language and script, with the official-handle footer on every bot message (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009"><code>NTF-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688178"><code>LOC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074"><code>BOT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>).</li>
+<li><strong>MS-8 The class is a floor.</strong> The recipient&#39;s channel preferences (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287"><code>NTF-02</code></a>), quiet hours and caps (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>) may restrict delivery further, never loosen it.</li>
+</ul>
+<p><strong>Message table template.</strong> Every PRD that sends messages includes this table; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009"><code>NTF-03</code></a> assigns the template keys.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Trigger</th>
+<th>Recipient</th>
+<th>Class</th>
+<th>T or B (budget class)</th>
+<th>Channels</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Request approved</td>
+<td><code>request: pending_moderation → active</code></td>
+<td>Requester</td>
+<td><code>personal</code></td>
+<td>T</td>
+<td>Bot, SMS fallback, inbox</td>
+<td>Expected next steps</td>
+</tr>
+<tr>
+<td>Request alert</td>
+<td>Fan-out on entry to <code>request.active</code></td>
+<td>Matched donors</td>
+<td><code>personal</code></td>
+<td>B (urgent request alerts)</td>
+<td>Bot, SMS fallback</td>
+<td>Groups needed, never the patient&#39;s identity</td>
+</tr>
+<tr>
+<td>Deferral notice</td>
+<td>Deferral recorded with a class B reason</td>
+<td>Donor</td>
+<td><code>health</code></td>
+<td>T</td>
+<td>Neutral notice by bot or SMS; content in web or mini app</td>
+<td>Wording from the deferral catalogue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557511"><code>RUL-03</code></a>)</td>
+</tr>
+</tbody></table>
+<h3>5.2 Channel matrix for DON PRDs</h3>
+<p>Every DON PRD includes a channel matrix that states, step by step, what works in each channel at the PRD&#39;s priority and later, followed by an offline and low-literacy section. The five columns are fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>What it is</th>
+<th>How the person is identified</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web</td>
+<td>The responsive web portal in a desktop or mobile browser</td>
+<td>Phone and one-time code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>) or the Telegram Login Widget (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210"><code>ACC-02</code></a>)</td>
+<td>The complete feature set; low-bandwidth mode from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557559"><code>PUB-06</code></a>)</td>
+</tr>
+<tr>
+<td>Telegram bot</td>
+<td>Chat with the official bot: messages, inline buttons and commands</td>
+<td>The linked chat (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074"><code>BOT-01</code></a>)</td>
+<td>Notifications and quick actions at MVP (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>); conversational flows from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66591"><code>BOT-05</code></a>)</td>
+</tr>
+<tr>
+<td>Telegram mini app</td>
+<td>The donor portal opened inside Telegram from a bot deep link</td>
+<td>Telegram launch data, without a separate login (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623122"><code>BOT-04</code></a>)</td>
+<td>At MVP the responsive web portal inside Telegram; parity and the inbox from V1</td>
+</tr>
+<tr>
+<td>SMS</td>
+<td>Text messages to the registered number</td>
+<td>None for outbound messages; inbound keywords such as STOP (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287"><code>NTF-02</code></a>)</td>
+<td>Fallback for messages and codes; keyword access and USSD from V2 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754129"><code>BOT-06</code></a>)</td>
+</tr>
+<tr>
+<td>Desk</td>
+<td>A centre&#39;s reception, screening room or mobile session, where staff act for the person</td>
+<td>Identity document, QR card, or name and date of birth (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>)</td>
+<td>Staff use BCP features; the person needs no phone</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Cell value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Complete</td>
+<td>The person can complete the step in this channel</td>
+</tr>
+<tr>
+<td>Partial</td>
+<td>A reduced version; the cell says what is missing (&quot;Partial: view only&quot;)</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>The step starts here and continues in another channel by deep link or QR code; the cell names the target (&quot;Handoff → mini app&quot;)</td>
+</tr>
+<tr>
+<td>Notify</td>
+<td>The channel carries only messages about the step, with deep links</td>
+</tr>
+<tr>
+<td>Assisted</td>
+<td>Staff complete the step for the person (desk column, or support by phone)</td>
+</tr>
+<tr>
+<td>None</td>
+<td>Not available; the notes say what the person does instead</td>
+</tr>
+</tbody></table>
+<p>A cell whose value changes in a later release lists each value with its release: &quot;Handoff → mini app; Complete from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>)&quot;. A value without a release holds from the PRD&#39;s own priority. The matrix always has rows for the entry points, the identification of the person and recovery when a step fails, besides one row per user step; the messages themselves sit in the message table of section 5.1.</p>
+<p>Example, for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058"><code>APT-07</code></a> (walk-in intent) at MVP:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Web</th>
+<th>Telegram bot</th>
+<th>Telegram mini app</th>
+<th>SMS</th>
+<th>Desk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entry: find a venue and its walk-in policy</td>
+<td>Complete</td>
+<td>Handoff → mini app; Complete from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>)</td>
+<td>Complete</td>
+<td>None</td>
+<td>Assisted (staff give the hours)</td>
+</tr>
+<tr>
+<td>Declare the intent (&quot;Kelaman&quot;)</td>
+<td>Complete</td>
+<td>Handoff → mini app; Complete from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>)</td>
+<td>Complete</td>
+<td>None; keywords from V2 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754129"><code>BOT-06</code></a>)</td>
+<td>Assisted (staff-created intent, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113"><code>SCH-03</code></a>)</td>
+</tr>
+<tr>
+<td>Reminders and one-tap confirmation</td>
+<td>Partial: inbox from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>)</td>
+<td>Complete (buttons, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>)</td>
+<td>Partial: inbox from V1</td>
+<td>Notify (reminder with a link)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Identification at check-in</td>
+<td>Complete (QR card)</td>
+<td>Partial: link to the card; card in chat from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>)</td>
+<td>Complete (QR card)</td>
+<td>None</td>
+<td>Assisted (lookup by PINFL, document, phone, or name and date of birth, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>)</td>
+</tr>
+<tr>
+<td>Cancel or change the date</td>
+<td>Complete</td>
+<td>Partial: reschedule from a reminder button (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>), cancel through the mini app</td>
+<td>Complete</td>
+<td>None</td>
+<td>Assisted</td>
+</tr>
+<tr>
+<td>Recovery: the intent is no longer valid</td>
+<td>Complete (current status shown, [02 R-4])</td>
+<td>Complete (&quot;this is no longer possible&quot; with the current status, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>)</td>
+<td>Complete</td>
+<td>Notify</td>
+<td>Assisted</td>
+</tr>
+</tbody></table>
+<p><strong>Offline and low-literacy section.</strong> After the matrix, every DON PRD answers these six questions for its feature:</p>
+<ul>
+<li><strong>OL-1 No connection.</strong> What the person can still show or do: the QR card is readable by the centre without a connection (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>); printed short codes and cards work at the desk.</li>
+<li><strong>OL-2 No smartphone.</strong> The desk path, a printed card, name and date of birth at the desk (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>), and proxy profiles from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a>).</li>
+<li><strong>OL-3 Shared phone.</strong> What a family member could see: message content follows section 5.1, and a PIN lock protects the app (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>).</li>
+<li><strong>OL-4 Low literacy.</strong> Plain-language variants (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557559"><code>PUB-06</code></a>, V1), one action per message, icons with words, help at the desk, and voice from V2 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622962"><code>NTF-07</code></a>).</li>
+<li><strong>OL-5 Language and script.</strong> Uzbek Latin, Uzbek Cyrillic and Russian at MVP, Karakalpak and donor English from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688178"><code>LOC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753873"><code>LOC-04</code></a>), SMS in GSM-7 Latin.</li>
+<li><strong>OL-6 Data cost and slow networks.</strong> What the feature loads and what it skips before the low-bandwidth mode arrives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557559"><code>PUB-06</code></a>, V1).</li>
+</ul>
+<h3>5.3 Degraded connection and paper fallback for BCP PRDs</h3>
+<p>Regional stations work on unstable connections and keep paper registers [03 §2], so every BCP PRD includes a section titled &quot;Degraded connection and paper fallback&quot;. It uses four connection states and one table.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+<th>Typical cause</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Online</td>
+<td>Normal operation</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Degraded</td>
+<td>Pages load slowly or partly; a save may time out</td>
+<td>Weak mobile data, an overloaded network</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>The device has no connection</td>
+<td>A network outage, a mobile session at a remote venue</td>
+</tr>
+<tr>
+<td>Platform unavailable</td>
+<td>Bedonor itself is down or in maintenance</td>
+<td>An incident or planned maintenance (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66863"><code>OPS-05</code></a>, V1)</td>
+</tr>
+</tbody></table>
+<p><strong>Required table.</strong> One row per step of the feature, with the columns Step, Degraded, Offline or platform unavailable, Paper fallback, and Back-entry and reconciliation, as in the example after the rules.</p>
+<p>Rules for every BCP PRD:</p>
+<ul>
+<li><strong>DP-1 Never fake a save.</strong> A change the platform has not confirmed is shown as &quot;not saved&quot;, with the paper route, and is never shown as done.</li>
+<li><strong>DP-2 Safety before speed.</strong> Blood is never collected without a recorded screening decision, on paper if necessary. When a donor&#39;s own-centre or cross-centre deferral status cannot be checked, the screen (or the paper questionnaire) shows &quot;deferral status unknown&quot; and the physician acknowledges it before collection: the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a> rule, applied to fixed sites in degraded mode (proposed).</li>
+<li><strong>DP-3 What works without a connection at MVP.</strong> The signed QR payload of the donor card (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>) and printed material. Recording without a connection exists only for mobile sessions from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a>) and in features whose PRD defines it; everything else falls back to paper.</li>
+<li><strong>DP-4 The staff bot is the second channel.</strong> When the desk computer is offline, the actions <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370"><code>ONB-06</code></a> supports (moderation, confirming a donation by QR code or PINFL, the need level) continue on mobile data as the same audited operations.</li>
+<li><strong>DP-5 Name the paper.</strong> For each step the PRD names the paper form: one of the Regulation 2556 records the centre keeps anyway (daily donor log, questionnaire, donor account card, journal of positive results and exclusions, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>) or a Bedonor printout. Printouts carry the minimum data and a watermark (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447"><code>PRV-02</code></a>) and are kept under the centre&#39;s records rules.</li>
+<li><strong>DP-6 Back-entry.</strong> Paper entries are entered later with the paper reference, the original date and time and the staff member who did the step, and are marked &quot;entered from paper&quot;. Back-entry is due before the site&#39;s close-out, which cannot lock while back-entry is pending (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>, proposed).</li>
+<li><strong>DP-7 Conflicts.</strong> Back-entered and offline records follow the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a> conflict rules: the same donor at two sites, a deferral applied centrally in the meantime, a duplicate PINFL, a donation recorded twice.</li>
+<li><strong>DP-8 Credits and messages wait.</strong> Ledger credits, pledge and case credits, recognition and donor messages follow only the confirmed online record ([02 R-8]).</li>
+<li><strong>DP-9 Time.</strong> Records keep the device time of the step in Asia/Tashkent and a recorded-offline or entered-from-paper flag ([02 R-5], [02 R-8]).</li>
+<li><strong>DP-10 Moderation does not wait for the centre.</strong> If a centre is offline, urgent requests still escalate on the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a> timers; the on-call moderator can act from the staff bot and the platform moderator remains the last step (<code>OD-06</code>).</li>
+</ul>
+<p>Example, for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a> (check-in) with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a> (recording):</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Degraded</th>
+<th>Offline or platform unavailable</th>
+<th>Paper fallback</th>
+<th>Back-entry and reconciliation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identify the donor</td>
+<td>Search may be slow; the QR card is read from its signed payload without a lookup</td>
+<td>The QR payload gives identity, group and its confirmation level; no history, intents or deferral status</td>
+<td>Daily donor log entry with the identity document details (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>)</td>
+<td>Check-in entered with the paper reference and original time; intents and pledges attached then</td>
+</tr>
+<tr>
+<td>Check the deferral status</td>
+<td>The last loaded status is shown with its time</td>
+<td>&quot;Deferral status unknown&quot;; the physician acknowledges before collection (DP-2)</td>
+<td>The physician notes the acknowledgement on the paper questionnaire</td>
+<td>A deferral applied in the meantime is shown to the physician at back-entry; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a> conflict rules</td>
+</tr>
+<tr>
+<td>Record the outcome and donation</td>
+<td>Shown as saved only when confirmed, otherwise &quot;not saved&quot;</td>
+<td>Not recorded in Bedonor at a fixed site at MVP; mobile sessions record offline from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a>)</td>
+<td>Daily donor log and the centre&#39;s collection record</td>
+<td>Entered before the close-out; credits and donor messages follow the online record (DP-8)</td>
+</tr>
+</tbody></table>
+<h3>5.4 Citing legal sources</h3>
+<p>PRDs cite Uzbek law in the style of <code>03-uzbekistan-context</code> §1: the short English name of the act with its number, then the article. The first mention in a PRD uses the full form; later mentions use the short form.</p>
+<table>
+<thead>
+<tr>
+<th>Act</th>
+<th>First mention in a PRD</th>
+<th>Later mentions</th>
+<th>Source code in <code>01-domain-rules</code> §1.1</th>
+<th>Typical PRD topics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Law on donation</td>
+<td>Law 402-II &quot;On donation of blood and its components&quot; (2002, last amended 30.12.2025)</td>
+<td>Law 402-II Art. 9; Law 402-II Arts. 17, 20</td>
+<td>UZ-LAW</td>
+<td>Voluntary, free and paid donation, minimum age, the annual cap, employer release, recruitment by NGOs, the Faxriy reward (Art. 21)</td>
+</tr>
+<tr>
+<td>Regulation 2556</td>
+<td>Ministry of Health Regulation 2556 (registered 15.01.2014, amended 2016 and 2022)</td>
+<td>Regulation 2556 Art. 17; Regulation 2556 Arts. 23-24; Regulation 2556 App. 2</td>
+<td>UZ-REG</td>
+<td>Thresholds, intervals, volumes, questionnaire, deferral lists, documents, records and registers</td>
+</tr>
+<tr>
+<td>Resolution 202</td>
+<td>Cabinet Resolution 202 (23.07.2014)</td>
+<td>Resolution 202 item 3</td>
+<td>UZ-RES202</td>
+<td>Faxriy donor thresholds, award and rights</td>
+</tr>
+<tr>
+<td>PP-348</td>
+<td>Presidential Resolution PP-348 (09.08.2022)</td>
+<td>PP-348 item 4</td>
+<td>UZ-PP348</td>
+<td>Meal allowance, regular-donor family entitlement, Donor Week, the &quot;your blood was used&quot; notice, non-cash rewards</td>
+</tr>
+<tr>
+<td>PP-19</td>
+<td>Presidential Resolution PP-19 (20.01.2026)</td>
+<td>PP-19</td>
+<td>UZ-PP19</td>
+<td>2030 targets, two-stage screening from 01.10.2026, electronic blood-products accounting from 01.03.2027</td>
+</tr>
+<tr>
+<td>Labor Code</td>
+<td>Labor Code ZRU-798 Art. 283</td>
+<td>Labor Code Art. 283</td>
+<td>UZ-LC</td>
+<td>Paid release on the examination and donation days, the extra rest day, public holidays (Art. 208), annual leave at a convenient time for Faxriy donors (Art. 228, [01 §12.2])</td>
+</tr>
+<tr>
+<td>Personal Data Law</td>
+<td>Personal Data Law ZRU-547 (2019)</td>
+<td>ZRU-547 Art. 25</td>
+<td>UZ-PDL</td>
+<td>Health data as special data, consent, minors, deletion and correction, transfer notices, data kept in-country</td>
+</tr>
+<tr>
+<td>Health Law</td>
+<td>Health Law 265-I Art. 45</td>
+<td>Health Law 265-I Art. 45</td>
+<td>UZ-HL</td>
+<td>Medical secrecy</td>
+</tr>
+<tr>
+<td>ZRU-1041</td>
+<td>ZRU-1041 (2025)</td>
+<td>ZRU-1041</td>
+<td>—</td>
+<td>Amendments to the Faxriy donor rules</td>
+</tr>
+</tbody></table>
+<p>Rules:</p>
+<ul>
+<li><strong>LC-1 Article, not &quot;the law&quot;.</strong> Every legal rule in a PRD names the act and the article, so that a legal change maps to a rule version and not to a rewrite (inventory working rule 4). &quot;Uzbek law requires&quot; without an article is not acceptable.</li>
+<li><strong>LC-2 Abbreviations.</strong> Art. and Arts. for articles; App. and Apps. for appendices; &quot;item&quot; for the items of a resolution (PP-348 item 4(в), Resolution 202 item 3¹, where <code>01-domain-rules</code> writes ¶); hyphens for ranges (Arts. 23-24) and commas for lists (Arts. 40, 42); sub-articles as numbered in the act (ZRU-547 Art. 27-1). Never &quot;Article&quot;, &quot;para.&quot; or &quot;§&quot;: the section sign is reserved for sections of the foundation documents.</li>
+<li><strong>LC-3 Amendments.</strong> Cite the act as amended. <code>01-domain-rules</code> §1.1 also lists the 2021 and 2026 amendments to Regulation 2556 (3313 of 2021; 3831, registered 06.05.2026 and published 07.05.2026) that the first-mention form above leaves out; the rule profile carries the version history (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>), the PRD does not.</li>
+<li><strong>LC-4 Values live elsewhere.</strong> A citation never carries the number it supports; the parameter does (section 5.5). Write &quot;the donor keeps average pay on the donation day (Labor Code ZRU-798 Art. 283; <code>benefit.paid_release_donation_day</code> [01 §13])&quot;, never the number of days.</li>
+<li><strong>LC-5 The act versus Bedonor&#39;s reading.</strong> When the PRD applies an interpretation, it says so and links the confirmation item: &quot;PP-348 says &#39;a year&#39;; Bedonor counts a rolling window (<code>recognition.regular_donor.window</code>, CNF-53)&quot;.</li>
+<li><strong>LC-6 Uncertain articles.</strong> An article number the sources do not confirm is marked (unverified) and linked to its confirmation item [01 §17] or its tag in <code>03-uzbekistan-context</code> §14.</li>
+<li><strong>LC-7 Foreign references.</strong> Russian, UK, US, EU and WHO sources appear only through the source codes of <code>01-domain-rules</code> §1.1 (for example RU-1166n) as reference values, never as the legal basis of an Uzbekistan rule.</li>
+<li><strong>LC-8 Data flows.</strong> Every data flow names its legal basis under ZRU-547 and its operator as <code>OD-14</code> assigns it.</li>
+</ul>
+<p>Known corrections. Where the inventory or the research differ from the primary texts read for <code>01-domain-rules</code>, PRDs write the corrected form; Part A of this document and <code>01-domain-rules</code> already use it.</p>
+<table>
+<thead>
+<tr>
+<th>Seen in</th>
+<th>Write instead</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Regulation 2556 paragraph 46&quot; for plasma-donor clearances (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819345"><code>RUL-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>; corrected in section 2.3 Periodic clearance)</td>
+<td>Regulation 2556 Arts. 30-33; Art. 46 is the plasma volume cap</td>
+<td>[01 §1.7]</td>
+</tr>
+<tr>
+<td>&quot;Regulation 2556 para. 40&quot; with an unverified mapping (research; corrected in section 2.3 Donor guvohnomasi)</td>
+<td>Regulation 2556 Art. 40 for the Donor guvohnomasi; Art. 42 for the deferred-attendance document</td>
+<td>[01 §1.6], [03 §1]</td>
+</tr>
+<tr>
+<td>&quot;para.&quot; and &quot;Article&quot; for Regulation 2556 (the inventory and the research; corrected in section 2)</td>
+<td>Regulation 2556 Art. 17, Art. 42</td>
+<td>[03 §1]</td>
+</tr>
+<tr>
+<td>&quot;Labour Code&quot; (earlier drafts of <code>01-domain-rules</code>; corrected in [01 §1.1])</td>
+<td>Labor Code ZRU-798, the act&#39;s English title as <code>03-uzbekistan-context</code> writes it</td>
+<td>[03 §1]</td>
+</tr>
+<tr>
+<td>&quot;National Donor Centre&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721313"><code>DEF-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623266"><code>DEF-09</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>; the research)</td>
+<td>Unified Donor Centre, the body named in Regulation 2556 Arts. 13 and 41</td>
+<td>[01 §1.6], section 2.7</td>
+</tr>
+<tr>
+<td>&quot;reserve&quot; and &quot;replacement&quot; as legal donor categories</td>
+<td>Practice tags only; the current text has free and paid (active) donors by basis</td>
+<td>[01 §1.7], CNF-05</td>
+</tr>
+<tr>
+<td>A Faxriy reward expressed in minimum wages (Russian translation of Resolution 202)</td>
+<td>15 BRV, as <code>recognition.faxriy.reward_brv_multiple</code></td>
+<td>[01 §1.7], [01 §12.2]</td>
+</tr>
+</tbody></table>
+<p>Example: &quot;On the examination day and the donation day the donor is released from work with average pay and then has paid rest (Labor Code ZRU-798 Art. 283; Law 402-II Art. 20; <code>benefit.extra_rest_days_per_donation</code> [01 §13]); the employer certificate states both dates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>).&quot; The sentence names no number of days: the parameters hold them.</p>
+<h3>5.5 Referencing open decisions, parameters and lifecycle states</h3>
+<p>A PRD points to the foundation documents instead of restating them. It never invents an <code>OD-</code> row, a parameter, a state or a transition: if it needs one that does not exist, the author proposes the change to the owner of the foundation document first (section 1.5 here; the &quot;How to use&quot; section of <code>02-lifecycles</code>; the introduction of <code>04-open-decisions-register</code>).</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Write</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open decision</td>
+<td><code>OD-nn</code>, with the owner and the default exactly as <code>04-open-decisions-register</code> words them</td>
+<td>&quot;Cross-centre crediting is allowed with hospital consent (<code>OD-01</code> default; owner Ministry of Health / RBTC)&quot;</td>
+</tr>
+<tr>
+<td>Confirmation item of <code>01-domain-rules</code></td>
+<td><code>CNF-nn</code></td>
+<td><code>recognition.faxriy.mixed_counting</code> (CNF-54)</td>
+</tr>
+<tr>
+<td>Unverified Uzbekistan fact</td>
+<td>The tag of <code>03-uzbekistan-context</code> §14</td>
+<td>[03 U5]</td>
+</tr>
+<tr>
+<td>Rule value</td>
+<td>The dotted parameter name in code format and its section; never the value</td>
+<td><code>recognition.regular_donor.min_donations_count</code> [01 §12.1]</td>
+</tr>
+<tr>
+<td>Rule code</td>
+<td>The code and its section</td>
+<td>deferral TD-07 [01 §5.2]; rule R-DATE-06 [01 §1.4]</td>
+</tr>
+<tr>
+<td>Lifecycle state</td>
+<td><code>machine.state</code>; the display name in quotes only when quoting the interface</td>
+<td><code>request.pending_moderation</code> (&quot;Pending moderation&quot;) [02 §3.1]</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td><code>machine: from → to</code></td>
+<td><code>pledge: confirmed → arrived</code> [02 §4.1]</td>
+</tr>
+<tr>
+<td>Flag</td>
+<td><code>machine.flag</code></td>
+<td><code>request.on_hold</code> [02 §3.1]</td>
+</tr>
+<tr>
+<td>Lifecycle timer</td>
+<td><code>machine.parameter_unit</code>, values in section 16 of <code>02-lifecycles</code></td>
+<td><code>request.search_until_max_days</code></td>
+</tr>
+<tr>
+<td>Message side effect</td>
+<td>Notify recipient [class, T or B]</td>
+<td>Notify requester [personal, T] [02 §1.5]</td>
+</tr>
+<tr>
+<td>Glossary term, persona, role, convention</td>
+<td>The formats of &quot;How to use this document&quot;</td>
+<td><code>[00 §2.2 Replacement case]</code>, <code>[00 P3]</code>, <code>[00 role centre_moderator]</code>, <code>[00 §5.1]</code></td>
+</tr>
+<tr>
+<td>Matrix row or safeguard</td>
+<td><code>[00 §4.6 M&lt;nn&gt;]</code>, <code>[00 §4.7 SG-&lt;n&gt;]</code></td>
+<td><code>[00 §4.6 M29]</code>, <code>[00 §4.7 SG-2]</code></td>
+</tr>
+<tr>
+<td>Other foundation sections</td>
+<td><code>[01 §n]</code>, <code>[02 §n]</code>, <code>[03 §n]</code></td>
+<td>[03 §5]</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td><code>AREA-NN</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a></td>
+</tr>
+<tr>
+<td>Legal source</td>
+<td>Section 5.4</td>
+<td>Regulation 2556 Art. 17</td>
+</tr>
+</tbody></table>
+<p>Rules:</p>
+<ul>
+<li><strong>RF-1 Defaults are quoted, not paraphrased.</strong> A PRD behaves according to the register&#39;s default and states how it stays changeable when the owner decides otherwise: a parameter, a centre setting, a capability-policy entry or a feature flag.</li>
+<li><strong>RF-2 One home for every number.</strong> Values live in <code>01-domain-rules</code> (medical, legal and recognition rules) or in section 16 of <code>02-lifecycles</code> (timers). A PRD cites the parameter even when the value seems obvious; a new parameter is proposed to the owner of the document that will hold it.</li>
+<li><strong>RF-3 States are not redefined.</strong> A PRD may add screens, copy, channel behaviour and business rules around a state, but it never adds, renames, merges or skips states or adds transitions (<code>02-lifecycles</code>, How to use this document; [02 R-1]).</li>
+<li><strong>RF-4 Roles in decisions.</strong> When a default names actors (<code>OD-06</code>, <code>OD-07</code>), the PRD writes their role keys from section 4.3.</li>
+<li><strong>RF-5 Open-decisions section.</strong> Every PRD ends with a table of the rows it depends on:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Behaviour that depends on it</th>
+<th>Default assumed</th>
+<th>Owner</th>
+<th>How the PRD stays changeable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OD-06</code></td>
+<td>Who approves an urgent request when the centre is closed</td>
+<td>On-call centre moderator, then regional coordinator, then a platform moderator with the centre notified</td>
+<td>RBTC with each centre</td>
+<td>Escalation steps and timers are parameters of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>; the roles are <code>centre_moderator</code> (on-call), <code>regional_coordinator</code> and <code>platform_moderator</code></td>
+</tr>
+<tr>
+<td>CNF-53</td>
+<td>Regular-donor counting window</td>
+<td>Rolling window, <code>recognition.regular_donor.window</code></td>
+<td>Ministry of Health</td>
+<td>Parameter of the rule profile</td>
+</tr>
+</tbody></table>
+<p><strong>Machines and their glossary terms.</strong> <code>02-lifecycles</code> names this document as the index of its machine names. The table links each machine to its glossary term and owner; the full index of shared names, with every state, parameter, role, sensitivity class and open decision, is section 7, and states and transitions stay in <code>02-lifecycles</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Glossary term (section)</th>
+<th>Owner feature</th>
+<th><code>02-lifecycles</code> section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>request</code></td>
+<td>Blood request (2.2)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>pledge</code></td>
+<td>Pledge (2.2)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265"><code>MOD-03</code></a></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>replacement_case</code></td>
+<td>Replacement case (2.2)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>appointment</code></td>
+<td>Appointment (2.6)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916"><code>APT-02</code></a></td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>walk_in_intent</code></td>
+<td>Walk-in intent (2.6)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058"><code>APT-07</code></a></td>
+<td>6.2</td>
+</tr>
+<tr>
+<td><code>attendance</code></td>
+<td>Attendance, Attendance outcome (2.3)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a></td>
+<td>7.1</td>
+</tr>
+<tr>
+<td><code>donation</code></td>
+<td>Verified donation (2.3)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a></td>
+<td>7.2</td>
+</tr>
+<tr>
+<td><code>donation_processing</code></td>
+<td>Ledger record status (2.3)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a></td>
+<td>7.3</td>
+</tr>
+<tr>
+<td><code>adverse_reaction</code></td>
+<td>Adverse reaction (2.5)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202"><code>DNR-05</code></a></td>
+<td>7.4</td>
+</tr>
+<tr>
+<td><code>donor_status</code></td>
+<td>Eligibility, Waiting period, Deferral (2.5)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527"><code>DPR-02</code></a></td>
+<td>8.1</td>
+</tr>
+<tr>
+<td><code>deferral</code></td>
+<td>Deferral (2.5)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186"><code>DEF-01</code></a></td>
+<td>8.3</td>
+</tr>
+<tr>
+<td><code>identity_level</code></td>
+<td>Identity level (2.13); levels (4.2)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a></td>
+<td>8.4</td>
+</tr>
+<tr>
+<td><code>centre</code></td>
+<td>Blood centre (2.7)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543"><code>ONB-01</code></a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241"><code>CTR-02</code></a></td>
+<td>9.1</td>
+</tr>
+<tr>
+<td><code>site</code>, <code>mobile_unit</code></td>
+<td>Site, Mobile unit (2.7)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393"><code>ONB-03</code></a></td>
+<td>9.2</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>Account (2.13); User (2.1)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a></td>
+<td>10.1</td>
+</tr>
+<tr>
+<td><code>phone_verification</code>, <code>telegram_link</code></td>
+<td>Phone binding, Telegram link (2.13)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210"><code>ACC-02</code></a></td>
+<td>10.2</td>
+</tr>
+<tr>
+<td><code>role_assignment</code></td>
+<td>Role assignment (2.13); section 4.1</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a></td>
+<td>10.3</td>
+</tr>
+<tr>
+<td><code>drive_request</code></td>
+<td>Drive request (2.10)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161"><code>DRV-01</code></a></td>
+<td>11.1</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>Event (2.10)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946"><code>SHD-07</code></a></td>
+<td>11.2</td>
+</tr>
+<tr>
+<td><code>badge_award</code></td>
+<td>Badge, Claim (2.9)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a></td>
+<td>12.1</td>
+</tr>
+<tr>
+<td><code>tier</code></td>
+<td>Tier (2.9)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217"><code>GAM-02</code></a></td>
+<td>12.2</td>
+</tr>
+<tr>
+<td><code>regular_donor_status</code></td>
+<td>Regular donor (2.1)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a></td>
+<td>12.3</td>
+</tr>
+<tr>
+<td><code>faxriy_progress</code></td>
+<td>Faxriy progress tracker (2.9)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a></td>
+<td>12.4</td>
+</tr>
+<tr>
+<td><code>milestone_award</code></td>
+<td>Milestone, Physical award (2.9)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577"><code>GAM-04</code></a></td>
+<td>12.5</td>
+</tr>
+<tr>
+<td><code>leaderboard_period</code></td>
+<td>Leaderboard (2.9)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377"><code>GAM-05</code></a></td>
+<td>12.6</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Moderation report (2.14)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330"><code>TRS-01</code></a></td>
+<td>13.1</td>
+</tr>
+<tr>
+<td><code>sanction</code></td>
+<td>Sanction (2.14)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a></td>
+<td>13.2</td>
+</tr>
+<tr>
+<td><code>appeal</code></td>
+<td>Appeal against a decision (2.14)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a></td>
+<td>13.3</td>
+</tr>
+<tr>
+<td><code>need_level</code></td>
+<td>Need level (2.8)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655"><code>STK-02</code></a></td>
+<td>14.1</td>
+</tr>
+<tr>
+<td><code>shortage</code></td>
+<td>Shortage declaration (2.8)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639"><code>OUT-03</code></a></td>
+<td>14.2</td>
+</tr>
+<tr>
+<td><code>broadcast</code></td>
+<td>Broadcast (2.11); Shortage appeal (2.8)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a></td>
+<td>14.3</td>
+</tr>
+</tbody></table>
+<h3>5.6 Wording rules</h3>
+<ul>
+<li><strong>WR-1 Language.</strong> PRDs are written in English with the British spelling of section 1.4: centre, organisation, programme, licence (noun), haemoglobin, thalassaemia, anonymised, catalogue, behaviour, honour, cancelled, dialler, enrol. Proper names keep their own spelling: Blood Center Portal, Republican Blood Transfusion Center, State Personalization Center, Labor Code.</li>
+<li><strong>WR-2 &quot;Centre&quot;.</strong> Any facility on the Blood Center Portal is a &quot;centre&quot;; the facility type is named when the kind matters (regional station, hospital blood department), as section 2.7 sets out.</li>
+<li><strong>WR-3 Interface terms.</strong> The English working label comes first, with the Uzbek Latin and Russian terms in parentheses separated by a slash, as in section 2: Donor card (donor kartasi / карта донора). Interface strings and button labels go in double quotes and sentence case (&quot;Confirm&quot;). Uzbek is written with plain apostrophes (o&#39;, g&#39;, ma&#39;lumot); the product renders the official characters [03 §8]. The markers (legal) and (research) of section 1.3 apply. Uzbek Cyrillic, Karakalpak and donor English are not written in PRDs: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753841"><code>LOC-02</code></a> derives Cyrillic, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753873"><code>LOC-04</code></a> adds the others, and final strings go through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66303"><code>LOC-03</code></a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623346"><code>CFG-04</code></a>.</li>
+<li><strong>WR-4 Russian.</strong> The established transfusion-service terms of section 1.4 (донация, отвод, явка).</li>
+<li><strong>WR-5 Places.</strong> Regions use the Uzbek Latin names of [03 §3] (Samarqand viloyati), with the ISO code where precision matters (UZ-SA); English prose may keep &quot;Tashkent&quot; and &quot;Karakalpakstan&quot;. [03 §3] gives the names with the official characters (Fargʻona viloyati) because it seeds reference data; PRD prose writes the same names with plain apostrophes under WR-3 (Farg&#39;ona viloyati), and the two forms are one name. A station city is never derived from a regional capital [03 §3].</li>
+<li><strong>WR-6 Phone numbers.</strong> Displayed as +998 90 123 45 67 (country code, two-digit operator code, seven digits grouped 3-2-2); stored and shown in data examples in E.164 (+998901234567). Mock-ups use obviously fictional numbers. Landlines are valid contacts but never receive codes [03 §5].</li>
+<li><strong>WR-7 Time.</strong> Every time in a PRD is Asia/Tashkent (UTC+5, no daylight saving); &quot;today&quot;, &quot;midnight&quot;, deadlines and quiet hours are computed there ([01 §1.4 R-DATE-01], [02 R-5]). Dates are written DD.MM.YYYY, times on the 24-hour clock, and weeks start on Monday [03 §9]. Working hours and days come from the centre&#39;s settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607"><code>ONB-05</code></a>) and the holiday calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>).</li>
+<li><strong>WR-8 Numbers and money.</strong> No rule value appears in prose (section 5.5 RF-2). Amounts are whole so&#39;m (UZS) computed from <code>constant.*</code> values ([01 §13] R-BEN-02); interface examples follow the locale&#39;s number format [03 §9].</li>
+<li><strong>WR-9 People in examples.</strong> Personas by ID, actors by role key. A patient never has a name in an example. Example people get invented names in the order Familiya Ism Otasining ismi on documents and the given name in messages [03 §8].</li>
+<li><strong>WR-10 Tone.</strong> Non-emotive by default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009"><code>NTF-03</code></a>): no guilt and no &quot;someone will die without you&quot;. Copy never promises that a donor&#39;s blood goes to a named patient (section 2.2 Directed donation), and closures for a patient&#39;s death follow the compassionate closure (section 2.2).</li>
+<li><strong>WR-11 One meaning per word.</strong> Ambiguous words always appear in their qualified form:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Do not write alone</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>moderator</td>
+<td>centre moderator (<code>centre_moderator</code>) or platform moderator (<code>platform_moderator</code>)</td>
+</tr>
+<tr>
+<td>coordinator</td>
+<td>organisation lead, centre coordinator or regional coordinator</td>
+</tr>
+<tr>
+<td>appeal</td>
+<td>appeal against a decision (<code>appeal</code>) or shortage appeal (<code>broadcast</code>) [02 §1.2]</td>
+</tr>
+<tr>
+<td>campaign</td>
+<td>national campaign, virtual campaign or recall campaign (section 2.10)</td>
+</tr>
+<tr>
+<td>urgent need</td>
+<td>critical need level, urgent request or shortage declaration (section 2.8)</td>
+</tr>
+<tr>
+<td>recipient</td>
+<td>patient, for the person a request is about; requester, for the person who manages it (section 2.1)</td>
+</tr>
+<tr>
+<td>hospital blood bank</td>
+<td>hospital blood department, or hospital (section 2.7)</td>
+</tr>
+<tr>
+<td>regular (as a tier)</td>
+<td>the tier <code>tier.dedicated</code> (&quot;Dedicated&quot;); &quot;regular&quot; is only the legal status [02 §2.3], [01 §12.3]</td>
+</tr>
+<tr>
+<td>deferral (for an interval)</td>
+<td>waiting period (section 2.5)</td>
+</tr>
+<tr>
+<td>confirmed (for a reserved slot)</td>
+<td>booked; &quot;confirmed&quot; means the donor re-confirmed [02 §1.2]</td>
+</tr>
+<tr>
+<td>trust moderator, privacy officer</td>
+<td><code>platform_moderator</code>, <code>compliance_officer</code> (section 4.5)</td>
+</tr>
+<tr>
+<td>points</td>
+<td>nothing before V2 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66799"><code>GMA-05</code></a>)</td>
+</tr>
+</tbody></table>
+<p>Section 2.17 lists the retired names, codes and other words to avoid, each with the form to write instead.</p>

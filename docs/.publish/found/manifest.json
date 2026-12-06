@@ -1,0 +1,377 @@
+[
+ {
+  "doc": "00-glossary-and-roles.md",
+  "slug": "00",
+  "parent": {
+   "key": "found:00",
+   "title": "00 Glossary, personas, roles and conventions",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/00.md",
+   "words": 1400
+  },
+  "children": [
+   {
+    "key": "found:00:a1",
+    "title": "00 Part A1 — Glossary: people, requests, donations, blood groups (§2.1–2.4)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-a1.md",
+    "words": 6604,
+    "sections": [
+     "2.1",
+     "2.2",
+     "2.3",
+     "2.4"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:a2",
+    "title": "00 Part A2 — Glossary: eligibility, visits, facilities, stock, recognition (§2.5–2.9)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-a2.md",
+    "words": 6335,
+    "sections": [
+     "2.5",
+     "2.6",
+     "2.7",
+     "2.8",
+     "2.9"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:a3",
+    "title": "00 Part A3 — Glossary: growth, messages, privacy, accounts (§2.10–2.13)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-a3.md",
+    "words": 5059,
+    "sections": [
+     "2.10",
+     "2.11",
+     "2.12",
+     "2.13"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:a4",
+    "title": "00 Part A4 — Glossary: trust, rules, portals, words to avoid (§2.14–2.17)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-a4.md",
+    "words": 3885,
+    "sections": [
+     "2.14",
+     "2.15",
+     "2.16",
+     "2.17"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:b",
+    "title": "00 Part B — Personas (§3)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-b.md",
+    "words": 4157,
+    "sections": [
+     "3"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:c1",
+    "title": "00 Part C1 — Roles, identity levels, role catalogue, designations (§4.1–4.5)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-c1.md",
+    "words": 3325,
+    "sections": [
+     "4.1",
+     "4.2",
+     "4.3",
+     "4.4",
+     "4.5"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:c2",
+    "title": "00 Part C2 — Permission matrix (§4.6)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-c2.md",
+    "words": 5180,
+    "sections": [
+     "4.6"
+    ],
+    "nolinks": true
+   },
+   {
+    "key": "found:00:c3",
+    "title": "00 Part C3 — Segregation of duties and access safeguards (§4.7)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-c3.md",
+    "words": 626,
+    "sections": [
+     "4.7"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:d",
+    "title": "00 Part D — Shared conventions for PRDs (§5)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-d.md",
+    "words": 5283,
+    "sections": [
+     "5"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:e1",
+    "title": "00 Part E1 — Unverified and proposed items; index of rule-profile parameters (§6–7.1)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-e1.md",
+    "words": 2566,
+    "sections": [
+     "6",
+     "7.1"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:e2",
+    "title": "00 Part E2 — Index of lifecycle machines, states, timers and limits (§7.2–7.3)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-e2.md",
+    "words": 3158,
+    "sections": [
+     "7.2",
+     "7.3"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:00:e3",
+    "title": "00 Part E3 — Index of roles, message classes, open decisions and other code families (§7.4–7.7)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/00-e3.md",
+    "words": 1994,
+    "sections": [
+     "7.4",
+     "7.5",
+     "7.6",
+     "7.7"
+    ],
+    "nolinks": false
+   }
+  ]
+ },
+ {
+  "doc": "01-domain-rules.md",
+  "slug": "01",
+  "parent": {
+   "key": "found:01",
+   "title": "01 Domain rules (Uzbekistan default rule profile)",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/01.md",
+   "words": 2095
+  },
+  "children": [
+   {
+    "key": "found:01:s2-5",
+    "title": "01 Part 1 — §2–5 Donation types, intervals, eligibility thresholds, temporary deferrals",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/01-s2-5.md",
+    "words": 7513,
+    "sections": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:01:s6-9",
+    "title": "01 Part 2 — §6–9 Permanent deferrals, questionnaire, laboratory screening, plasma quarantine",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/01-s6-9.md",
+    "words": 5307,
+    "sections": [
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:01:s10-15",
+    "title": "01 Part 3 — §10–15 Compatibility, shelf lives, regular and honorary donors, guarantees, adverse reactions, advice",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/01-s10-15.md",
+    "words": 4513,
+    "sections": [
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:01:s16-18",
+    "title": "01 Part 4 — §16–18 Where features use the rules, confirmation register, sources",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/01-s16-18.md",
+    "words": 2921,
+    "sections": [
+     "16",
+     "17",
+     "18"
+    ],
+    "nolinks": false
+   }
+  ]
+ },
+ {
+  "doc": "02-lifecycles.md",
+  "slug": "02",
+  "parent": {
+   "key": "found:02",
+   "title": "02 Lifecycles (canonical state machines)",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/02.md",
+   "words": 3851
+  },
+  "children": [
+   {
+    "key": "found:02:s3-6",
+    "title": "02 Part 1 — §3–6 Request, pledge, replacement case, appointment and walk-in intent",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s3-6.md",
+    "words": 6829,
+    "sections": [
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s7",
+    "title": "02 Part 2 — §7 Attendance and donation",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s7.md",
+    "words": 7746,
+    "sections": [
+     "7"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s8",
+    "title": "02 Part 3 — §8 Donor status, deferral and identity",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s8.md",
+    "words": 5575,
+    "sections": [
+     "8"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s9-10",
+    "title": "02 Part 4 — §9–10 Blood centre, sites, accounts and staff",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s9-10.md",
+    "words": 8535,
+    "sections": [
+     "9",
+     "10"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s11-12",
+    "title": "02 Part 5 — §11–12 Drives, events and recognition",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s11-12.md",
+    "words": 7839,
+    "sections": [
+     "11",
+     "12"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s13-14",
+    "title": "02 Part 6 — §13–14 Trust, moderation, stock, shortage and broadcast",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s13-14.md",
+    "words": 5958,
+    "sections": [
+     "13",
+     "14"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:02:s15-17",
+    "title": "02 Part 7 — §15–17 Cross-machine cascades, parameters and timer defaults, open items",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/02-s15-17.md",
+    "words": 7419,
+    "sections": [
+     "15",
+     "16",
+     "17"
+    ],
+    "nolinks": false
+   }
+  ]
+ },
+ {
+  "doc": "03-uzbekistan-context.md",
+  "slug": "03",
+  "single": {
+   "key": "found:03",
+   "title": "03 Uzbekistan context",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/03.md",
+   "words": 3582
+  }
+ },
+ {
+  "doc": "04-open-decisions-register.md",
+  "slug": "04",
+  "single": {
+   "key": "found:04",
+   "title": "04 Open decisions register",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/04.md",
+   "words": 575
+  }
+ },
+ {
+  "doc": "05-feature-inventory.md",
+  "slug": "05",
+  "parent": {
+   "key": "found:05",
+   "title": "05 Feature inventory (226 features)",
+   "file": "/Users/st/projects/bedonor/docs/.publish/found/05.md",
+   "words": 838
+  },
+  "children": [
+   {
+    "key": "found:05:plt-don",
+    "title": "05 Part 1 — Features of the Platform (PLT) and the Donor and Recipient Portal (DON)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/05-plt-don.md",
+    "words": 4990,
+    "sections": [
+     "Portal PLT — Platform (cross-cutting)",
+     "Portal DON — Donor and Recipient Portal"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:05:bcp-adm",
+    "title": "05 Part 2 — Features of the Blood Center Portal (BCP) and the Admin Portal (ADM)",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/05-bcp-adm.md",
+    "words": 4652,
+    "sections": [
+     "Portal BCP — Blood Center Portal",
+     "Portal ADM — Admin Portal"
+    ],
+    "nolinks": false
+   },
+   {
+    "key": "found:05:deps",
+    "title": "05 Part 3 — Dependency overview, implementation order and ID changes",
+    "file": "/Users/st/projects/bedonor/docs/.publish/found/05-deps.md",
+    "words": 3631,
+    "sections": [
+     "Dependency overview",
+     "Suggested implementation order",
+     "ID changes in this revision"
+    ],
+    "nolinks": false
+   }
+  ]
+ }
+]

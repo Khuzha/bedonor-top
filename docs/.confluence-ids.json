@@ -1,0 +1,1274 @@
+{
+  "space": {
+    "key": "~62e957511323922c61e1ad94",
+    "id": "196610",
+    "base": "https://sardorkhuja.atlassian.net/wiki",
+    "cloudId": "25c53f6f-cb82-4081-bb21-7ab952ff5b84"
+  },
+  "pages": {
+    "root": {
+      "id": "98313",
+      "title": "Bedonor"
+    },
+    "foundations": {
+      "id": "65915",
+      "title": "01 Foundations"
+    },
+    "research": {
+      "id": "65932",
+      "title": "02 Research"
+    },
+    "PLT": {
+      "id": "65948",
+      "title": "03 Platform (PLT)"
+    },
+    "DON": {
+      "id": "491521",
+      "title": "04 Donor and Recipient Portal (DON)"
+    },
+    "BCP": {
+      "id": "524289",
+      "title": "05 Blood Center Portal (BCP)"
+    },
+    "ADM": {
+      "id": "65964",
+      "title": "06 Admin Portal (ADM)"
+    },
+    "prd-template": {
+      "id": "425995",
+      "title": "PRD Template"
+    },
+    "research_reports": {
+      "01-competitive-research-summary.md": {
+        "id": "589826",
+        "title": "Competitive research summary"
+      },
+      "donorsearch.md": {
+        "id": "65981",
+        "title": "DonorSearch (Russia)"
+      },
+      "nhs-give-blood.md": {
+        "id": "196769",
+        "title": "NHS Give Blood (United Kingdom)"
+      },
+      "american-red-cross.md": {
+        "id": "655362",
+        "title": "American Red Cross (United States)"
+      },
+      "national-services.md": {
+        "id": "589844",
+        "title": "Other national blood services"
+      },
+      "matching-platforms.md": {
+        "id": "622765",
+        "title": "Community blood-request matching platforms"
+      },
+      "uzbekistan-context.md": {
+        "id": "557058",
+        "title": "Uzbekistan context (research report)"
+      },
+      "medical-rules.md": {
+        "id": "622593",
+        "title": "Medical and domain rules (research report)"
+      },
+      "gamification.md": {
+        "id": "66094",
+        "title": "Gamification and donor retention"
+      },
+      "center-operations.md": {
+        "id": "622690",
+        "title": "Blood centre operations"
+      },
+      "drives-and-organizations.md": {
+        "id": "557194",
+        "title": "Drives, events and organisational programmes"
+      }
+    },
+    "areas": {
+      "ACC": {
+        "id": "720897",
+        "title": "01 ACC — Accounts, Identity and Access"
+      },
+      "SHD": {
+        "id": "557319",
+        "title": "02 SHD — Shared Domain Objects and Reference Data"
+      },
+      "HOS": {
+        "id": "786449",
+        "title": "03 HOS — Hospitals and Clinical Departments"
+      },
+      "NTF": {
+        "id": "753681",
+        "title": "04 NTF — Notifications and Messaging"
+      },
+      "LOC": {
+        "id": "720929",
+        "title": "05 LOC — Localization and Multiscript Data"
+      },
+      "PRV": {
+        "id": "688162",
+        "title": "06 PRV — Privacy, Consent and Audit"
+      },
+      "SAF": {
+        "id": "196868",
+        "title": "07 SAF — Trust, Safety and Abuse Prevention"
+      },
+      "PUB": {
+        "id": "720977",
+        "title": "08 PUB — Public Pages and Search"
+      },
+      "RUL": {
+        "id": "720993",
+        "title": "09 RUL — Eligibility Rules Engine"
+      },
+      "DPR": {
+        "id": "557303",
+        "title": "01 DPR — Donor Profile and Home"
+      },
+      "REQ": {
+        "id": "786433",
+        "title": "02 REQ — Blood Requests (Recipient Side)"
+      },
+      "RSP": {
+        "id": "622898",
+        "title": "03 RSP — Donor Response to Requests"
+      },
+      "APT": {
+        "id": "753697",
+        "title": "04 APT — Appointments, Walk-in Intent and Preparation"
+      },
+      "ELG": {
+        "id": "557351",
+        "title": "05 ELG — Eligibility and Donor Safety"
+      },
+      "LCY": {
+        "id": "720945",
+        "title": "06 LCY — Donor Lifecycle and Retention"
+      },
+      "GAM": {
+        "id": "557383",
+        "title": "07 GAM — Recognition and Gamification"
+      },
+      "GRW": {
+        "id": "753729",
+        "title": "08 GRW — Growth and Community"
+      },
+      "BOT": {
+        "id": "557431",
+        "title": "09 BOT — Telegram Bot and Low-tech Channels"
+      },
+      "ONB": {
+        "id": "720913",
+        "title": "01 ONB — Centre Onboarding, Profile and Staff Channels"
+      },
+      "SCH": {
+        "id": "688130",
+        "title": "02 SCH — Scheduling and Capacity"
+      },
+      "MOD": {
+        "id": "66239",
+        "title": "03 MOD — Request Moderation and Replacement Cases"
+      },
+      "DNR": {
+        "id": "66255",
+        "title": "04 DNR — Donor Record, Intake and Donation Recording"
+      },
+      "DEF": {
+        "id": "557367",
+        "title": "05 DEF — Deferrals, Laboratory and Haemovigilance"
+      },
+      "OUT": {
+        "id": "720961",
+        "title": "06 OUT — Donor Outreach, Appeals and Recall"
+      },
+      "STK": {
+        "id": "557399",
+        "title": "07 STK — Stock and Needs"
+      },
+      "DRV": {
+        "id": "753745",
+        "title": "08 DRV — Drives, Organisations and Events"
+      },
+      "RPT": {
+        "id": "753777",
+        "title": "09 RPT — Reports, Registers and Recognition Ops"
+      },
+      "CTR": {
+        "id": "753665",
+        "title": "01 CTR — Centre Network Management"
+      },
+      "USR": {
+        "id": "688146",
+        "title": "02 USR — User Administration and Support"
+      },
+      "CFG": {
+        "id": "557335",
+        "title": "03 CFG — Rules and Platform Configuration"
+      },
+      "GMA": {
+        "id": "819201",
+        "title": "04 GMA — Gamification Administration and Recognition Ops"
+      },
+      "CNT": {
+        "id": "66271",
+        "title": "05 CNT — Content and Communications"
+      },
+      "TRS": {
+        "id": "753713",
+        "title": "06 TRS — Trust and Moderation Operations"
+      },
+      "PRA": {
+        "id": "557415",
+        "title": "07 PRA — Privacy and Compliance Administration"
+      },
+      "ANA": {
+        "id": "753761",
+        "title": "08 ANA — Analytics and Reporting"
+      },
+      "OPS": {
+        "id": "753793",
+        "title": "09 OPS — Operations, Integrations and Audit"
+      }
+    },
+    "features": {
+      "LOC-01": {
+        "id": "688178",
+        "title": "LOC-01 — Multilingual interface and language switching"
+      },
+      "LOC-02": {
+        "id": "753841",
+        "title": "LOC-02 — Transliteration, dual-script personal data and content script conversion"
+      },
+      "LOC-03": {
+        "id": "66303",
+        "title": "LOC-03 — Multilingual content model"
+      },
+      "LOC-04": {
+        "id": "753873",
+        "title": "LOC-04 — Karakalpak locale and donor-facing English"
+      },
+      "PRV-01": {
+        "id": "786465",
+        "title": "PRV-01 — Consent management for personal and health data"
+      },
+      "PRV-02": {
+        "id": "557447",
+        "title": "PRV-02 — Medical confidentiality and data visibility rules"
+      },
+      "PRV-03": {
+        "id": "557479",
+        "title": "PRV-03 — Audit trail"
+      },
+      "PRV-04": {
+        "id": "753889",
+        "title": "PRV-04 — Data retention, anonymisation and legal-basis register"
+      },
+      "PRV-05": {
+        "id": "721041",
+        "title": "PRV-05 — Patient consent and representation rules for requests"
+      },
+      "HOS-01": {
+        "id": "819217",
+        "title": "HOS-01 — Hospital and clinic directory with serving-centre routing"
+      },
+      "HOS-02": {
+        "id": "688194",
+        "title": "HOS-02 — Hospital and department accounts and verification"
+      },
+      "HOS-03": {
+        "id": "622930",
+        "title": "HOS-03 — Department-authored requests and templates"
+      },
+      "HOS-04": {
+        "id": "196884",
+        "title": "HOS-04 — Department case view and centre liaison"
+      },
+      "HOS-05": {
+        "id": "688242",
+        "title": "HOS-05 — Hospital ordering and inter-centre stock visibility"
+      },
+      "NTF-01": {
+        "id": "753809",
+        "title": "NTF-01 — Notification core and delivery channels"
+      },
+      "NTF-02": {
+        "id": "66287",
+        "title": "NTF-02 — Preference centre and messaging consent"
+      },
+      "NTF-03": {
+        "id": "721009",
+        "title": "NTF-03 — Template management, sensitivity classes and multilingual rendering"
+      },
+      "NTF-04": {
+        "id": "819249",
+        "title": "NTF-04 — In-app inbox and notification centre"
+      },
+      "NTF-05": {
+        "id": "688258",
+        "title": "NTF-05 — Audience segmentation and broadcast engine"
+      },
+      "NTF-06": {
+        "id": "753905",
+        "title": "NTF-06 — Regional Telegram channel auto-publishing"
+      },
+      "NTF-07": {
+        "id": "622962",
+        "title": "NTF-07 — Voice (IVR) channel"
+      },
+      "SHD-01": {
+        "id": "622914",
+        "title": "SHD-01 — Administrative geography model"
+      },
+      "SHD-02": {
+        "id": "753825",
+        "title": "SHD-02 — Maps, geocoding and distance search"
+      },
+      "SHD-03": {
+        "id": "557463",
+        "title": "SHD-03 — Blood group, donation-type and product catalogue"
+      },
+      "SHD-04": {
+        "id": "753857",
+        "title": "SHD-04 — Blood request lifecycle"
+      },
+      "SHD-05": {
+        "id": "688226",
+        "title": "SHD-05 — Verified donation ledger"
+      },
+      "SHD-06": {
+        "id": "819265",
+        "title": "SHD-06 — Replacement case"
+      },
+      "SHD-07": {
+        "id": "622946",
+        "title": "SHD-07 — Event object and attribution codes"
+      },
+      "SHD-08": {
+        "id": "786497",
+        "title": "SHD-08 — Contact budget and fatigue rule"
+      },
+      "ACC-01": {
+        "id": "819233",
+        "title": "ACC-01 — Phone-first registration and OTP login"
+      },
+      "ACC-02": {
+        "id": "688210",
+        "title": "ACC-02 — Telegram account linking and login"
+      },
+      "ACC-03": {
+        "id": "721025",
+        "title": "ACC-03 — Identity levels and PINFL binding"
+      },
+      "ACC-04": {
+        "id": "786481",
+        "title": "ACC-04 — OneID and MyID verified identity"
+      },
+      "ACC-05": {
+        "id": "721057",
+        "title": "ACC-05 — Account security, recovery and dormant-number protection"
+      },
+      "ACC-06": {
+        "id": "557495",
+        "title": "ACC-06 — Account deletion, correction and consent withdrawal"
+      },
+      "ACC-07": {
+        "id": "819281",
+        "title": "ACC-07 — Role model and permission matrix"
+      },
+      "ACC-08": {
+        "id": "786513",
+        "title": "ACC-08 — Staff invitation, onboarding and undertakings"
+      },
+      "ACC-09": {
+        "id": "66335",
+        "title": "ACC-09 — Organisation accounts and membership"
+      },
+      "SAF-01": {
+        "id": "819297",
+        "title": "SAF-01 — Anti-scam safeguards and contact masking"
+      },
+      "SAF-02": {
+        "id": "819329",
+        "title": "SAF-02 — Report and block"
+      },
+      "SAF-03": {
+        "id": "721073",
+        "title": "SAF-03 — Rate limiting, bot protection and duplicate accounts"
+      },
+      "SAF-04": {
+        "id": "786529",
+        "title": "SAF-04 — Reliability scoring and sanction ladder"
+      },
+      "SAF-05": {
+        "id": "688322",
+        "title": "SAF-05 — User-generated content auto-hold and review"
+      },
+      "RUL-01": {
+        "id": "819313",
+        "title": "RUL-01 — Jurisdiction rule profiles"
+      },
+      "RUL-02": {
+        "id": "622978",
+        "title": "RUL-02 — Next-eligible-date calculator"
+      },
+      "RUL-03": {
+        "id": "557511",
+        "title": "RUL-03 — Deferral catalogue"
+      },
+      "RUL-04": {
+        "id": "622994",
+        "title": "RUL-04 — Screening thresholds, vitals and age rules"
+      },
+      "RUL-05": {
+        "id": "557543",
+        "title": "RUL-05 — Questionnaire definitions and answer mapping"
+      },
+      "RUL-06": {
+        "id": "819345",
+        "title": "RUL-06 — Volume, apheresis and clearance rules"
+      },
+      "PUB-01": {
+        "id": "66319",
+        "title": "PUB-01 — Public landing and information architecture"
+      },
+      "PUB-02": {
+        "id": "688274",
+        "title": "PUB-02 — Eligibility and donation knowledge base"
+      },
+      "PUB-03": {
+        "id": "721089",
+        "title": "PUB-03 — Public centre and city pages"
+      },
+      "PUB-04": {
+        "id": "688306",
+        "title": "PUB-04 — Public request board"
+      },
+      "PUB-05": {
+        "id": "66367",
+        "title": "PUB-05 — Global search"
+      },
+      "PUB-06": {
+        "id": "557559",
+        "title": "PUB-06 — Accessibility and low-bandwidth mode"
+      },
+      "PUB-09": {
+        "id": "66383",
+        "title": "PUB-09 — Public statistics and feature voting"
+      },
+      "PUB-10": {
+        "id": "196900",
+        "title": "PUB-10 — Document authenticity verification"
+      },
+      "REQ-01": {
+        "id": "66351",
+        "title": "REQ-01 — Blood request creation"
+      },
+      "REQ-03": {
+        "id": "688338",
+        "title": "REQ-03 — Requester dashboard and request management"
+      },
+      "REQ-04": {
+        "id": "753937",
+        "title": "REQ-04 — Public request page and sharing"
+      },
+      "REQ-05": {
+        "id": "557576",
+        "title": "REQ-05 — Replacement donation linkage and family invitations"
+      },
+      "REQ-07": {
+        "id": "721137",
+        "title": "REQ-07 — Standing requests for chronic patients"
+      },
+      "REQ-08": {
+        "id": "721169",
+        "title": "REQ-08 — Post-closure requester conversion journey"
+      },
+      "RSP-01": {
+        "id": "753921",
+        "title": "RSP-01 — Donor matching engine"
+      },
+      "RSP-02": {
+        "id": "786545",
+        "title": "RSP-02 — Needs feed for donors"
+      },
+      "RSP-03": {
+        "id": "721121",
+        "title": "RSP-03 — Pledge, acceptance and masked contact exchange"
+      },
+      "RSP-04": {
+        "id": "721153",
+        "title": "RSP-04 — Pledge fulfilment and crediting"
+      },
+      "RSP-05": {
+        "id": "66415",
+        "title": "RSP-05 — Request alerts and fatigue controls"
+      },
+      "RSP-06": {
+        "id": "66447",
+        "title": "RSP-06 — Donor availability, locations and request preferences"
+      },
+      "DPR-01": {
+        "id": "688290",
+        "title": "DPR-01 — Donor profile and medical attributes"
+      },
+      "DPR-02": {
+        "id": "557527",
+        "title": "DPR-02 — Status-driven home dashboard"
+      },
+      "DPR-03": {
+        "id": "721105",
+        "title": "DPR-03 — Digital donor card with QR"
+      },
+      "DPR-04": {
+        "id": "753953",
+        "title": "DPR-04 — Donation history and confirmation documents"
+      },
+      "DPR-05": {
+        "id": "753969",
+        "title": "DPR-05 — Confirmed blood group reveal and certificate"
+      },
+      "DPR-06": {
+        "id": "623010",
+        "title": "DPR-06 — Benefits and legal documents"
+      },
+      "DPR-07": {
+        "id": "66399",
+        "title": "DPR-07 — Health results and vitals trends"
+      },
+      "DPR-08": {
+        "id": "66431",
+        "title": "DPR-08 — Public donor profile and visibility settings"
+      },
+      "DPR-09": {
+        "id": "557592",
+        "title": "DPR-09 — Proxy-managed family donor profiles"
+      },
+      "ELG-01": {
+        "id": "623026",
+        "title": "ELG-01 — Eligibility self-check wizard"
+      },
+      "ELG-03": {
+        "id": "754017",
+        "title": "ELG-03 — Travel, medication and vaccine check"
+      },
+      "ELG-04": {
+        "id": "819361",
+        "title": "ELG-04 — Post-donation illness and adverse-event self-report"
+      },
+      "ELG-05": {
+        "id": "688354",
+        "title": "ELG-05 — Plasma quarantine recall for donors"
+      },
+      "APT-01": {
+        "id": "753985",
+        "title": "APT-01 — Venue finder and venue pages"
+      },
+      "APT-02": {
+        "id": "196916",
+        "title": "APT-02 — Appointment booking"
+      },
+      "APT-03": {
+        "id": "754001",
+        "title": "APT-03 — Change, cancel and service-side cancellation"
+      },
+      "APT-04": {
+        "id": "623042",
+        "title": "APT-04 — Reminder journey and one-tap confirmation"
+      },
+      "APT-05": {
+        "id": "66479",
+        "title": "APT-05 — Home questionnaire and QR pass"
+      },
+      "APT-07": {
+        "id": "623058",
+        "title": "APT-07 — Walk-in intent and donation planning"
+      },
+      "APT-08": {
+        "id": "196932",
+        "title": "APT-08 — Walk-in queue ticket and wait estimate"
+      },
+      "LCY-01": {
+        "id": "66463",
+        "title": "LCY-01 — Post-visit thank-you, aftercare and reaction check"
+      },
+      "LCY-02": {
+        "id": "721201",
+        "title": "LCY-02 — Deferral status, re-eligibility and interval-end notices"
+      },
+      "LCY-03": {
+        "id": "754033",
+        "title": "LCY-03 — First-donation to regular-donor conversion journey"
+      },
+      "LCY-04": {
+        "id": "721233",
+        "title": "LCY-04 — Impact feedback"
+      },
+      "LCY-05": {
+        "id": "786561",
+        "title": "LCY-05 — Pre-member accounts for under-18s"
+      },
+      "GAM-01": {
+        "id": "721185",
+        "title": "GAM-01 — Self-reported outside and historical donations"
+      },
+      "GAM-02": {
+        "id": "721217",
+        "title": "GAM-02 — Donor status tiers"
+      },
+      "GAM-03": {
+        "id": "66495",
+        "title": "GAM-03 — Badges and achievements"
+      },
+      "GAM-04": {
+        "id": "786577",
+        "title": "GAM-04 — Milestone awards and physical recognition"
+      },
+      "GAM-05": {
+        "id": "819377",
+        "title": "GAM-05 — Leaderboards (top lists)"
+      },
+      "GAM-06": {
+        "id": "623106",
+        "title": "GAM-06 — Faxriy donor progress tracker"
+      },
+      "GAM-07": {
+        "id": "754081",
+        "title": "GAM-07 — Regular donor status and family entitlement"
+      },
+      "GAM-09": {
+        "id": "819409",
+        "title": "GAM-09 — Seasonal campaigns and need-based achievements"
+      },
+      "BOT-01": {
+        "id": "623074",
+        "title": "BOT-01 — Telegram bot onboarding and linking"
+      },
+      "BOT-02": {
+        "id": "66527",
+        "title": "BOT-02 — Bot notifications with quick actions"
+      },
+      "BOT-03": {
+        "id": "66559",
+        "title": "BOT-03 — Conversational flows: status, self-check, needs and booking"
+      },
+      "BOT-04": {
+        "id": "623122",
+        "title": "BOT-04 — Telegram mini app"
+      },
+      "BOT-05": {
+        "id": "66591",
+        "title": "BOT-05 — Request creation and response in chat"
+      },
+      "BOT-06": {
+        "id": "754129",
+        "title": "BOT-06 — SMS and USSD low-tech access"
+      },
+      "ONB-01": {
+        "id": "66543",
+        "title": "ONB-01 — Blood centre onboarding and verification"
+      },
+      "ONB-02": {
+        "id": "623090",
+        "title": "ONB-02 — Centre profile and public page management"
+      },
+      "ONB-03": {
+        "id": "819393",
+        "title": "ONB-03 — Sites, branches and mobile units"
+      },
+      "ONB-04": {
+        "id": "754097",
+        "title": "ONB-04 — Centre staff and roles"
+      },
+      "ONB-05": {
+        "id": "66607",
+        "title": "ONB-05 — Centre settings and operational policies"
+      },
+      "ONB-06": {
+        "id": "688370",
+        "title": "ONB-06 — Staff Telegram bot (lite centre mode)"
+      },
+      "GRW-01": {
+        "id": "754049",
+        "title": "GRW-01 — Referral programme"
+      },
+      "GRW-02": {
+        "id": "66511",
+        "title": "GRW-02 — Teams"
+      },
+      "GRW-03": {
+        "id": "196948",
+        "title": "GRW-03 — Leagues and challenges"
+      },
+      "GRW-04": {
+        "id": "786593",
+        "title": "GRW-04 — Host-created virtual campaigns"
+      },
+      "GRW-05": {
+        "id": "786609",
+        "title": "GRW-05 — Events calendar, event pages and registration"
+      },
+      "GRW-06": {
+        "id": "196964",
+        "title": "GRW-06 — Partner offers catalogue"
+      },
+      "GRW-07": {
+        "id": "623138",
+        "title": "GRW-07 — Ambassador programme"
+      },
+      "GRW-08": {
+        "id": "721249",
+        "title": "GRW-08 — Social sharing and shareable cards"
+      },
+      "GRW-10": {
+        "id": "721281",
+        "title": "GRW-10 — Partner-funded transport for donors"
+      },
+      "MOD-01": {
+        "id": "196980",
+        "title": "MOD-01 — Request moderation: approve, reject, transfer"
+      },
+      "MOD-02": {
+        "id": "819425",
+        "title": "MOD-02 — Replacement case desk operations"
+      },
+      "MOD-03": {
+        "id": "721265",
+        "title": "MOD-03 — Pledge tracking and crediting"
+      },
+      "MOD-06": {
+        "id": "688386",
+        "title": "MOD-06 — Desk-originated requests and replacement cases"
+      },
+      "MOD-07": {
+        "id": "721297",
+        "title": "MOD-07 — After-hours moderation rota and urgent escalation"
+      },
+      "SCH-01": {
+        "id": "754065",
+        "title": "SCH-01 — Slot templates, capacity modes and pools"
+      },
+      "SCH-02": {
+        "id": "66575",
+        "title": "SCH-02 — Demand-based capacity controls by blood group"
+      },
+      "SCH-03": {
+        "id": "754113",
+        "title": "SCH-03 — Appointment management, planned arrivals and arrival monitor"
+      },
+      "SCH-04": {
+        "id": "786625",
+        "title": "SCH-04 — Centre-initiated cancellation and rebooking"
+      },
+      "SCH-05": {
+        "id": "623154",
+        "title": "SCH-05 — Mobile session and community venue planning"
+      },
+      "SCH-06": {
+        "id": "623170",
+        "title": "SCH-06 — Walk-in queue and wait-time management"
+      },
+      "SCH-07": {
+        "id": "819441",
+        "title": "SCH-07 — Offline mode for mobile sessions"
+      },
+      "OUT-01": {
+        "id": "819473",
+        "title": "OUT-01 — Centre outreach composer"
+      },
+      "OUT-02": {
+        "id": "197028",
+        "title": "OUT-02 — Manual outreach, call lists and cap-exhausted matches"
+      },
+      "OUT-03": {
+        "id": "66639",
+        "title": "OUT-03 — Urgent appeals and shortage alerts"
+      },
+      "OUT-04": {
+        "id": "66671",
+        "title": "OUT-04 — Recall campaigns and type-specific call-ups"
+      },
+      "STK-01": {
+        "id": "754145",
+        "title": "STK-01 — Stock levels by group and component"
+      },
+      "STK-02": {
+        "id": "66655",
+        "title": "STK-02 — Need level publishing (traffic light)"
+      },
+      "STK-04": {
+        "id": "623218",
+        "title": "STK-04 — Expiry and shelf-life clocks"
+      },
+      "STK-05": {
+        "id": "754193",
+        "title": "STK-05 — Unit traceability, issue events and batch issues"
+      },
+      "DEF-01": {
+        "id": "623186",
+        "title": "DEF-01 — Deferral management"
+      },
+      "DEF-02": {
+        "id": "197012",
+        "title": "DEF-02 — Lab results recording, batch import and release"
+      },
+      "DEF-03": {
+        "id": "721313",
+        "title": "DEF-03 — Positive and indeterminate result workflow"
+      },
+      "DEF-04": {
+        "id": "197044",
+        "title": "DEF-04 — Plasma quarantine tracking and release"
+      },
+      "DEF-06": {
+        "id": "197076",
+        "title": "DEF-06 — Apheresis and component-donor qualification and clearances"
+      },
+      "DEF-07": {
+        "id": "819505",
+        "title": "DEF-07 — Post-donation information, component withdrawal and look-back"
+      },
+      "DEF-08": {
+        "id": "754209",
+        "title": "DEF-08 — Rare phenotype donor registry and emergency call list"
+      },
+      "DEF-09": {
+        "id": "623266",
+        "title": "DEF-09 — National health-record cross-check for absolute contraindications"
+      },
+      "DEF-10": {
+        "id": "197124",
+        "title": "DEF-10 — Paid and immune donor programme management"
+      },
+      "DNR-01": {
+        "id": "819457",
+        "title": "DNR-01 — Donor lookup and check-in"
+      },
+      "DNR-02": {
+        "id": "196996",
+        "title": "DNR-02 — Questionnaire review and screener decision"
+      },
+      "DNR-03": {
+        "id": "66623",
+        "title": "DNR-03 — Vitals and screening capture"
+      },
+      "DNR-04": {
+        "id": "786641",
+        "title": "DNR-04 — Attendance outcome and donation recording"
+      },
+      "DNR-05": {
+        "id": "623202",
+        "title": "DNR-05 — Adverse reaction recording"
+      },
+      "DNR-06": {
+        "id": "66687",
+        "title": "DNR-06 — Certificates and document issuance"
+      },
+      "DNR-07": {
+        "id": "819521",
+        "title": "DNR-07 — Legacy donor registry import"
+      },
+      "DNR-08": {
+        "id": "754225",
+        "title": "DNR-08 — Self-reported donation verification queue"
+      },
+      "DNR-09": {
+        "id": "819537",
+        "title": "DNR-09 — Staff donor record (360 view), flags and contact log"
+      },
+      "RPT-01": {
+        "id": "197060",
+        "title": "RPT-01 — Centre KPI dashboard"
+      },
+      "RPT-02": {
+        "id": "819489",
+        "title": "RPT-02 — Donor base and segment analytics"
+      },
+      "RPT-03": {
+        "id": "623234",
+        "title": "RPT-03 — Milestone verification and honorary nomination"
+      },
+      "RPT-04": {
+        "id": "197092",
+        "title": "RPT-04 — Regulatory and national registry exports"
+      },
+      "RPT-05": {
+        "id": "786657",
+        "title": "RPT-05 — Daily session close-out and statutory registers"
+      },
+      "DRV-01": {
+        "id": "754161",
+        "title": "DRV-01 — Drive requests, approval and event setup"
+      },
+      "DRV-02": {
+        "id": "754177",
+        "title": "DRV-02 — Drive planning and checklists"
+      },
+      "DRV-04": {
+        "id": "66703",
+        "title": "DRV-04 — Coordinator portal access"
+      },
+      "DRV-05": {
+        "id": "623246",
+        "title": "DRV-05 — Host counter and post-event report"
+      },
+      "DRV-06": {
+        "id": "197097",
+        "title": "DRV-06 — Recruitment kits and partner programme management"
+      },
+      "DRV-07": {
+        "id": "66719",
+        "title": "DRV-07 — Blood-typing events as donor acquisition"
+      },
+      "DRV-08": {
+        "id": "623298",
+        "title": "DRV-08 — Event volunteer roles and shifts"
+      },
+      "CTR-01": {
+        "id": "623282",
+        "title": "CTR-01 — Centre registry and regional structure"
+      },
+      "CTR-02": {
+        "id": "754241",
+        "title": "CTR-02 — Centre onboarding approvals"
+      },
+      "CTR-03": {
+        "id": "819553",
+        "title": "CTR-03 — Centre oversight and data quality"
+      },
+      "CTR-04": {
+        "id": "786673",
+        "title": "CTR-04 — Regional coordinator views"
+      },
+      "CTR-05": {
+        "id": "66735",
+        "title": "CTR-05 — Facility-type capability policy"
+      },
+      "TRS-01": {
+        "id": "623330",
+        "title": "TRS-01 — Global moderation queue"
+      },
+      "TRS-02": {
+        "id": "819585",
+        "title": "TRS-02 — Request oversight and cross-centre routing"
+      },
+      "TRS-03": {
+        "id": "197188",
+        "title": "TRS-03 — Fraud, scam and impersonation investigation"
+      },
+      "TRS-05": {
+        "id": "754305",
+        "title": "TRS-05 — External request intake from social channels"
+      },
+      "CNT-01": {
+        "id": "754273",
+        "title": "CNT-01 — Knowledge base and public content CMS"
+      },
+      "CNT-02": {
+        "id": "66767",
+        "title": "CNT-02 — Banners, announcements and home curation"
+      },
+      "CNT-03": {
+        "id": "66783",
+        "title": "CNT-03 — Campaign calendar and national alerts"
+      },
+      "CNT-04": {
+        "id": "819601",
+        "title": "CNT-04 — Media kits, stories and newsletters"
+      },
+      "CNT-05": {
+        "id": "721361",
+        "title": "CNT-05 — Mass-casualty emergency mode"
+      },
+      "CFG-01": {
+        "id": "786689",
+        "title": "CFG-01 — Rule profile editor and simulation"
+      },
+      "CFG-02": {
+        "id": "623314",
+        "title": "CFG-02 — Deferral catalogue and questionnaire editor"
+      },
+      "CFG-03": {
+        "id": "197156",
+        "title": "CFG-03 — Reference data and legal constants"
+      },
+      "CFG-04": {
+        "id": "623346",
+        "title": "CFG-04 — Localisation workbench"
+      },
+      "CFG-05": {
+        "id": "623362",
+        "title": "CFG-05 — Notification templates and channel settings"
+      },
+      "CFG-06": {
+        "id": "66815",
+        "title": "CFG-06 — Feature flags, kill switches and regional rollout"
+      },
+      "CFG-07": {
+        "id": "623378",
+        "title": "CFG-07 — Operational reason-code catalogues"
+      },
+      "USR-01": {
+        "id": "688402",
+        "title": "USR-01 — User directory and search"
+      },
+      "USR-02": {
+        "id": "819569",
+        "title": "USR-02 — Identity review and duplicate merge"
+      },
+      "USR-03": {
+        "id": "688418",
+        "title": "USR-03 — Role assignment and access administration"
+      },
+      "USR-04": {
+        "id": "197140",
+        "title": "USR-04 — Suspensions and bans"
+      },
+      "USR-05": {
+        "id": "66751",
+        "title": "USR-05 — Organisation verification"
+      },
+      "USR-06": {
+        "id": "786705",
+        "title": "USR-06 — Support inbox and console"
+      },
+      "USR-07": {
+        "id": "754289",
+        "title": "USR-07 — Help centre, complaints handling and SLAs"
+      },
+      "USR-08": {
+        "id": "66831",
+        "title": "USR-08 — Feedback surveys and NPS"
+      },
+      "USR-09": {
+        "id": "688434",
+        "title": "USR-09 — Deceased-user handling"
+      },
+      "GMA-01": {
+        "id": "754257",
+        "title": "GMA-01 — Badge and achievement definitions"
+      },
+      "GMA-02": {
+        "id": "721329",
+        "title": "GMA-02 — Tiers and award ladders"
+      },
+      "GMA-03": {
+        "id": "197172",
+        "title": "GMA-03 — Leaderboard configuration and moderation"
+      },
+      "GMA-04": {
+        "id": "721345",
+        "title": "GMA-04 — Honorary donor nomination management"
+      },
+      "GMA-05": {
+        "id": "66799",
+        "title": "GMA-05 — Partner offers, points and souvenir catalogue"
+      },
+      "GMA-06": {
+        "id": "66847",
+        "title": "GMA-06 — Campaign badge and bonus rules"
+      },
+      "GMA-07": {
+        "id": "786737",
+        "title": "GMA-07 — Referral, team and league administration"
+      },
+      "GMA-08": {
+        "id": "688450",
+        "title": "GMA-08 — Donation evidence verification (platform queue)"
+      },
+      "PRA-01": {
+        "id": "786721",
+        "title": "PRA-01 — Consent texts, terms and privacy notices management"
+      },
+      "PRA-02": {
+        "id": "721377",
+        "title": "PRA-02 — Data-subject request console, legal hold and retention monitoring"
+      },
+      "PRA-03": {
+        "id": "623394",
+        "title": "PRA-03 — Legal agreements and undertakings register"
+      },
+      "PRA-04": {
+        "id": "721393",
+        "title": "PRA-04 — Authority and third-party disclosure request register"
+      },
+      "PRA-05": {
+        "id": "721409",
+        "title": "PRA-05 — Security incident and personal-data breach register"
+      },
+      "PRA-06": {
+        "id": "721425",
+        "title": "PRA-06 — Access review and sensitive-access anomaly alerts"
+      },
+      "ANA-01": {
+        "id": "623410",
+        "title": "ANA-01 — National dashboard"
+      },
+      "ANA-02": {
+        "id": "197204",
+        "title": "ANA-02 — Funnel, retention, effectiveness and trust-and-safety analytics"
+      },
+      "ANA-03": {
+        "id": "721436",
+        "title": "ANA-03 — Regional and centre comparison reports"
+      },
+      "ANA-04": {
+        "id": "623442",
+        "title": "ANA-04 — Data exports and open data"
+      },
+      "OPS-01": {
+        "id": "786753",
+        "title": "OPS-01 — Audit log viewer and compliance reports"
+      },
+      "OPS-02": {
+        "id": "819617",
+        "title": "OPS-02 — Notification delivery monitoring"
+      },
+      "OPS-03": {
+        "id": "623426",
+        "title": "OPS-03 — Integration management"
+      },
+      "OPS-04": {
+        "id": "786769",
+        "title": "OPS-04 — Data import and migration tools"
+      },
+      "OPS-05": {
+        "id": "66863",
+        "title": "OPS-05 — System status and incident communications"
+      }
+    },
+    "found": {
+      "found:04": {
+        "id": "688467",
+        "title": "04 Open decisions register"
+      },
+      "found:05": {
+        "id": "688558",
+        "title": "05 Feature inventory (226 features)"
+      },
+      "found:00": {
+        "id": "623458",
+        "title": "00 Glossary, personas, roles and conventions"
+      },
+      "found:01": {
+        "id": "721457",
+        "title": "01 Domain rules (Uzbekistan default rule profile)"
+      },
+      "found:03": {
+        "id": "623493",
+        "title": "03 Uzbekistan context"
+      },
+      "found:02": {
+        "id": "819634",
+        "title": "02 Lifecycles (canonical state machines)"
+      },
+      "found:00:c1": {
+        "id": "197220",
+        "title": "00 Part C1 — Roles, identity levels, role catalogue, designations (§4.1–4.5)"
+      },
+      "found:00:a4": {
+        "id": "786785",
+        "title": "00 Part A4 — Glossary: trust, rules, portals, words to avoid (§2.14–2.17)"
+      },
+      "found:00:a3": {
+        "id": "623677",
+        "title": "00 Part A3 — Glossary: growth, messages, privacy, accounts (§2.10–2.13)"
+      },
+      "found:00:b": {
+        "id": "819945",
+        "title": "00 Part B — Personas (§3)"
+      },
+      "found:00:a2": {
+        "id": "820326",
+        "title": "00 Part A2 — Glossary: eligibility, visits, facilities, stock, recognition (§2.5–2.9)"
+      },
+      "found:00:a1": {
+        "id": "197351",
+        "title": "00 Part A1 — Glossary: people, requests, donations, blood groups (§2.1–2.4)"
+      },
+      "found:00:d": {
+        "id": "721516",
+        "title": "00 Part D — Shared conventions for PRDs (§5)"
+      },
+      "found:01:s6-9": {
+        "id": "754321",
+        "title": "01 Part 2 — §6–9 Permanent deferrals, questionnaire, laboratory screening, plasma quarantine"
+      },
+      "found:01:s10-15": {
+        "id": "820533",
+        "title": "01 Part 3 — §10–15 Compatibility, shelf lives, regular and honorary donors, guarantees, adverse reactions, advice"
+      },
+      "found:01:s2-5": {
+        "id": "754386",
+        "title": "01 Part 1 — §2–5 Donation types, intervals, eligibility thresholds, temporary deferrals"
+      },
+      "found:01:s16-18": {
+        "id": "786900",
+        "title": "01 Part 4 — §16–18 Where features use the rules, confirmation register, sources"
+      },
+      "found:02:s8": {
+        "id": "197567",
+        "title": "02 Part 3 — §8 Donor status, deferral and identity"
+      },
+      "found:02:s3-6": {
+        "id": "721695",
+        "title": "02 Part 1 — §3–6 Request, pledge, replacement case, appointment and walk-in intent"
+      },
+      "found:02:s7": {
+        "id": "623848",
+        "title": "02 Part 2 — §7 Attendance and donation"
+      },
+      "found:02:s13-14": {
+        "id": "754439",
+        "title": "02 Part 6 — §13–14 Trust, moderation, stock, shortage and broadcast"
+      },
+      "found:02:s11-12": {
+        "id": "754562",
+        "title": "02 Part 5 — §11–12 Drives, events and recognition"
+      },
+      "found:02:s9-10": {
+        "id": "721826",
+        "title": "02 Part 4 — §9–10 Blood centre, sites, accounts and staff"
+      },
+      "found:05:plt-don": {
+        "id": "721998",
+        "title": "05 Part 1 — Features of the Platform (PLT) and the Donor and Recipient Portal (DON)"
+      },
+      "found:02:s15-17": {
+        "id": "754717",
+        "title": "02 Part 7 — §15–17 Cross-machine cascades, parameters and timer defaults, open items"
+      },
+      "found:05:bcp-adm": {
+        "id": "623993",
+        "title": "05 Part 2 — Features of the Blood Center Portal (BCP) and the Admin Portal (ADM)"
+      },
+      "found:05:deps": {
+        "id": "787053",
+        "title": "05 Part 3 — Dependency overview, implementation order and ID changes"
+      },
+      "found:00:c2": {
+        "id": "624385",
+        "title": "00 Part C2 — Permission matrix (§4.6)"
+      },
+      "found:00:c3": {
+        "id": "722323",
+        "title": "00 Part C3 — Segregation of duties and access safeguards (§4.7)"
+      },
+      "found:00:e1": {
+        "id": "197693",
+        "title": "00 Part E1 — Unverified and proposed items; index of rule-profile parameters (§6–7.1)"
+      },
+      "found:00:e2": {
+        "id": "722394",
+        "title": "00 Part E2 — Index of lifecycle machines, states, timers and limits (§7.2–7.3)"
+      },
+      "found:00:e3": {
+        "id": "624338",
+        "title": "00 Part E3 — Index of roles, message classes, open decisions and other code families (§7.4–7.7)"
+      }
+    },
+    "implementation-plan": {
+      "id": "11206661",
+      "title": "Implementation plan"
+    }
+  }
+}

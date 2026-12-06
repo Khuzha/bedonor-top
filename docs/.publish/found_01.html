@@ -1,0 +1,410 @@
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Document</td>
+<td>Foundations 01, Domain rules</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for medical and legal review</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>0.1, 13 October 2026</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Lead product manager</td>
+</tr>
+<tr>
+<td>Reviewers required</td>
+<td>Republican Blood Transfusion Center (RBTC), Ministry of Health (MoH), legal</td>
+</tr>
+<tr>
+<td>Cited by</td>
+<td>Every PRD, in particular <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313">RUL-01</a>..06, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>..05, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>..10, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185">GAM-01</a>..09, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996">DNR-02</a>..06, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463">SHD-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a>..03, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463">LCY-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623218">STK-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753969">DPR-05</a>..07</td>
+</tr>
+<tr>
+<td>Related</td>
+<td>Open decisions register (foundations 04), Feature inventory (foundations 05 and docs/research/00-feature-inventory.md)</td>
+</tr>
+</tbody></table>
+<h2>How to use this document</h2>
+<p>This page is the single source for every medical, legal and recognition number Bedonor uses. A PRD never restates a value: it cites the parameter name and its section in the format of 00-glossary-and-roles.md §5.5 (for example <code>interval.whole_blood_to_whole_blood.male_months</code> [01 §3.3]) or the rule code and its section (for example deferral TD-07 [01 §5.2], question Q-11 [01 §7.3], rule R-INT-03 [01 §3.1]). Every value here is a default of the Uzbekistan rule profile that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313">RUL-01</a> seeds and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a>/CFG-03 later edit with versions and effective dates, so a Ministry order changes a parameter, not a PRD. Each row names its source and a verification status, and every value that the Ministry of Health or the Republican Blood Transfusion Center still has to confirm carries a confirmation ID (CNF-nn) listed in §17; PRDs assume the stated default until the owner decides, and link the CNF row and, where one exists, the row of the open decisions register (OD-nn). The rules engine is advisory for donors and becomes authoritative only when a centre physician records a decision; nothing here is clinical guidance for staff beyond what the cited acts already say.</p>
+<h2>1. Conventions and sources</h2>
+<h3>1.1 Source codes</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Act or source</th>
+<th>What it supplies</th>
+<th>How it was checked</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UZ-LAW</td>
+<td>Law No. 402-II &quot;On donation of blood and its components&quot; (30.08.2002, amended to ZRU-1109 of 30.12.2025)</td>
+<td>Age 18, free and paid donation, donor rights, frequency cap, days off, Faxriy donor reward</td>
+<td>Arts. 2, 4–9, 17–21 read on lex.uz, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-REG</td>
+<td>MoH Regulation on the procedure for donating blood and its components (Order 423 of 16.12.2013, registered No. 2556 on 15.01.2014; amendments 2556-1 of 2016, 3313 of 2021, 2556-2 of 2022, 3831 of 06.05.2026)</td>
+<td>Thresholds, volumes, intervals, tests, questionnaire (Appendix 1), deferral lists (Appendix 2), emergency care (Appendix 3), records</td>
+<td>Full consolidated Uzbek text read on lex.uz, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-RES202</td>
+<td>Cabinet of Ministers Resolution No. 202 of 23.07.2014 on the &quot;O&#39;zbekiston Respublikasi faxriy donori&quot; badge (as amended by PP-348 and PP-19)</td>
+<td>Faxriy donor thresholds, process, reward, rights</td>
+<td>Uzbek and Russian texts read, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-PP348</td>
+<td>Presidential Resolution PP-348 of 09.08.2022</td>
+<td>15 BRV reward, regular-donor family entitlement, meal norm, Donor Week, donor app duties, two-stage testing from 2024</td>
+<td>Relevant items read, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-PP19</td>
+<td>Presidential Resolution PP-19 of 20.01.2026</td>
+<td>Mandatory two-stage screening and SOPs from 01.10.2026, e-accounting from 01.03.2027, 2030 targets</td>
+<td>Read, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-LC</td>
+<td>Labor Code ZRU-798 of 28.10.2022, Arts. 228 and 283</td>
+<td>Release from work, extra rest day, proof by blood-service certificate, leave at a convenient time for Faxriy donors</td>
+<td>Read, 13.10.2026</td>
+</tr>
+<tr>
+<td>UZ-PRAC</td>
+<td>Republican Blood Transfusion Center practice (qonber.uz, hematology.uz, interviews, nchpl.uz)</td>
+<td>Standard volume, age practice, procedure times, preparation advice</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>UZ-HL / UZ-PDL</td>
+<td>Health Law 265-I (Art. 45 confidentiality); Personal Data Law ZRU-547</td>
+<td>Confidentiality and consent constraints</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>RU-1166n</td>
+<td>Russian MoH Order 1166n of 28.10.2020</td>
+<td>Reference interval matrix, deferral lists, laboratory algorithm, apheresis volumes</td>
+<td>Appendices read on legalacts.ru, 13.10.2026</td>
+</tr>
+<tr>
+<td>RU-797</td>
+<td>Russian Government Decree 797 of 22.06.2019</td>
+<td>Plasma quarantine, shelf lives, compatibility, withdrawal</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>UK</td>
+<td>JPAC Donor Selection Guidelines, Red Book, NHSBT</td>
+<td>Reference values, adverse-event standard, aftercare</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>US</td>
+<td>21 CFR 630.10 and 610.53, American Red Cross</td>
+<td>Reference values, shelf lives</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>EU / UA / BY</td>
+<td>Directive 2004/33/EC, DonorUA and Ukrainian MoH, blood.by</td>
+<td>Reference values</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>WHO</td>
+<td>WHO fact sheet on blood safety</td>
+<td>Four mandatory markers, voluntary unpaid donation</td>
+<td>Research reports only</td>
+</tr>
+<tr>
+<td>ISBT-2014</td>
+<td>ISBT/IHN/AABB Standard for Surveillance of Complications Related to Blood Donation (2014)</td>
+<td>Adverse-reaction taxonomy</td>
+<td>Recalled in research; not read</td>
+</tr>
+</tbody></table>
+<h3>1.2 Verification status and confirmation markers</h3>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V</td>
+<td>Verified: the value was read in the primary Uzbek or Russian text on 13.10.2026</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Research: taken from the research reports (foreign primary sources or secondary Uzbek sources)</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Proposal: a Bedonor default with no regulatory value behind it</td>
+</tr>
+<tr>
+<td>Confirm: owner (CNF-nn)</td>
+<td>The value must be confirmed by the named owner (MoH, RBTC, MoH + RBTC or legal) before launch; the PRDs assume the default until then; §17 lists every item</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No confirmation needed from the MoH or RBTC: V values with unambiguous wording, and P values that are pure product decisions owned by Bedonor; all still pass the routine medical sign-off of the profile</td>
+</tr>
+</tbody></table>
+<h3>1.3 Parameter names and units</h3>
+<ol>
+<li>Names are lowercase dotted paths: <code>family.subject.qualifier_unit</code>, for example <code>eligibility.hb.male_min_g_per_l</code>.</li>
+<li>Families: <code>donation_type</code>, <code>interval</code>, <code>cap</code>, <code>eligibility</code>, <code>clearance</code>, <code>deferral</code>, <code>result</code>, <code>quarantine</code>, <code>matching</code>, <code>shelf_life</code>, <code>recognition</code>, <code>benefit</code>, <code>constant</code>, <code>adverse</code>, <code>aftercare</code>.</li>
+<li>Donation-type tokens used in names: <code>whole_blood</code>, <code>plasma</code>, <code>platelets</code>, <code>red_cells_single</code> (one red-cell unit by apheresis), <code>red_cells_double</code>, <code>granulocytes</code>, <code>multicomponent</code>, <code>autologous</code>.</li>
+<li>Unit suffixes: <code>_hours</code>, <code>_days</code>, <code>_months</code>, <code>_years</code>, <code>_ml</code>, <code>_l</code>, <code>_kg</code>, <code>_cm</code>, <code>_g_per_l</code>, <code>_percent</code>, <code>_mmhg</code>, <code>_bpm</code>, <code>_c</code>, <code>_count</code>, <code>_x10e9_per_l</code>, <code>_uzs</code>. A value without a suffix is a flag, an enumeration or a list.</li>
+<li>Each parameter carries in the profile: value, unit, source code with article, status (V, R, P), effective-from date, version and confirmation ID.</li>
+</ol>
+<h3>1.4 Date arithmetic and time zone</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R-DATE-01 Time zone</td>
+<td>All dates and times are Asia/Tashkent (UTC+5).</td>
+</tr>
+<tr>
+<td>R-DATE-02 Day intervals</td>
+<td>&quot;N days after date D&quot; means eligible from D + N calendar days (RU-1166n counts calendar days between donations).</td>
+</tr>
+<tr>
+<td>R-DATE-03 Month intervals</td>
+<td>&quot;N months after date D&quot; means eligible from the same day of the month N months later; if that day does not exist, from the first day of the following month. This is never earlier than the act&#39;s wording (UZ-REG states months, not days).</td>
+</tr>
+<tr>
+<td>R-DATE-04 Year intervals</td>
+<td>Same calendar date N years later; 29 February maps to 1 March.</td>
+</tr>
+<tr>
+<td>R-DATE-05 Hour intervals</td>
+<td>Counted from the recorded time of the event; when only the date is known, from the end of that day (conservative).</td>
+</tr>
+<tr>
+<td>R-DATE-06 &quot;Per year&quot; limits</td>
+<td>Counted over a rolling 365-day window ending on the planned donation date (P, confirm: MoH + RBTC, CNF-14). UZ-REG says &quot;in a year&quot; without defining the window.</td>
+</tr>
+<tr>
+<td>R-DATE-07 Unknown start date</td>
+<td>Donor self-check: the deferral starts today (conservative). Centre: the physician records the date or applies &quot;pending review&quot;.</td>
+</tr>
+</tbody></table>
+<h3>1.5 Rule strength and overrides</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Behaviour</th>
+<th>Who may override</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1</td>
+<td>Legal hard stop</td>
+<td>Blocks booking, pledges and recording of a donation</td>
+<td>Nobody; a centre may only tighten</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Legal with physician exception</td>
+<td>Blocks unless the physician records the exception the act allows (for example the written conclusion of UZ-REG Art. 24)</td>
+<td>Physician (shifokor-terapevt), with written justification</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Clinical default</td>
+<td>Blocks for the visit; physician may override with justification where §4 says so</td>
+<td>Physician</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Advisory</td>
+<td>Shown to donors only (self-check, self-reported data); never blocks a centre</td>
+<td>Not applicable</td>
+</tr>
+</tbody></table>
+<p>R-OVR-01: A centre may tighten any value (longer interval, lower cap, narrower range) within its settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>); it may never loosen a value below the legal floor shown in this document.
+R-OVR-02: Every override records the physician, reason, date and the rule overridden (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a> audit).
+R-OVR-03: Self-reported donations, self-deferrals and home questionnaire answers are L4: they move donor-facing dates later and flag bookings &quot;verify at desk&quot;, but only centre-recorded donations and deferrals block (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>).</p>
+<h3>1.6 Terms used</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Uzbek</th>
+<th>Russian</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Free donation</td>
+<td>beg&#39;araz, bepul</td>
+<td>безвозмездная</td>
+<td>Donation without payment; a meal or meal compensation is a statutory guarantee, not payment (UZ-LAW Art. 17)</td>
+</tr>
+<tr>
+<td>Paid (active) donor</td>
+<td>pullik (faol) donor</td>
+<td>платный (активный) донор</td>
+<td>Person who donates for a fee (UZ-REG Art. 1); &quot;active&quot; is a synonym of paid in the act</td>
+</tr>
+<tr>
+<td>Honorary donor</td>
+<td>&quot;O&#39;zbekiston Respublikasi faxriy donori&quot;</td>
+<td>Почётный донор Республики Узбекистан</td>
+<td>State badge under UZ-LAW Art. 21 and UZ-RES202</td>
+</tr>
+<tr>
+<td>Donor certificate</td>
+<td>Donor guvohnomasi</td>
+<td>удостоверение донора</td>
+<td>Issued after a repeat donation (UZ-REG Art. 40)</td>
+</tr>
+<tr>
+<td>Unified Donor Centre</td>
+<td>Yagona donorlik markazi</td>
+<td>Единый донорский центр</td>
+<td>National donor information base checked at registration and told of exclusions (UZ-REG Arts. 13, 41); the inventory calls it the National Donor Centre</td>
+</tr>
+<tr>
+<td>Examining physician</td>
+<td>shifokor-terapevt</td>
+<td>врач-терапевт</td>
+<td>Decides suitability and volume (UZ-REG Art. 21)</td>
+</tr>
+<tr>
+<td>Regular donor</td>
+<td>not verified</td>
+<td>постоянный донор</td>
+<td>Donor giving blood at least three times a year (UZ-PP348 item 4(в))</td>
+</tr>
+<tr>
+<td>Temporary / permanent deferral</td>
+<td>vaqtincha chetlashtirish / butunlay rad etish</td>
+<td>временный / постоянный отвод</td>
+<td>UZ-REG Appendix 2 Sections II and I</td>
+</tr>
+</tbody></table>
+<h3>1.7 Corrections to the research reports</h3>
+<p>PRD authors who read the research should apply these corrections; they come from the primary texts read on 13.10.2026.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Research said</th>
+<th>Primary text says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Russian interval matrix</td>
+<td>2-unit red cells → 1-unit red cells 120 days; → plasma, platelets, granulocytes 30 days (inferred)</td>
+<td>90 days; 60, 60 and 60 days</td>
+<td>RU-1166n Appendix 7</td>
+</tr>
+<tr>
+<td>Uzbek type-switch rule</td>
+<td>Whole blood → apheresis 1 month only</td>
+<td>Also UZ-REG Art. 48: when donation types differ, the interval before plasmapheresis is 1 month</td>
+<td>UZ-REG Arts. 37, 48</td>
+</tr>
+<tr>
+<td>Plasma-donor clearances</td>
+<td>&quot;Regulation 2556 paragraph 46&quot; (also cited in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819345">RUL-06</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>)</td>
+<td>Arts. 30–33 (paragraph 46 is the plasma volume cap)</td>
+<td>UZ-REG</td>
+</tr>
+<tr>
+<td>Platelet donors and aspirin</td>
+<td>Not mentioned for Uzbekistan</td>
+<td>No platelet donation within 3 days of aspirin or platelet-function drugs</td>
+<td>UZ-REG Art. 35</td>
+</tr>
+<tr>
+<td>Heavy or harmful work</td>
+<td>Not mentioned</td>
+<td>At least 12 hours between donation and return to such work</td>
+<td>UZ-REG Art. 49</td>
+</tr>
+<tr>
+<td>Temporary list</td>
+<td>Partial list from qonber.uz</td>
+<td>25 items including typhoid 1 year, acute rheumatic fever 2 years, other infections 6 months, brucellosis 2 years with a fractionation exception</td>
+<td>UZ-REG Appendix 2 Section II</td>
+</tr>
+<tr>
+<td>Donor categories</td>
+<td>free, paid, active, reserve, replacement, immune plasma</td>
+<td>Current text has free and paid (active) by basis; whole-blood, plasma (immune, isoimmune) and blood-cell donors by type; no &quot;reserve&quot; or &quot;replacement&quot; category</td>
+<td>UZ-REG Arts. 1, 11, 15</td>
+</tr>
+<tr>
+<td>Faxriy reward unit</td>
+<td>15 BRV</td>
+<td>Uzbek text: 15 BRV (Law and Resolution agree); the Russian translation of Resolution 202 wrongly says &quot;minimum wage&quot;</td>
+<td>UZ-LAW Art. 21; UZ-RES202 ¶3¹</td>
+</tr>
+<tr>
+<td>Regular-donor relatives</td>
+<td>&quot;close relatives&quot;</td>
+<td>Parents, spouse, children, brothers and sisters, spouse&#39;s parents</td>
+<td>UZ-PP348 item 4(в)</td>
+</tr>
+<tr>
+<td>Milestone certificates</td>
+<td>Product idea (badges at 10/20/30)</td>
+<td>PP-348 programme item 11.3 orders certificates of I, II and III degree for 10, 20 and 30 donations</td>
+<td>UZ-PP348 Appendix 1</td>
+</tr>
+</tbody></table>
+<h2>Pages of this document</h2>
+<p><em>This document is published as one page per group of sections. Section numbers are unchanged, so citations such as [01 §n] point to the page that holds section n.</em></p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 Part 1 — §2–5 Donation types, intervals, eligibility thresholds, temporary deferrals</td>
+<td>§2, §3, §4, §5</td>
+</tr>
+<tr>
+<td>01 Part 2 — §6–9 Permanent deferrals, questionnaire, laboratory screening, plasma quarantine</td>
+<td>§6, §7, §8, §9</td>
+</tr>
+<tr>
+<td>01 Part 3 — §10–15 Compatibility, shelf lives, regular and honorary donors, guarantees, adverse reactions, advice</td>
+<td>§10, §11, §12, §13, §14, §15</td>
+</tr>
+<tr>
+<td>01 Part 4 — §16–18 Where features use the rules, confirmation register, sources</td>
+<td>§16, §17, §18</td>
+</tr>
+</tbody></table>
+<div data-type="extension" data-extension-key="children" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"all":{"value":"false"},"depth":{"value":"1"}},"macroMetadata":{"schemaVersion":{"value":"2"},"title":"Child pages"}}'></div>

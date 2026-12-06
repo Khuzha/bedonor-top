@@ -1,0 +1,23 @@
+# Research — overview
+
+Before any feature was named, eleven reports looked at how existing blood-donation services are built and at the Uzbekistan context Bedonor must fit. The feature inventory was derived from these reports and then revised after three expert critiques (consumer growth and real behaviour in Uzbekistan; blood-service operations and medical safety; platform operations, privacy law and trust and safety). PRDs cite the reports as sources; facts the reports could not verify are marked "(inferred)" in the reports and "(unverified)" in the foundations.
+
+| Report | What it covers | Use it for |
+|---|---|---|
+| [Competitive research summary](01-competitive-research-summary.md) | The takeaways from the ten detailed reports that shaped the PRDs: what to replicate, what to adapt, what to avoid | Start here |
+| [DonorSearch (donorsearch.org, Russia)](donorsearch.md) | The closest reference model: donor profiles and donation ledgers, the request board, centre pages, bonuses and gamification, its public API and app, observed from the live site and 35 sources | Donor profile, requests, recognition, Telegram-first behaviour |
+| [NHS Blood and Transplant — Give Blood](nhs-give-blood.md) | England's national service: online booking, eligibility checker, donor journey, stock levels, the Give Blood app, haemovigilance (SHOT), UK-wide rule documents | Appointments, eligibility, stock indicator, centre operations |
+| [American Red Cross — redcrossblood.org and the Blood Donor App](american-red-cross.md) | RapidPass pre-screening, scheduler, drives and SleevesUp virtual drives, rewards, 30+ app release notes | Pre-visit questionnaire, drives, gamification |
+| [National blood services](national-services.md) | Lifeblood (Australia), Canadian Blood Services, DRK (Germany), Magen David Adom (Israel), Türk Kızılay (Turkey), Singapore, Hong Kong, Japanese Red Cross, SNBTS (Scotland) | Patterns beyond the two main references; what a national service offers donors |
+| [Community blood-request matching platforms](matching-platforms.md) | Platforms that sit between willing donors, patient requests and licensed centres (BloodConnect, Blood Link, Roktoshare and others), none of which collects blood itself | Request posting, matching, moderation, trust and abuse |
+| [Uzbekistan context](uzbekistan-context.md) | The legal framework for donation, the structure of the national blood service, how people find donors today, identity, messaging, maps, languages, geography and personal-data rules | Every local rule; the source of the Uzbekistan context foundation document |
+| [Medical and domain rules](medical-rules.md) | Rule tables a product can encode: eligibility thresholds, intervals, deferrals, testing, quarantine, compatibility, shelf life, adverse reactions, post-donation advice, ethics, compared across Uzbekistan, Russia, the UK, the US, the EU, Ukraine, Belarus and WHO | The source of the domain rules foundation document |
+| [Gamification and donor-retention mechanics](gamification.md) | The mechanics used by donor products, what retention research says works and backfires, and proposed Uzbekistan adaptations | Badges, tiers, leaderboards, honorary-donor tracking, retention messaging |
+| [Blood centre operations and centre-facing software](center-operations.md) | The regulated core (Blood Establishment Computer Systems) and the donor-engagement layer around it: scheduling, intake, screening, inventory, recalls, haemovigilance | The Blood Center Portal: what Bedonor records and what stays in the centre's own system |
+| [Blood drives, events and organisational donor programmes](drives-and-organizations.md) | Hosted and virtual drives, team pages, corporate and student programmes, national donor days, volunteer coordinators, mobile-unit planning, media kits | Drives, organisations, growth |
+
+## From research to features
+
+The master feature inventory (the local file `docs/research/00-feature-inventory.md`, 25,000 words) is the long form of the inventory: every feature with its research references, the ID changes made during the critiques, the open decisions register, the dependency overview and the working rules used in the PRD phase. Its lean, published form is the [feature inventory](../foundations/05-feature-inventory.md) in the Foundations section, which is what PRDs cite; `feature-inventory.json` next to it is the same inventory as data.
+
+Research dates are 13 October 2026. Where a report could only observe a service from outside, it says so; where the Uzbekistan facts rest on secondary sources, the Uzbekistan context document lists them as unverified facts with the owner who can confirm them.

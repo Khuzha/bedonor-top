@@ -1,0 +1,1538 @@
+{
+  "docs/.claude/settings.local.json": {
+    "mtime": 1791835679.7739956,
+    "seen": 1794293536.112208,
+    "ast_hash": "9f2dcdd34b6f8c63a40db8ee25af63e1",
+    "semantic_hash": "9f2dcdd34b6f8c63a40db8ee25af63e1"
+  },
+  "docs/.confluence-ids.json": {
+    "mtime": 1791891868.2116995,
+    "seen": 1794293536.112211,
+    "ast_hash": "c07e5670eec47e60100b85df42cfa7b8",
+    "semantic_hash": "c07e5670eec47e60100b85df42cfa7b8"
+  },
+  "docs/.publish/bodies-index-foundations.json": {
+    "mtime": 1791891624.4155624,
+    "seen": 1794293536.112213,
+    "ast_hash": "7b366b41ba9cda6899af55ab899b686f",
+    "semantic_hash": "7b366b41ba9cda6899af55ab899b686f"
+  },
+  "docs/.publish/bodies-index-portals.json": {
+    "mtime": 1791898800.0560784,
+    "seen": 1794293536.112214,
+    "ast_hash": "e280d5983cf6294f3743051fa0232e97",
+    "semantic_hash": "e280d5983cf6294f3743051fa0232e97"
+  },
+  "docs/.publish/found/manifest.json": {
+    "mtime": 1791891622.329616,
+    "seen": 1794293536.112216,
+    "ast_hash": "96338b2008cea58c462b9735ebe8905c",
+    "semantic_hash": "96338b2008cea58c462b9735ebe8905c"
+  },
+  "docs/.publish/links.json": {
+    "mtime": 1791898800.0549624,
+    "seen": 1794293536.112216,
+    "ast_hash": "fb76f113ad18e9931ef1938f1b96f6c0",
+    "semantic_hash": "fb76f113ad18e9931ef1938f1b96f6c0"
+  },
+  "docs/.publish/skeleton.json": {
+    "mtime": 1791889817.763147,
+    "seen": 1794293536.1122172,
+    "ast_hash": "256e3f99d45cc91b61b5d44354cda050",
+    "semantic_hash": "256e3f99d45cc91b61b5d44354cda050"
+  },
+  "docs/prd/plan.json": {
+    "mtime": 1791863706.1298585,
+    "seen": 1794293536.1122181,
+    "ast_hash": "80c42e52cb1e07abd263a1a38a26d5f1",
+    "semantic_hash": "80c42e52cb1e07abd263a1a38a26d5f1"
+  },
+  "docs/research/feature-inventory.json": {
+    "mtime": 1791863554.8098378,
+    "seen": 1794293536.1122189,
+    "ast_hash": "a7349f61312921818d45f4c52bd2f83d",
+    "semantic_hash": "a7349f61312921818d45f4c52bd2f83d"
+  },
+  "docs/.publish/.tmp.md": {
+    "mtime": 1791891868.3762372,
+    "seen": 1794293536.1122198,
+    "ast_hash": "75bba92468954374f3dc6ce77d02fd78",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-a1.md": {
+    "mtime": 1791891622.3048866,
+    "seen": 1794293536.112221,
+    "ast_hash": "832a3b764256856df10c4429a31ae9d4",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-a2.md": {
+    "mtime": 1791891622.3067575,
+    "seen": 1794293536.112222,
+    "ast_hash": "7f8e8f1469a06bd12ed90d767293732d",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-a3.md": {
+    "mtime": 1791891622.3074083,
+    "seen": 1794293536.112222,
+    "ast_hash": "835ddc5cd175d02d9bdcf73be1d41775",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-a4.md": {
+    "mtime": 1791891622.307846,
+    "seen": 1794293536.112223,
+    "ast_hash": "add86fe88ad0041c7f7c744ab7ca4d8c",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-b.md": {
+    "mtime": 1791891622.308578,
+    "seen": 1794293536.112224,
+    "ast_hash": "e8c52443eca80365a102e3bdcc829afe",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-c1.md": {
+    "mtime": 1791891622.3092458,
+    "seen": 1794293536.112225,
+    "ast_hash": "304c7b870d57f09093a93f2d6ce67d7f",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-c2.md": {
+    "mtime": 1791891622.3099437,
+    "seen": 1794293536.112226,
+    "ast_hash": "59b4ae185024e1b7734e3d310b995d33",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-c3.md": {
+    "mtime": 1791891622.3107855,
+    "seen": 1794293536.112226,
+    "ast_hash": "76c9f197c5b6730037e80611b8a7e0fd",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-d.md": {
+    "mtime": 1791891622.3110688,
+    "seen": 1794293536.112227,
+    "ast_hash": "cb80e9edd5e11acbd1ad6c98f4425602",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-e.md": {
+    "mtime": 1791890574.4120438,
+    "seen": 1794293536.1122282,
+    "ast_hash": "885741a5761051c79ea0bad4498bb3ec",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-e1.md": {
+    "mtime": 1791891622.3117933,
+    "seen": 1794293536.112229,
+    "ast_hash": "1e49c18e9242c9945e1827cf9bb9fc60",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-e2.md": {
+    "mtime": 1791891622.3123505,
+    "seen": 1794293536.1122298,
+    "ast_hash": "d48f7da81b0dd8611a086e6279e81e43",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00-e3.md": {
+    "mtime": 1791891622.3128612,
+    "seen": 1794293536.1122298,
+    "ast_hash": "3376828540bf0ab097006a18a6ef83bb",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/00.md": {
+    "mtime": 1791891622.3132374,
+    "seen": 1794293536.112231,
+    "ast_hash": "c49e03b5652e3fc38ae9a06562fc6242",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/01-s10-15.md": {
+    "mtime": 1791891622.3167493,
+    "seen": 1794293536.112232,
+    "ast_hash": "583cb5d029011ad1893045530f4160d5",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/01-s16-18.md": {
+    "mtime": 1791891622.3175862,
+    "seen": 1794293536.112233,
+    "ast_hash": "7cfdd4d9d83e486fd89d3e1f6e6a240f",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/01-s2-5.md": {
+    "mtime": 1791891622.3145833,
+    "seen": 1794293536.1122339,
+    "ast_hash": "bb1a59c860fdfaf9983d90c812bf938b",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/01-s6-9.md": {
+    "mtime": 1791891622.3160813,
+    "seen": 1794293536.1122339,
+    "ast_hash": "10b1c97c66695765a937ece74294243b",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/01.md": {
+    "mtime": 1791891622.3180566,
+    "seen": 1794293536.112235,
+    "ast_hash": "613d8721f237efda4ac2e8bd68c0c8b6",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s11-12.md": {
+    "mtime": 1791891622.3234096,
+    "seen": 1794293536.112236,
+    "ast_hash": "120b114f37527ba553935a38cd4a6356",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s13-14.md": {
+    "mtime": 1791891622.3242743,
+    "seen": 1794293536.112237,
+    "ast_hash": "74be39ac0f8100a88597a67c32f3b453",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s15-17.md": {
+    "mtime": 1791891622.3248549,
+    "seen": 1794293536.112237,
+    "ast_hash": "bed1704ea8cb467de75aa8a32133ef3a",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s3-6.md": {
+    "mtime": 1791891622.3200178,
+    "seen": 1794293536.1122382,
+    "ast_hash": "16b0cc547e8253517685f987752e743d",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s7.md": {
+    "mtime": 1791891622.3208005,
+    "seen": 1794293536.1122391,
+    "ast_hash": "879dcb96bf04396d59b8e044a9e72b7f",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s8.md": {
+    "mtime": 1791891622.3217866,
+    "seen": 1794293536.11224,
+    "ast_hash": "d191a623e87a63588daf3084fec93764",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02-s9-10.md": {
+    "mtime": 1791891622.322755,
+    "seen": 1794293536.11224,
+    "ast_hash": "e621b34556036dbdd3ff6596287c6ce8",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/02.md": {
+    "mtime": 1791891622.3255384,
+    "seen": 1794293536.1122408,
+    "ast_hash": "5464443ce235769ab465a9d9e0573e98",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/03.md": {
+    "mtime": 1791891622.326551,
+    "seen": 1794293536.112242,
+    "ast_hash": "a2182d7718187d6b74aa3f38352260d7",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/04.md": {
+    "mtime": 1791891622.327318,
+    "seen": 1794293536.112243,
+    "ast_hash": "839ab41e794f5167b78cf2394ea65b34",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/05-bcp-adm.md": {
+    "mtime": 1791891622.3285418,
+    "seen": 1794293536.112244,
+    "ast_hash": "53e3adbce8bfa889e0f4daf88f0fe410",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/05-deps.md": {
+    "mtime": 1791891622.329049,
+    "seen": 1794293536.112244,
+    "ast_hash": "f666f7f1084ca9eea37870181ac21e91",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/05-plt-don.md": {
+    "mtime": 1791891622.3281543,
+    "seen": 1794293536.112245,
+    "ast_hash": "41031e8e5e312dd4f9d91c0c1429fea2",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found/05.md": {
+    "mtime": 1791891622.3294399,
+    "seen": 1794293536.112246,
+    "ast_hash": "b54a3c9da3a2d13a92034e96c538d683",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00.html": {
+    "mtime": 1791891622.4345016,
+    "seen": 1794293536.112247,
+    "ast_hash": "5002916af8896f2bef389ee23cb4a83a",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_a1.html": {
+    "mtime": 1791891622.517319,
+    "seen": 1794293536.1122482,
+    "ast_hash": "1a11dcf703b8613622f9750ddf1db66b",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_a2.html": {
+    "mtime": 1791891622.586134,
+    "seen": 1794293536.1122482,
+    "ast_hash": "b17b454ac4873e66dcea8b6094380981",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_a3.html": {
+    "mtime": 1791891622.6456952,
+    "seen": 1794293536.1122491,
+    "ast_hash": "6c124b25f47a91c86e4f2c27930fd75a",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_a4.html": {
+    "mtime": 1791891622.7068436,
+    "seen": 1794293536.11225,
+    "ast_hash": "624d1d9bcc6ef74903edc5ca11c36157",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_b.html": {
+    "mtime": 1791891622.7703717,
+    "seen": 1794293536.1122508,
+    "ast_hash": "d6f31417667df0c2adaa90f1ea1830be",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_c1.html": {
+    "mtime": 1791891622.8334277,
+    "seen": 1794293536.1122508,
+    "ast_hash": "646caf1dc3b42d1505bc38dbe3bf9cc1",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_c2.html": {
+    "mtime": 1791891622.898972,
+    "seen": 1794293536.112252,
+    "ast_hash": "834b326131361ce702c87c66be4bdd92",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_c3.html": {
+    "mtime": 1791891622.9557405,
+    "seen": 1794293536.112253,
+    "ast_hash": "36fb837b7a28e5393bddc3e13a9a7080",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_d.html": {
+    "mtime": 1791891623.0176623,
+    "seen": 1794293536.112254,
+    "ast_hash": "aabcfd2d71c4d806f281cddc89934066",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_e.html": {
+    "mtime": 1791890575.1144955,
+    "seen": 1794293536.112254,
+    "ast_hash": "008c41e0b003c96994df08903947d3bd",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_e1.html": {
+    "mtime": 1791891623.078722,
+    "seen": 1794293536.1122549,
+    "ast_hash": "a504d53209e0ba25d4f6e3767947c332",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_e2.html": {
+    "mtime": 1791891623.1388805,
+    "seen": 1794293536.112256,
+    "ast_hash": "b30ccca0b6d012b9499c1e705cce49df",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_00_e3.html": {
+    "mtime": 1791891623.195596,
+    "seen": 1794293536.112257,
+    "ast_hash": "3823750e146b8826e767e707892add5a",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_01.html": {
+    "mtime": 1791891623.2502394,
+    "seen": 1794293536.112257,
+    "ast_hash": "d3cb70cc5169b160d749e655db8421a9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_01_s10-15.html": {
+    "mtime": 1791891623.439467,
+    "seen": 1794293536.112258,
+    "ast_hash": "7c6094f4090add99e65e557e7987eb17",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_01_s16-18.html": {
+    "mtime": 1791891623.49984,
+    "seen": 1794293536.1122591,
+    "ast_hash": "dae66cf69438beef15c4a17ac617041c",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_01_s2-5.html": {
+    "mtime": 1791891623.3175209,
+    "seen": 1794293536.11226,
+    "ast_hash": "fe0077e1f590b4f781e533733639c962",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_01_s6-9.html": {
+    "mtime": 1791891623.378176,
+    "seen": 1794293536.11226,
+    "ast_hash": "24d31ab6f1d950dd401dfafa364646a2",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02.html": {
+    "mtime": 1791891623.56207,
+    "seen": 1794293536.112261,
+    "ast_hash": "a535933e1ed67d1794e467a0ffa48227",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s11-12.html": {
+    "mtime": 1791891623.9118202,
+    "seen": 1794293536.1122618,
+    "ast_hash": "6d3a6cc6def3b2977c2ec39de893fc50",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s13-14.html": {
+    "mtime": 1791891623.979619,
+    "seen": 1794293536.112263,
+    "ast_hash": "bafe156d53a61d06f7a3c92603e619d9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s15-17.html": {
+    "mtime": 1791891624.058752,
+    "seen": 1794293536.112263,
+    "ast_hash": "c8abe534753bfe34b960a5569820b7af",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s3-6.html": {
+    "mtime": 1791891623.632459,
+    "seen": 1794293536.112264,
+    "ast_hash": "98420349bd3e8df5e9a56ff776ae7782",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s7.html": {
+    "mtime": 1791891623.698536,
+    "seen": 1794293536.112268,
+    "ast_hash": "93a50411a7aa082c8adf5c9647baefe4",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s8.html": {
+    "mtime": 1791891623.767794,
+    "seen": 1794293536.1122692,
+    "ast_hash": "577cb89ff312f273de8f19fe3c940251",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_02_s9-10.html": {
+    "mtime": 1791891623.8404398,
+    "seen": 1794293536.1122692,
+    "ast_hash": "c500b6768589e5b5448643d31d08cf72",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_03.html": {
+    "mtime": 1791891624.1153069,
+    "seen": 1794293536.11227,
+    "ast_hash": "0c4ba142f560974a0e7a745ac248c07d",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_04.html": {
+    "mtime": 1791891624.1622097,
+    "seen": 1794293536.112271,
+    "ast_hash": "5c7277b3f6b12d59b7d62a4f5d6c6ffb",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_05.html": {
+    "mtime": 1791891624.221748,
+    "seen": 1794293536.1122718,
+    "ast_hash": "fd20989b0350def79e11f28436b0ba3e",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_05_bcp-adm.html": {
+    "mtime": 1791891624.3509889,
+    "seen": 1794293536.112273,
+    "ast_hash": "a716c1603933e632b78f75fd2fceb2fd",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_05_deps.html": {
+    "mtime": 1791891624.4153686,
+    "seen": 1794293536.112273,
+    "ast_hash": "37e971e8c5a421d76add4bc842cb393d",
+    "semantic_hash": ""
+  },
+  "docs/.publish/found_05_plt-don.html": {
+    "mtime": 1791891624.2844577,
+    "seen": 1794293536.112274,
+    "ast_hash": "45a5ce041abecd358f4029ae55307638",
+    "semantic_hash": ""
+  },
+  "docs/.publish/foundations.html": {
+    "mtime": 1791891868.3750286,
+    "seen": 1794293536.112275,
+    "ast_hash": "8454273a0dabc1ae3819b8c350b72b0a",
+    "semantic_hash": ""
+  },
+  "docs/.publish/portal_ADM.html": {
+    "mtime": 1791898800.0559793,
+    "seen": 1794293536.112275,
+    "ast_hash": "79dcd8b5d3f4de7c05c82f7f9edfdbf9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/portal_BCP.html": {
+    "mtime": 1791898800.055804,
+    "seen": 1794293536.112276,
+    "ast_hash": "79dcd8b5d3f4de7c05c82f7f9edfdbf9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/portal_DON.html": {
+    "mtime": 1791898800.055708,
+    "seen": 1794293536.112277,
+    "ast_hash": "79dcd8b5d3f4de7c05c82f7f9edfdbf9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/portal_PLT.html": {
+    "mtime": 1791898800.0555522,
+    "seen": 1794293536.112278,
+    "ast_hash": "79dcd8b5d3f4de7c05c82f7f9edfdbf9",
+    "semantic_hash": ""
+  },
+  "docs/.publish/research.html": {
+    "mtime": 1791891868.4249184,
+    "seen": 1794293536.112279,
+    "ast_hash": "a9e4fac9bfea669069779e856fc9b49d",
+    "semantic_hash": ""
+  },
+  "docs/.publish/root-existing-macros.html": {
+    "mtime": 1791890350.041378,
+    "seen": 1794293536.112279,
+    "ast_hash": "1ed9543d9978ab92b366a2ff076a3871",
+    "semantic_hash": ""
+  },
+  "docs/.publish/root.html": {
+    "mtime": 1791891868.3202708,
+    "seen": 1794293536.1122801,
+    "ast_hash": "6867fe55b08f876e33a3f6cb44fa00f3",
+    "semantic_hash": ""
+  },
+  "docs/PRD-TEMPLATE.md": {
+    "mtime": 1791835654.4520442,
+    "seen": 1794293536.112281,
+    "ast_hash": "b7c14164a1d072838724ce27270a24f1",
+    "semantic_hash": "b7c14164a1d072838724ce27270a24f1"
+  },
+  "docs/README.md": {
+    "mtime": 1791890350.0871108,
+    "seen": 1794293536.112282,
+    "ast_hash": "71c651af108f5b94f70506ce2a195dde",
+    "semantic_hash": "71c651af108f5b94f70506ce2a195dde"
+  },
+  "docs/foundations/00-glossary-and-roles.md": {
+    "mtime": 1791889058.9472663,
+    "seen": 1794293536.112283,
+    "ast_hash": "c5ad978e3ad880bae3561cc59c2f89c8",
+    "semantic_hash": "c5ad978e3ad880bae3561cc59c2f89c8"
+  },
+  "docs/foundations/01-domain-rules.md": {
+    "mtime": 1791889082.0223465,
+    "seen": 1794293536.112284,
+    "ast_hash": "e602955713f27bb758b1b026febe13f4",
+    "semantic_hash": "e602955713f27bb758b1b026febe13f4"
+  },
+  "docs/foundations/02-lifecycles.md": {
+    "mtime": 1791888990.9679735,
+    "seen": 1794293536.112284,
+    "ast_hash": "5f1d0e82be743c9eedde3b6b7d2a3201",
+    "semantic_hash": "5f1d0e82be743c9eedde3b6b7d2a3201"
+  },
+  "docs/foundations/03-uzbekistan-context.md": {
+    "mtime": 1791888465.565764,
+    "seen": 1794293536.112285,
+    "ast_hash": "a2182d7718187d6b74aa3f38352260d7",
+    "semantic_hash": "a2182d7718187d6b74aa3f38352260d7"
+  },
+  "docs/foundations/04-open-decisions-register.md": {
+    "mtime": 1791863706.1713252,
+    "seen": 1794293536.1122859,
+    "ast_hash": "839ab41e794f5167b78cf2394ea65b34",
+    "semantic_hash": "839ab41e794f5167b78cf2394ea65b34"
+  },
+  "docs/foundations/05-feature-inventory.md": {
+    "mtime": 1791876340.1688197,
+    "seen": 1794293536.1122859,
+    "ast_hash": "73409a49a35bf32c71f26786e7fc74f2",
+    "semantic_hash": "73409a49a35bf32c71f26786e7fc74f2"
+  },
+  "docs/foundations/README.md": {
+    "mtime": 1791890350.1044784,
+    "seen": 1794293536.112287,
+    "ast_hash": "2a3b36d609fbab208d615b4328baf055",
+    "semantic_hash": "2a3b36d609fbab208d615b4328baf055"
+  },
+  "docs/prd/01-platform/01-ACC-accounts-identity-and-access/ACC-01-phone-first-registration-and-otp-login.md": {
+    "mtime": 1792789822.1888714,
+    "seen": 1794293536.112288,
+    "ast_hash": "d1913c04bdf1fdc1af3ea086adf2a58e",
+    "semantic_hash": "d1913c04bdf1fdc1af3ea086adf2a58e"
+  },
+  "docs/prd/01-platform/01-ACC-accounts-identity-and-access/ACC-02-telegram-account-linking-and-login.md": {
+    "mtime": 1792791535.1949258,
+    "seen": 1794293536.112289,
+    "ast_hash": "c2f83f8febbef1fe5c0976dc9fd1397c",
+    "semantic_hash": "c2f83f8febbef1fe5c0976dc9fd1397c"
+  },
+  "docs/prd/01-platform/01-ACC-accounts-identity-and-access/ACC-03-identity-levels-and-pinfl-binding.md": {
+    "mtime": 1792791654.2776313,
+    "seen": 1794293536.1122901,
+    "ast_hash": "543405e15081c552b4b5d7cb67b4bebc",
+    "semantic_hash": "543405e15081c552b4b5d7cb67b4bebc"
+  },
+  "docs/prd/01-platform/01-ACC-accounts-identity-and-access/ACC-05-account-security-recovery-and-dormant-number-protection.md": {
+    "mtime": 1792807556.028217,
+    "seen": 1794293536.1122901,
+    "ast_hash": "94dce624fd243d68f942acd96f56b488",
+    "semantic_hash": "94dce624fd243d68f942acd96f56b488"
+  },
+  "docs/prd/01-platform/01-ACC-accounts-identity-and-access/ACC-07-role-model-and-permission-matrix.md": {
+    "mtime": 1792791516.417906,
+    "seen": 1794293536.112291,
+    "ast_hash": "aa58bb7fea491d5629a95dc85784a194",
+    "semantic_hash": "aa58bb7fea491d5629a95dc85784a194"
+  },
+  "docs/prd/01-platform/02-SHD-shared-domain-objects-and-reference-data/SHD-01-administrative-geography-model.md": {
+    "mtime": 1792790409.817441,
+    "seen": 1794293536.112292,
+    "ast_hash": "6c16159c6c8cc8c2aa345dfc151d6b29",
+    "semantic_hash": "6c16159c6c8cc8c2aa345dfc151d6b29"
+  },
+  "docs/prd/01-platform/02-SHD-shared-domain-objects-and-reference-data/SHD-02-maps-geocoding-and-distance-search.md": {
+    "mtime": 1792808990.1323678,
+    "seen": 1794293536.112293,
+    "ast_hash": "2c1bf5ab7cb6311ac1c39367be9fd48a",
+    "semantic_hash": "2c1bf5ab7cb6311ac1c39367be9fd48a"
+  },
+  "docs/prd/01-platform/02-SHD-shared-domain-objects-and-reference-data/SHD-03-blood-group-donation-type-and-product-catalogue.md": {
+    "mtime": 1792789845.9806278,
+    "seen": 1794293536.112293,
+    "ast_hash": "96448e1f524c62d2c5926e1e691027e8",
+    "semantic_hash": "96448e1f524c62d2c5926e1e691027e8"
+  },
+  "docs/prd/01-platform/02-SHD-shared-domain-objects-and-reference-data/SHD-04-blood-request-lifecycle.md": {
+    "mtime": 1792809286.1395657,
+    "seen": 1794293536.112294,
+    "ast_hash": "aa93d89d05298fec78d0e08558e178cb",
+    "semantic_hash": "aa93d89d05298fec78d0e08558e178cb"
+  },
+  "docs/prd/01-platform/04-NTF-notifications-and-messaging/NTF-01-notification-core-and-delivery-channels.md": {
+    "mtime": 1792807067.2992725,
+    "seen": 1794293536.112295,
+    "ast_hash": "a759f2d1caed4eb948f7ba816f2ebde7",
+    "semantic_hash": "a759f2d1caed4eb948f7ba816f2ebde7"
+  },
+  "docs/prd/01-platform/05-LOC-localization-and-multiscript-data/LOC-01-multilingual-interface-and-language-switching.md": {
+    "mtime": 1792790254.4467952,
+    "seen": 1794293536.1122959,
+    "ast_hash": "9b100d6cf32627b5ac9fcb34d85ea5a9",
+    "semantic_hash": "9b100d6cf32627b5ac9fcb34d85ea5a9"
+  },
+  "docs/prd/01-platform/05-LOC-localization-and-multiscript-data/LOC-02-transliteration-dual-script-personal-data-and-content-script.md": {
+    "mtime": 1792807366.658928,
+    "seen": 1794293536.1122959,
+    "ast_hash": "f4a8e8942459adb13d5fa8da2fd4ab11",
+    "semantic_hash": "f4a8e8942459adb13d5fa8da2fd4ab11"
+  },
+  "docs/prd/01-platform/05-LOC-localization-and-multiscript-data/LOC-03-multilingual-content-model.md": {
+    "mtime": 1792809013.1112075,
+    "seen": 1794293536.112297,
+    "ast_hash": "9074df44ea5ec33fb9d06fd7cbaa04b7",
+    "semantic_hash": "9074df44ea5ec33fb9d06fd7cbaa04b7"
+  },
+  "docs/prd/01-platform/06-PRV-privacy-consent-and-audit/PRV-01-consent-management-for-personal-and-health-data.md": {
+    "mtime": 1792807600.7155356,
+    "seen": 1794293536.112298,
+    "ast_hash": "39eec8774f3dbab7fb9faca4a8f9e1af",
+    "semantic_hash": "39eec8774f3dbab7fb9faca4a8f9e1af"
+  },
+  "docs/prd/01-platform/07-SAF-trust-safety-and-abuse-prevention/SAF-01-anti-scam-safeguards-and-contact-masking.md": {
+    "mtime": 1792807297.014399,
+    "seen": 1794293536.112298,
+    "ast_hash": "d5f92d9abe9d269f5b8e55fe661cd69b",
+    "semantic_hash": "d5f92d9abe9d269f5b8e55fe661cd69b"
+  },
+  "docs/prd/01-platform/07-SAF-trust-safety-and-abuse-prevention/SAF-02-report-and-block.md": {
+    "mtime": 1792807291.7715552,
+    "seen": 1794293536.112299,
+    "ast_hash": "00371c5127b99244ed30d2a41540145a",
+    "semantic_hash": "00371c5127b99244ed30d2a41540145a"
+  },
+  "docs/prd/01-platform/07-SAF-trust-safety-and-abuse-prevention/SAF-04-reliability-scoring-and-sanction-ladder.md": {
+    "mtime": 1792789975.48656,
+    "seen": 1794293536.1123,
+    "ast_hash": "c29044735a73a1135e9cb256f6088d05",
+    "semantic_hash": "c29044735a73a1135e9cb256f6088d05"
+  },
+  "docs/prd/01-platform/08-PUB-public-pages-and-search/PUB-01-public-landing-and-information-architecture.md": {
+    "mtime": 1792808727.8221858,
+    "seen": 1794293536.112301,
+    "ast_hash": "0894ff8173842f3d2c7a72f5b9541d23",
+    "semantic_hash": "0894ff8173842f3d2c7a72f5b9541d23"
+  },
+  "docs/prd/01-platform/08-PUB-public-pages-and-search/PUB-03-public-centre-and-city-pages.md": {
+    "mtime": 1792790705.5161622,
+    "seen": 1794293536.112301,
+    "ast_hash": "fa69196495f1b7e417bb8b2ec7fcd3ef",
+    "semantic_hash": "fa69196495f1b7e417bb8b2ec7fcd3ef"
+  },
+  "docs/prd/01-platform/08-PUB-public-pages-and-search/PUB-06-accessibility-and-low-bandwidth-mode.md": {
+    "mtime": 1792809196.8560188,
+    "seen": 1794293536.112302,
+    "ast_hash": "596ac4205f0f7cb3ee9ce72ccf5cb196",
+    "semantic_hash": "596ac4205f0f7cb3ee9ce72ccf5cb196"
+  },
+  "docs/prd/01-platform/08-PUB-public-pages-and-search/PUB-09-public-statistics-and-feature-voting.md": {
+    "mtime": 1792791463.3717492,
+    "seen": 1794293536.112303,
+    "ast_hash": "6d14ae6bd91bc9966de4e3c5fb8bf314",
+    "semantic_hash": "6d14ae6bd91bc9966de4e3c5fb8bf314"
+  },
+  "docs/prd/01-platform/09-RUL-eligibility-rules-engine/RUL-01-jurisdiction-rule-profiles.md": {
+    "mtime": 1792809280.1882923,
+    "seen": 1794293536.1123042,
+    "ast_hash": "002f8bd8ad0d818cc33fcd0daac217f9",
+    "semantic_hash": "002f8bd8ad0d818cc33fcd0daac217f9"
+  },
+  "docs/prd/02-donor-and-recipient-portal/01-DPR-donor-profile-and-home/DPR-01-donor-profile-and-medical-attributes.md": {
+    "mtime": 1792807760.594188,
+    "seen": 1794293536.1123042,
+    "ast_hash": "6bbee6a4f26aefd26bc052d870922617",
+    "semantic_hash": "6bbee6a4f26aefd26bc052d870922617"
+  },
+  "docs/prd/02-donor-and-recipient-portal/01-DPR-donor-profile-and-home/DPR-02-status-driven-home-dashboard.md": {
+    "mtime": 1792809008.083993,
+    "seen": 1794293536.112305,
+    "ast_hash": "89104324bb5a76ec1fa28341426ee59c",
+    "semantic_hash": "89104324bb5a76ec1fa28341426ee59c"
+  },
+  "docs/prd/02-donor-and-recipient-portal/01-DPR-donor-profile-and-home/DPR-03-digital-donor-card-with-qr.md": {
+    "mtime": 1792809330.9160068,
+    "seen": 1794293536.1123059,
+    "ast_hash": "aa984daa170d3fd27ebd35c0ecb7c0d8",
+    "semantic_hash": "aa984daa170d3fd27ebd35c0ecb7c0d8"
+  },
+  "docs/prd/02-donor-and-recipient-portal/01-DPR-donor-profile-and-home/DPR-04-donation-history-and-confirmation-documents.md": {
+    "mtime": 1792809318.600556,
+    "seen": 1794293536.1123059,
+    "ast_hash": "16288ce61f9bcbc1e9bb85ce2c09d958",
+    "semantic_hash": "16288ce61f9bcbc1e9bb85ce2c09d958"
+  },
+  "docs/prd/02-donor-and-recipient-portal/01-DPR-donor-profile-and-home/DPR-06-benefits-and-legal-documents.md": {
+    "mtime": 1792789934.9405272,
+    "seen": 1794293536.1123068,
+    "ast_hash": "7fa323430d52025bc02c77d448984ac4",
+    "semantic_hash": "7fa323430d52025bc02c77d448984ac4"
+  },
+  "docs/prd/02-donor-and-recipient-portal/02-REQ-blood-requests-recipient-side/REQ-01-blood-request-creation.md": {
+    "mtime": 1792789492.279318,
+    "seen": 1794293536.112308,
+    "ast_hash": "cd5424e298854a5f0b3561970a702a61",
+    "semantic_hash": "cd5424e298854a5f0b3561970a702a61"
+  },
+  "docs/prd/02-donor-and-recipient-portal/02-REQ-blood-requests-recipient-side/REQ-04-public-request-page-and-sharing.md": {
+    "mtime": 1792789597.0470452,
+    "seen": 1794293536.112309,
+    "ast_hash": "407ed8494e611834204aa2489b332cfb",
+    "semantic_hash": "407ed8494e611834204aa2489b332cfb"
+  },
+  "docs/prd/02-donor-and-recipient-portal/04-APT-appointments-walk-in-intent-and-preparation/APT-01-venue-finder-and-venue-pages.md": {
+    "mtime": 1792807168.2117484,
+    "seen": 1794293536.112309,
+    "ast_hash": "ac9899835859aebbd01b9dbae4b4c287",
+    "semantic_hash": "ac9899835859aebbd01b9dbae4b4c287"
+  },
+  "docs/prd/02-donor-and-recipient-portal/04-APT-appointments-walk-in-intent-and-preparation/APT-02-appointment-booking.md": {
+    "mtime": 1792809169.7752275,
+    "seen": 1794293536.11231,
+    "ast_hash": "d212be412c0191cbd911176cf8e03b02",
+    "semantic_hash": "d212be412c0191cbd911176cf8e03b02"
+  },
+  "docs/prd/02-donor-and-recipient-portal/05-ELG-eligibility-and-donor-safety/ELG-01-eligibility-self-check-wizard.md": {
+    "mtime": 1792807313.0323024,
+    "seen": 1794293536.1123111,
+    "ast_hash": "e1a55d9ac7364fe63f0f4cfa48ca9dc9",
+    "semantic_hash": "e1a55d9ac7364fe63f0f4cfa48ca9dc9"
+  },
+  "docs/prd/02-donor-and-recipient-portal/05-ELG-eligibility-and-donor-safety/ELG-03-travel-medication-and-vaccine-check.md": {
+    "mtime": 1792789433.928546,
+    "seen": 1794293536.112312,
+    "ast_hash": "fb88ce3da115d74886d490d8ca581697",
+    "semantic_hash": "fb88ce3da115d74886d490d8ca581697"
+  },
+  "docs/prd/02-donor-and-recipient-portal/06-LCY-donor-lifecycle-and-retention/LCY-01-post-visit-thank-you-aftercare-and-reaction-check.md": {
+    "mtime": 1792789715.3397393,
+    "seen": 1794293536.112312,
+    "ast_hash": "3fd6432e5e4d99150bf54619e4d22366",
+    "semantic_hash": "3fd6432e5e4d99150bf54619e4d22366"
+  },
+  "docs/prd/02-donor-and-recipient-portal/06-LCY-donor-lifecycle-and-retention/LCY-02-deferral-status-re-eligibility-and-interval-end-notices.md": {
+    "mtime": 1792789746.5839226,
+    "seen": 1794293536.112313,
+    "ast_hash": "7f6156bd5a91f63eed29621fa31fc508",
+    "semantic_hash": "7f6156bd5a91f63eed29621fa31fc508"
+  },
+  "docs/prd/02-donor-and-recipient-portal/06-LCY-donor-lifecycle-and-retention/LCY-04-impact-feedback.md": {
+    "mtime": 1792791243.6341977,
+    "seen": 1794293536.1123142,
+    "ast_hash": "dbf6933c582cb3cbf6233e38cddbbb4a",
+    "semantic_hash": "dbf6933c582cb3cbf6233e38cddbbb4a"
+  },
+  "docs/prd/02-donor-and-recipient-portal/06-LCY-donor-lifecycle-and-retention/LCY-05-pre-member-accounts-for-under-18s.md": {
+    "mtime": 1792791530.5736463,
+    "seen": 1794293536.1123142,
+    "ast_hash": "42c835583e0441cfad7542cc5a262ffe",
+    "semantic_hash": "42c835583e0441cfad7542cc5a262ffe"
+  },
+  "docs/prd/02-donor-and-recipient-portal/07-GAM-recognition-and-gamification/GAM-02-donor-status-tiers.md": {
+    "mtime": 1792807567.359013,
+    "seen": 1794293536.112315,
+    "ast_hash": "a59e7ab7616be0b2ba4ffcc7e1f8c5a1",
+    "semantic_hash": "a59e7ab7616be0b2ba4ffcc7e1f8c5a1"
+  },
+  "docs/prd/02-donor-and-recipient-portal/07-GAM-recognition-and-gamification/GAM-04-milestone-awards-and-physical-recognition.md": {
+    "mtime": 1792791104.2517774,
+    "seen": 1794293536.112316,
+    "ast_hash": "45442d95b8a385d85292111de15f5c96",
+    "semantic_hash": "45442d95b8a385d85292111de15f5c96"
+  },
+  "docs/prd/02-donor-and-recipient-portal/07-GAM-recognition-and-gamification/GAM-06-faxriy-donor-progress-tracker.md": {
+    "mtime": 1792807262.8264246,
+    "seen": 1794293536.1123168,
+    "ast_hash": "ad0c166432de5ba57a661a8313523c33",
+    "semantic_hash": "ad0c166432de5ba57a661a8313523c33"
+  },
+  "docs/prd/02-donor-and-recipient-portal/07-GAM-recognition-and-gamification/GAM-07-regular-donor-status-and-family-entitlement.md": {
+    "mtime": 1792809291.817956,
+    "seen": 1794293536.1123168,
+    "ast_hash": "1c14c9a037a132bde712506b73959c83",
+    "semantic_hash": "1c14c9a037a132bde712506b73959c83"
+  },
+  "docs/prd/02-donor-and-recipient-portal/08-GRW-growth-and-community/GRW-01-referral-programme.md": {
+    "mtime": 1792791130.216433,
+    "seen": 1794293536.112318,
+    "ast_hash": "e23309a9bce6816eb4271770c8b3e094",
+    "semantic_hash": "e23309a9bce6816eb4271770c8b3e094"
+  },
+  "docs/prd/02-donor-and-recipient-portal/08-GRW-growth-and-community/GRW-06-partner-offers-catalogue.md": {
+    "mtime": 1792791654.1323476,
+    "seen": 1794293536.112319,
+    "ast_hash": "5d619768b27387ed45efca1b4970b35a",
+    "semantic_hash": "5d619768b27387ed45efca1b4970b35a"
+  },
+  "docs/prd/02-donor-and-recipient-portal/09-BOT-telegram-bot-and-low-tech-channels/BOT-01-telegram-bot-onboarding-and-linking.md": {
+    "mtime": 1792807297.4307349,
+    "seen": 1794293536.11232,
+    "ast_hash": "5d278e2f78a55858e461444a02dfc32e",
+    "semantic_hash": "5d278e2f78a55858e461444a02dfc32e"
+  },
+  "docs/prd/02-donor-and-recipient-portal/09-BOT-telegram-bot-and-low-tech-channels/BOT-02-bot-notifications-with-quick-actions.md": {
+    "mtime": 1792809083.735783,
+    "seen": 1794293536.11232,
+    "ast_hash": "b1da4c4e94f1f05d4bd6a67059355562",
+    "semantic_hash": "b1da4c4e94f1f05d4bd6a67059355562"
+  },
+  "docs/prd/02-donor-and-recipient-portal/09-BOT-telegram-bot-and-low-tech-channels/BOT-06-sms-and-ussd-low-tech-access.md": {
+    "mtime": 1792791781.1225946,
+    "seen": 1794293536.1123211,
+    "ast_hash": "25f7c3332c6c12e3e27311029539119a",
+    "semantic_hash": "25f7c3332c6c12e3e27311029539119a"
+  },
+  "docs/prd/03-blood-center-portal/01-ONB-centre-onboarding-profile-and-staff-channels/ONB-01-blood-centre-onboarding-and-verification.md": {
+    "mtime": 1791912474.8166738,
+    "seen": 1794293536.112322,
+    "ast_hash": "57fb3829cbabbb61bd51bf674806e9c8",
+    "semantic_hash": "57fb3829cbabbb61bd51bf674806e9c8"
+  },
+  "docs/prd/03-blood-center-portal/01-ONB-centre-onboarding-profile-and-staff-channels/ONB-02-centre-profile-and-public-page-management.md": {
+    "mtime": 1792789940.8725095,
+    "seen": 1794293536.112323,
+    "ast_hash": "fc6a8fe9e88bb0373c36afb208b1a694",
+    "semantic_hash": "fc6a8fe9e88bb0373c36afb208b1a694"
+  },
+  "docs/prd/03-blood-center-portal/01-ONB-centre-onboarding-profile-and-staff-channels/ONB-03-sites-branches-and-mobile-units.md": {
+    "mtime": 1792807380.8109446,
+    "seen": 1794293536.112323,
+    "ast_hash": "f8b7e08a2f62327644c8cd84d601a9ff",
+    "semantic_hash": "f8b7e08a2f62327644c8cd84d601a9ff"
+  },
+  "docs/prd/03-blood-center-portal/01-ONB-centre-onboarding-profile-and-staff-channels/ONB-04-centre-staff-and-roles.md": {
+    "mtime": 1792791462.58276,
+    "seen": 1794293536.112324,
+    "ast_hash": "6d59e4afbd61ee9a277e0e107ffe7055",
+    "semantic_hash": "6d59e4afbd61ee9a277e0e107ffe7055"
+  },
+  "docs/prd/03-blood-center-portal/01-ONB-centre-onboarding-profile-and-staff-channels/ONB-05-centre-settings-and-operational-policies.md": {
+    "mtime": 1792791774.659074,
+    "seen": 1794293536.1123252,
+    "ast_hash": "6cdcf6cef2409980be2748ccadc76c4c",
+    "semantic_hash": "6cdcf6cef2409980be2748ccadc76c4c"
+  },
+  "docs/prd/03-blood-center-portal/02-SCH-scheduling-and-capacity/SCH-01-slot-templates-capacity-modes-and-pools.md": {
+    "mtime": 1792807179.493872,
+    "seen": 1794293536.112326,
+    "ast_hash": "d690c4919331080841e666f6662638f2",
+    "semantic_hash": "d690c4919331080841e666f6662638f2"
+  },
+  "docs/prd/03-blood-center-portal/02-SCH-scheduling-and-capacity/SCH-03-appointment-management-planned-arrivals-and-arrival-monitor.md": {
+    "mtime": 1792808926.6869094,
+    "seen": 1794293536.112326,
+    "ast_hash": "8432574bc8d6498b258892edfec145ba",
+    "semantic_hash": "8432574bc8d6498b258892edfec145ba"
+  },
+  "docs/prd/03-blood-center-portal/02-SCH-scheduling-and-capacity/SCH-05-mobile-session-and-community-venue-planning.md": {
+    "mtime": 1792809092.469004,
+    "seen": 1794293536.1123269,
+    "ast_hash": "2bd6656ad06ca0cec6e336093ea5ca9f",
+    "semantic_hash": "2bd6656ad06ca0cec6e336093ea5ca9f"
+  },
+  "docs/prd/03-blood-center-portal/03-MOD-request-moderation-and-replacement-cases/MOD-01-request-moderation-approve-reject-transfer.md": {
+    "mtime": 1792808792.3817763,
+    "seen": 1794293536.112328,
+    "ast_hash": "78f1814703420af665c33ad169f0d6ed",
+    "semantic_hash": "78f1814703420af665c33ad169f0d6ed"
+  },
+  "docs/prd/03-blood-center-portal/04-DNR-donor-record-intake-and-donation-recording/DNR-09-staff-donor-record-360-view-flags-and-contact-log.md": {
+    "mtime": 1792789792.7528188,
+    "seen": 1794293536.112328,
+    "ast_hash": "d32fce4d14dba9f1d413e057c0532afc",
+    "semantic_hash": "d32fce4d14dba9f1d413e057c0532afc"
+  },
+  "docs/prd/03-blood-center-portal/06-OUT-donor-outreach-appeals-and-recall/OUT-01-centre-outreach-composer.md": {
+    "mtime": 1792807260.0320766,
+    "seen": 1794293536.112329,
+    "ast_hash": "43f3ac91cad475182b5119411d8dc121",
+    "semantic_hash": "43f3ac91cad475182b5119411d8dc121"
+  },
+  "docs/prd/03-blood-center-portal/06-OUT-donor-outreach-appeals-and-recall/OUT-03-urgent-appeals-and-shortage-alerts.md": {
+    "mtime": 1792809239.4006581,
+    "seen": 1794293536.11233,
+    "ast_hash": "162dc1f8b2048db546783524b33f60d0",
+    "semantic_hash": "162dc1f8b2048db546783524b33f60d0"
+  },
+  "docs/prd/03-blood-center-portal/07-STK-stock-and-needs/STK-01-stock-levels-by-group-and-component.md": {
+    "mtime": 1792806954.402798,
+    "seen": 1794293536.112331,
+    "ast_hash": "c6a079ae9ae96e257ae32223c9ed3b64",
+    "semantic_hash": "c6a079ae9ae96e257ae32223c9ed3b64"
+  },
+  "docs/prd/03-blood-center-portal/07-STK-stock-and-needs/STK-02-need-level-publishing-traffic-light.md": {
+    "mtime": 1792808827.3885689,
+    "seen": 1794293536.112332,
+    "ast_hash": "6093c84b708285e3df3b2dc1cb321773",
+    "semantic_hash": "6093c84b708285e3df3b2dc1cb321773"
+  },
+  "docs/prd/03-blood-center-portal/07-STK-stock-and-needs/STK-04-expiry-and-shelf-life-clocks.md": {
+    "mtime": 1792808948.4971578,
+    "seen": 1794293536.112332,
+    "ast_hash": "23b9ae9baffaf66e52ecd19bb2957cfc",
+    "semantic_hash": "23b9ae9baffaf66e52ecd19bb2957cfc"
+  },
+  "docs/prd/03-blood-center-portal/08-DRV-drives-organisations-and-events/DRV-07-blood-typing-events-as-donor-acquisition.md": {
+    "mtime": 1791912922.797839,
+    "seen": 1794293536.112333,
+    "ast_hash": "5d7ab193300f7063d4fad5441a6ff4da",
+    "semantic_hash": "5d7ab193300f7063d4fad5441a6ff4da"
+  },
+  "docs/prd/03-blood-center-portal/08-DRV-drives-organisations-and-events/DRV-08-event-volunteer-roles-and-shifts.md": {
+    "mtime": 1791912729.003644,
+    "seen": 1794293536.112334,
+    "ast_hash": "816ef2df811a4282dae8bf4052255ded",
+    "semantic_hash": "816ef2df811a4282dae8bf4052255ded"
+  },
+  "docs/prd/03-blood-center-portal/09-RPT-reports-registers-and-recognition-ops/RPT-03-milestone-verification-and-honorary-nomination.md": {
+    "mtime": 1792790331.359631,
+    "seen": 1794293536.112334,
+    "ast_hash": "944eb0a4362390d8432f69ddfcf677e2",
+    "semantic_hash": "944eb0a4362390d8432f69ddfcf677e2"
+  },
+  "docs/prd/04-admin-portal/01-CTR-centre-network-management/CTR-01-centre-registry-and-regional-structure.md": {
+    "mtime": 1791912203.700279,
+    "seen": 1794293536.1123352,
+    "ast_hash": "90ee4bf123f6c95f18d67b0037666aa7",
+    "semantic_hash": "90ee4bf123f6c95f18d67b0037666aa7"
+  },
+  "docs/prd/04-admin-portal/02-USR-user-administration-and-support/USR-01-user-directory-and-search.md": {
+    "mtime": 1792791062.293662,
+    "seen": 1794293536.112336,
+    "ast_hash": "267ea9b9b1ea5d7e1c4b6172fec7f12f",
+    "semantic_hash": "267ea9b9b1ea5d7e1c4b6172fec7f12f"
+  },
+  "docs/prd/04-admin-portal/02-USR-user-administration-and-support/USR-02-identity-review-and-duplicate-merge.md": {
+    "mtime": 1792791630.6797647,
+    "seen": 1794293536.1123369,
+    "ast_hash": "74a30a23f4557f2c366183c839cb7dd2",
+    "semantic_hash": "74a30a23f4557f2c366183c839cb7dd2"
+  },
+  "docs/prd/04-admin-portal/02-USR-user-administration-and-support/USR-03-role-assignment-and-access-administration.md": {
+    "mtime": 1792791899.5550406,
+    "seen": 1794293536.1123369,
+    "ast_hash": "9b0b3486bf98ad4de7b871e396c66416",
+    "semantic_hash": "9b0b3486bf98ad4de7b871e396c66416"
+  },
+  "docs/prd/04-admin-portal/02-USR-user-administration-and-support/USR-05-organisation-verification.md": {
+    "mtime": 1792807132.5826883,
+    "seen": 1794293536.1123378,
+    "ast_hash": "ecae4d7a0c3c0bad53105e611a1ffbc2",
+    "semantic_hash": "ecae4d7a0c3c0bad53105e611a1ffbc2"
+  },
+  "docs/prd/04-admin-portal/02-USR-user-administration-and-support/USR-08-feedback-surveys-and-nps.md": {
+    "mtime": 1792808647.8836517,
+    "seen": 1794293536.112339,
+    "ast_hash": "0c3cbaca725be038df68793b484bbc38",
+    "semantic_hash": "0c3cbaca725be038df68793b484bbc38"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-01-rule-profile-editor-and-simulation.md": {
+    "mtime": 1792791948.1960156,
+    "seen": 1794293536.11234,
+    "ast_hash": "948dd8f92de5a7e88ffee0c1297a5cda",
+    "semantic_hash": "948dd8f92de5a7e88ffee0c1297a5cda"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-02-deferral-catalogue-and-questionnaire-editor.md": {
+    "mtime": 1792809331.584015,
+    "seen": 1794293536.11234,
+    "ast_hash": "cd07853afdb2383fdeabca18641a8128",
+    "semantic_hash": "cd07853afdb2383fdeabca18641a8128"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-03-reference-data-and-legal-constants.md": {
+    "mtime": 1792808950.6081517,
+    "seen": 1794293536.112341,
+    "ast_hash": "6d4f7dcee38d032c7e8c9d1909b055ed",
+    "semantic_hash": "6d4f7dcee38d032c7e8c9d1909b055ed"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-04-localisation-workbench.md": {
+    "mtime": 1792791963.3246088,
+    "seen": 1794293536.1123421,
+    "ast_hash": "ebb8ad67d9243c15e32c972672607f75",
+    "semantic_hash": "ebb8ad67d9243c15e32c972672607f75"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-05-notification-templates-and-channel-settings.md": {
+    "mtime": 1791912244.1684554,
+    "seen": 1794293536.112343,
+    "ast_hash": "73e72aac4b4386defffb41886a6139ab",
+    "semantic_hash": "73e72aac4b4386defffb41886a6139ab"
+  },
+  "docs/prd/04-admin-portal/03-CFG-rules-and-platform-configuration/CFG-07-operational-reason-code-catalogues.md": {
+    "mtime": 1791912513.3532178,
+    "seen": 1794293536.112343,
+    "ast_hash": "88caf97a906a0b7d15dda0f7d962ad1d",
+    "semantic_hash": "88caf97a906a0b7d15dda0f7d962ad1d"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-01-badge-and-achievement-definitions.md": {
+    "mtime": 1792789783.5522835,
+    "seen": 1794293536.112344,
+    "ast_hash": "5eb3fade6cd589712649acf65cdc8138",
+    "semantic_hash": "5eb3fade6cd589712649acf65cdc8138"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-03-leaderboard-configuration-and-moderation.md": {
+    "mtime": 1792789747.9135761,
+    "seen": 1794293536.112345,
+    "ast_hash": "bb65ccb08b6c80553f60619463efec61",
+    "semantic_hash": "bb65ccb08b6c80553f60619463efec61"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-04-honorary-donor-nomination-management.md": {
+    "mtime": 1792807214.3524323,
+    "seen": 1794293536.1123462,
+    "ast_hash": "17b74c2947ccbf12f979d8c68b38e221",
+    "semantic_hash": "17b74c2947ccbf12f979d8c68b38e221"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-05-partner-offers-points-and-souvenir-catalogue.md": {
+    "mtime": 1792808922.8260818,
+    "seen": 1794293536.112347,
+    "ast_hash": "bd8016c757b3bda7396efbd669b01cc8",
+    "semantic_hash": "bd8016c757b3bda7396efbd669b01cc8"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-07-referral-team-and-league-administration.md": {
+    "mtime": 1792807258.5844138,
+    "seen": 1794293536.1123478,
+    "ast_hash": "d5e53ac2a08ecc6ce735fbdbff3f23a5",
+    "semantic_hash": "d5e53ac2a08ecc6ce735fbdbff3f23a5"
+  },
+  "docs/prd/04-admin-portal/04-GMA-gamification-administration-and-recognition-ops/GMA-08-donation-evidence-verification-platform-queue.md": {
+    "mtime": 1792789765.385901,
+    "seen": 1794293536.112349,
+    "ast_hash": "9e02c1a5dfc603d344024ba0bbddf640",
+    "semantic_hash": "9e02c1a5dfc603d344024ba0bbddf640"
+  },
+  "docs/prd/04-admin-portal/05-CNT-content-and-communications/CNT-01-knowledge-base-and-public-content-cms.md": {
+    "mtime": 1791912334.6187382,
+    "seen": 1794293536.112349,
+    "ast_hash": "29383527f197eb9bc6a27d64b83910d7",
+    "semantic_hash": "29383527f197eb9bc6a27d64b83910d7"
+  },
+  "docs/prd/04-admin-portal/05-CNT-content-and-communications/CNT-02-banners-announcements-and-home-curation.md": {
+    "mtime": 1791912159.8742607,
+    "seen": 1794293536.11235,
+    "ast_hash": "c7e150560146edcc0f4958de35b5dec5",
+    "semantic_hash": "c7e150560146edcc0f4958de35b5dec5"
+  },
+  "docs/prd/04-admin-portal/05-CNT-content-and-communications/CNT-03-campaign-calendar-and-national-alerts.md": {
+    "mtime": 1792807083.8101141,
+    "seen": 1794293536.112351,
+    "ast_hash": "0bd88d58fb9fc0c371f6f127c862ee5b",
+    "semantic_hash": "0bd88d58fb9fc0c371f6f127c862ee5b"
+  },
+  "docs/prd/04-admin-portal/06-TRS-trust-and-moderation-operations/TRS-05-external-request-intake-from-social-channels.md": {
+    "mtime": 1792808825.3310354,
+    "seen": 1794293536.112351,
+    "ast_hash": "e6930302124cc5d2f4f4862553ff6cc8",
+    "semantic_hash": "e6930302124cc5d2f4f4862553ff6cc8"
+  },
+  "docs/prd/04-admin-portal/07-PRA-privacy-and-compliance-administration/PRA-01-consent-texts-terms-and-privacy-notices-management.md": {
+    "mtime": 1792789961.603066,
+    "seen": 1794293536.112352,
+    "ast_hash": "b485e60d6aa61728ef2940269bfbdc5c",
+    "semantic_hash": "b485e60d6aa61728ef2940269bfbdc5c"
+  },
+  "docs/prd/04-admin-portal/07-PRA-privacy-and-compliance-administration/PRA-03-legal-agreements-and-undertakings-register.md": {
+    "mtime": 1792790193.5099976,
+    "seen": 1794293536.112353,
+    "ast_hash": "b52acfa061009a2a7f2c7337198d470b",
+    "semantic_hash": "b52acfa061009a2a7f2c7337198d470b"
+  },
+  "docs/prd/04-admin-portal/08-ANA-analytics-and-reporting/ANA-01-national-dashboard.md": {
+    "mtime": 1792791133.5064747,
+    "seen": 1794293536.112354,
+    "ast_hash": "07138f7cb20f4b9b1b9ccbe4a66e4be5",
+    "semantic_hash": "07138f7cb20f4b9b1b9ccbe4a66e4be5"
+  },
+  "docs/prd/04-admin-portal/09-OPS-operations-integrations-and-audit/OPS-01-audit-log-viewer-and-compliance-reports.md": {
+    "mtime": 1792807094.1960654,
+    "seen": 1794293536.112355,
+    "ast_hash": "e822215213bc2f739058fcc20434ca09",
+    "semantic_hash": "e822215213bc2f739058fcc20434ca09"
+  },
+  "docs/prd/04-admin-portal/09-OPS-operations-integrations-and-audit/OPS-02-notification-delivery-monitoring.md": {
+    "mtime": 1792789434.5074515,
+    "seen": 1794293536.112355,
+    "ast_hash": "4e7dde51799b8523b16c7b8e9512eaeb",
+    "semantic_hash": "4e7dde51799b8523b16c7b8e9512eaeb"
+  },
+  "docs/prd/04-admin-portal/09-OPS-operations-integrations-and-audit/OPS-03-integration-management.md": {
+    "mtime": 1792807275.4772046,
+    "seen": 1794293536.1123562,
+    "ast_hash": "d16964e19d56ef0526f26b3a0f9cf857",
+    "semantic_hash": "d16964e19d56ef0526f26b3a0f9cf857"
+  },
+  "docs/research/00-feature-inventory.md": {
+    "mtime": 1791863142.2294204,
+    "seen": 1794293536.1123571,
+    "ast_hash": "2da6eb9db90d81d7a472616922333a8d",
+    "semantic_hash": "2da6eb9db90d81d7a472616922333a8d"
+  },
+  "docs/research/01-competitive-research-summary.md": {
+    "mtime": 1791860330.3406801,
+    "seen": 1794293536.1123579,
+    "ast_hash": "0dd2013e5fb6074eb86fa741733f076e",
+    "semantic_hash": "0dd2013e5fb6074eb86fa741733f076e"
+  },
+  "docs/research/README.md": {
+    "mtime": 1791890639.482696,
+    "seen": 1794293536.1123579,
+    "ast_hash": "c8ed214554766066c59dd59637374f42",
+    "semantic_hash": "c8ed214554766066c59dd59637374f42"
+  },
+  "docs/research/american-red-cross.md": {
+    "mtime": 1791837036.0844347,
+    "seen": 1794293536.1123588,
+    "ast_hash": "611da3b1065bd2e03f9f66ed96ca9dca",
+    "semantic_hash": "611da3b1065bd2e03f9f66ed96ca9dca"
+  },
+  "docs/research/center-operations.md": {
+    "mtime": 1791841910.289898,
+    "seen": 1794293536.11236,
+    "ast_hash": "67d78b0fb296f3b58d7ad67a548178da",
+    "semantic_hash": "67d78b0fb296f3b58d7ad67a548178da"
+  },
+  "docs/research/donorsearch.md": {
+    "mtime": 1791836747.0749156,
+    "seen": 1794293536.11236,
+    "ast_hash": "c63fad45b986a9df19ac508e4a46cbe4",
+    "semantic_hash": "c63fad45b986a9df19ac508e4a46cbe4"
+  },
+  "docs/research/drives-and-organizations.md": {
+    "mtime": 1791841417.7638245,
+    "seen": 1794293536.112361,
+    "ast_hash": "343bac699c7824c3efae18a9e424fb27",
+    "semantic_hash": "343bac699c7824c3efae18a9e424fb27"
+  },
+  "docs/research/gamification.md": {
+    "mtime": 1791841312.997514,
+    "seen": 1794293536.112362,
+    "ast_hash": "25211a87552c32d58215f75797647b73",
+    "semantic_hash": "25211a87552c32d58215f75797647b73"
+  },
+  "docs/research/matching-platforms.md": {
+    "mtime": 1791836622.3386471,
+    "seen": 1794293536.112363,
+    "ast_hash": "55d78395de8e16ed6f1f394408f3dd73",
+    "semantic_hash": "55d78395de8e16ed6f1f394408f3dd73"
+  },
+  "docs/research/medical-rules.md": {
+    "mtime": 1791842196.6577022,
+    "seen": 1794293536.112363,
+    "ast_hash": "cda3241ad5fcd3c050a0f55eef680971",
+    "semantic_hash": "cda3241ad5fcd3c050a0f55eef680971"
+  },
+  "docs/research/national-services.md": {
+    "mtime": 1791836828.351282,
+    "seen": 1794293536.112364,
+    "ast_hash": "e2f913ceeb5b7ecdf66b6c72ec79239f",
+    "semantic_hash": "e2f913ceeb5b7ecdf66b6c72ec79239f"
+  },
+  "docs/research/nhs-give-blood.md": {
+    "mtime": 1791836652.9186296,
+    "seen": 1794293536.112365,
+    "ast_hash": "0c0143663ae5f48206aa9ebd6a8e103c",
+    "semantic_hash": "0c0143663ae5f48206aa9ebd6a8e103c"
+  },
+  "docs/research/uzbekistan-context.md": {
+    "mtime": 1791836752.2095778,
+    "seen": 1794293536.112366,
+    "ast_hash": "3a21fe01f68f98433466f8416eb1293c",
+    "semantic_hash": "3a21fe01f68f98433466f8416eb1293c"
+  },
+  "backend/.claude/hooks/read_hook.js": {
+    "mtime": 1775339174.8910747,
+    "seen": 1794751334.318468,
+    "ast_hash": "dec77c4b3db129d9ab8ff185ff649a72",
+    "semantic_hash": "dec77c4b3db129d9ab8ff185ff649a72"
+  },
+  "backend/docker-compose.yml": {
+    "mtime": 1775589667.60719,
+    "seen": 1794751334.3184729,
+    "ast_hash": "9b7c3632b1bd463d466a1f8fd5154ed2",
+    "semantic_hash": "9b7c3632b1bd463d466a1f8fd5154ed2"
+  },
+  "backend/entrypoint.sh": {
+    "mtime": 1775589667.6073062,
+    "seen": 1794751334.318474,
+    "ast_hash": "cea89cda7876215087deefb5a24a1dd4",
+    "semantic_hash": "cea89cda7876215087deefb5a24a1dd4"
+  },
+  "backend/eslint.config.js": {
+    "mtime": 1775589667.6078093,
+    "seen": 1794751334.318475,
+    "ast_hash": "85143e2accd74fd1592872c641a14816",
+    "semantic_hash": "85143e2accd74fd1592872c641a14816"
+  },
+  "backend/jest.config.ts": {
+    "mtime": 1775514360.2048483,
+    "seen": 1794751334.3184772,
+    "ast_hash": "000c9626e11b4b2c592aeca89c25467b",
+    "semantic_hash": "000c9626e11b4b2c592aeca89c25467b"
+  },
+  "backend/nest-cli.json": {
+    "mtime": 1775589667.6081402,
+    "seen": 1794751334.318478,
+    "ast_hash": "a80566a019b0165061ab7b72e861c92d",
+    "semantic_hash": "a80566a019b0165061ab7b72e861c92d"
+  },
+  "backend/package.json": {
+    "mtime": 1775589667.6093357,
+    "seen": 1794751334.318479,
+    "ast_hash": "4140bf6ec9e6caaf4c03702683a1a99f",
+    "semantic_hash": "4140bf6ec9e6caaf4c03702683a1a99f"
+  },
+  "backend/src/application/transaction/unit-of-work.ts": {
+    "mtime": 1775588531.6697083,
+    "seen": 1794751334.318479,
+    "ast_hash": "d569d1f4ccb5bdd4fc7ac4178217fb3f",
+    "semantic_hash": "d569d1f4ccb5bdd4fc7ac4178217fb3f"
+  },
+  "backend/src/application/usecases/create-user.usecase.ts": {
+    "mtime": 1775589677.6436286,
+    "seen": 1794751334.3184798,
+    "ast_hash": "03ea8daf33f4388033fa04397e738618",
+    "semantic_hash": "03ea8daf33f4388033fa04397e738618"
+  },
+  "backend/src/application/usecases/delete-user.usecase.ts": {
+    "mtime": 1775589915.9677746,
+    "seen": 1794751334.318481,
+    "ast_hash": "d4bb954d6b09f9c41f87f57ac5fe64ca",
+    "semantic_hash": "d4bb954d6b09f9c41f87f57ac5fe64ca"
+  },
+  "backend/src/application/usecases/get-user.usecase.ts": {
+    "mtime": 1775589667.609774,
+    "seen": 1794751334.318482,
+    "ast_hash": "a49b36acd78699fb05225f8046eca38e",
+    "semantic_hash": "a49b36acd78699fb05225f8046eca38e"
+  },
+  "backend/src/application/usecases/update-user.usecase.ts": {
+    "mtime": 1775589908.3778343,
+    "seen": 1794751334.3184829,
+    "ast_hash": "7fe7646f85cd4491fc599a406f3691e8",
+    "semantic_hash": "7fe7646f85cd4491fc599a406f3691e8"
+  },
+  "backend/src/domain/common/aggregate.spec.ts": {
+    "mtime": 1775516894.189465,
+    "seen": 1794751334.3184829,
+    "ast_hash": "ae0d0a933c5eaf2ab655e497d7bf2cdc",
+    "semantic_hash": "ae0d0a933c5eaf2ab655e497d7bf2cdc"
+  },
+  "backend/src/domain/common/aggregate.ts": {
+    "mtime": 1775516894.1898456,
+    "seen": 1794751334.318484,
+    "ast_hash": "9ee66f616a8577609efdd9ad1d7fb138",
+    "semantic_hash": "9ee66f616a8577609efdd9ad1d7fb138"
+  },
+  "backend/src/domain/common/domain-event.ts": {
+    "mtime": 1775516894.190123,
+    "seen": 1794751334.318485,
+    "ast_hash": "881b07fc4a99c37e32d705316857e167",
+    "semantic_hash": "881b07fc4a99c37e32d705316857e167"
+  },
+  "backend/src/domain/common/entity-factory.spec.ts": {
+    "mtime": 1775514360.2065325,
+    "seen": 1794751334.318486,
+    "ast_hash": "0c94044e6ab437a84c4cffdc915dc01d",
+    "semantic_hash": "0c94044e6ab437a84c4cffdc915dc01d"
+  },
+  "backend/src/domain/common/entity-factory.ts": {
+    "mtime": 1775514360.2067823,
+    "seen": 1794751334.318487,
+    "ast_hash": "a20c46e5cbc9cb6a9b0adc4eb9f4c960",
+    "semantic_hash": "a20c46e5cbc9cb6a9b0adc4eb9f4c960"
+  },
+  "backend/src/domain/common/entity.spec.ts": {
+    "mtime": 1775514360.2072594,
+    "seen": 1794751334.318487,
+    "ast_hash": "c8826576357ae4f976e4d87754281e8b",
+    "semantic_hash": "c8826576357ae4f976e4d87754281e8b"
+  },
+  "backend/src/domain/common/entity.ts": {
+    "mtime": 1775516894.1905155,
+    "seen": 1794751334.3184881,
+    "ast_hash": "b7e7f6f74fe8beb840c21e4803a9408f",
+    "semantic_hash": "b7e7f6f74fe8beb840c21e4803a9408f"
+  },
+  "backend/src/domain/common/identifier-factory.ts": {
+    "mtime": 1775514360.2078133,
+    "seen": 1794751334.318489,
+    "ast_hash": "fc6f0fad138204120ecb0e30e6e1e2fe",
+    "semantic_hash": "fc6f0fad138204120ecb0e30e6e1e2fe"
+  },
+  "backend/src/domain/common/identifier.spec.ts": {
+    "mtime": 1775514360.2079701,
+    "seen": 1794751334.31849,
+    "ast_hash": "c225e2f341a58b14c1237733208594e4",
+    "semantic_hash": "c225e2f341a58b14c1237733208594e4"
+  },
+  "backend/src/domain/common/identifier.ts": {
+    "mtime": 1775514360.208104,
+    "seen": 1794751334.318491,
+    "ast_hash": "290ac2bdd90e3b5bfe432019960e1f7c",
+    "semantic_hash": "290ac2bdd90e3b5bfe432019960e1f7c"
+  },
+  "backend/src/domain/common/value-object.spec.ts": {
+    "mtime": 1775514360.2085612,
+    "seen": 1794751334.318491,
+    "ast_hash": "15b4636a307237c41df5139e6d4fceb8",
+    "semantic_hash": "15b4636a307237c41df5139e6d4fceb8"
+  },
+  "backend/src/domain/common/value-object.ts": {
+    "mtime": 1775514360.209096,
+    "seen": 1794751334.318492,
+    "ast_hash": "b50bf1125ef5feac57910b8e8b2829a9",
+    "semantic_hash": "b50bf1125ef5feac57910b8e8b2829a9"
+  },
+  "backend/src/domain/user/user.entity.ts": {
+    "mtime": 1775588789.165625,
+    "seen": 1794751334.318493,
+    "ast_hash": "1306227ccd02002d1351b8daf3cafa4f",
+    "semantic_hash": "1306227ccd02002d1351b8daf3cafa4f"
+  },
+  "backend/src/domain/user/user.id.ts": {
+    "mtime": 1775588531.6703408,
+    "seen": 1794751334.3184938,
+    "ast_hash": "2e52746477ed59d8fd5dc8f87d093de2",
+    "semantic_hash": "2e52746477ed59d8fd5dc8f87d093de2"
+  },
+  "backend/src/domain/user/user.repository.ts": {
+    "mtime": 1775588531.6704955,
+    "seen": 1794751334.3184938,
+    "ast_hash": "353aeedff5bd531ad9331df32aa0dc6f",
+    "semantic_hash": "353aeedff5bd531ad9331df32aa0dc6f"
+  },
+  "backend/src/domain/user/value-objects/user-email.vo.ts": {
+    "mtime": 1775588704.0247645,
+    "seen": 1794751334.318495,
+    "ast_hash": "7c0f8eb3fa85b72729dc3febb2c09f06",
+    "semantic_hash": "7c0f8eb3fa85b72729dc3febb2c09f06"
+  },
+  "backend/src/domain/user/value-objects/user-password.vo.ts": {
+    "mtime": 1775588531.670827,
+    "seen": 1794751334.318496,
+    "ast_hash": "67260e012b23d89426cff858b207fbfe",
+    "semantic_hash": "67260e012b23d89426cff858b207fbfe"
+  },
+  "backend/src/infrastructure/configs/config-container.ts": {
+    "mtime": 1775589667.6100252,
+    "seen": 1794751334.318496,
+    "ast_hash": "aa30507a6463bb0d64dbaa66db941dbb",
+    "semantic_hash": "aa30507a6463bb0d64dbaa66db941dbb"
+  },
+  "backend/src/infrastructure/configs/config-container.type.ts": {
+    "mtime": 1775589667.61023,
+    "seen": 1794751334.318497,
+    "ast_hash": "0ee9b1320d3555a75def51dcb7304d8f",
+    "semantic_hash": "0ee9b1320d3555a75def51dcb7304d8f"
+  },
+  "backend/src/infrastructure/configs/di-tokens.ts": {
+    "mtime": 1775589667.6103804,
+    "seen": 1794751334.3184981,
+    "ast_hash": "8faf68776b6d681d6c9a1797180b8501",
+    "semantic_hash": "8faf68776b6d681d6c9a1797180b8501"
+  },
+  "backend/src/infrastructure/configs/env.validation.ts": {
+    "mtime": 1775589667.6106281,
+    "seen": 1794751334.318499,
+    "ast_hash": "352d265c7ca8be480f931508054d631a",
+    "semantic_hash": "352d265c7ca8be480f931508054d631a"
+  },
+  "backend/src/infrastructure/database/database.module.ts": {
+    "mtime": 1775517614.9387536,
+    "seen": 1794751334.318499,
+    "ast_hash": "4f0863c7e1049720d0eac66fb8673c7b",
+    "semantic_hash": "4f0863c7e1049720d0eac66fb8673c7b"
+  },
+  "backend/src/infrastructure/database/models/user.model.ts": {
+    "mtime": 1775588531.6716983,
+    "seen": 1794751334.3185,
+    "ast_hash": "63d3b586f3a26079c43ad282c7429bcd",
+    "semantic_hash": "63d3b586f3a26079c43ad282c7429bcd"
+  },
+  "backend/src/infrastructure/database/orm/migrations/20260407000000_init/migration.sql": {
+    "mtime": 1775541611.816153,
+    "seen": 1794751334.3185012,
+    "ast_hash": "47d28978be4df673c7ee84607b5b1d81",
+    "semantic_hash": "47d28978be4df673c7ee84607b5b1d81"
+  },
+  "backend/src/infrastructure/database/orm/prisma.service.ts": {
+    "mtime": 1775588879.1546485,
+    "seen": 1794751334.318502,
+    "ast_hash": "5532b35181f4c1c308a248581f944f21",
+    "semantic_hash": "5532b35181f4c1c308a248581f944f21"
+  },
+  "backend/src/infrastructure/database/repositories/users-repository.prisma.ts": {
+    "mtime": 1775588531.672473,
+    "seen": 1794751334.318502,
+    "ast_hash": "8783cd8df928322e065cdcdeb4d40624",
+    "semantic_hash": "8783cd8df928322e065cdcdeb4d40624"
+  },
+  "backend/src/infrastructure/framework/app.module.ts": {
+    "mtime": 1775517733.921321,
+    "seen": 1794751334.318503,
+    "ast_hash": "73130c604613db3fdd2295dad7689e92",
+    "semantic_hash": "73130c604613db3fdd2295dad7689e92"
+  },
+  "backend/src/infrastructure/framework/controllers/app.controller.spec.ts": {
+    "mtime": 1775589667.610996,
+    "seen": 1794751334.3185039,
+    "ast_hash": "af8aefe8dae934defaeab8bd856140e8",
+    "semantic_hash": "af8aefe8dae934defaeab8bd856140e8"
+  },
+  "backend/src/infrastructure/framework/controllers/app.controller.ts": {
+    "mtime": 1775589667.6112874,
+    "seen": 1794751334.318505,
+    "ast_hash": "e3f68cc82ddd02bd9fdd8cc886506572",
+    "semantic_hash": "e3f68cc82ddd02bd9fdd8cc886506572"
+  },
+  "backend/src/infrastructure/framework/controllers/users/dto/create-user.dto.ts": {
+    "mtime": 1775589667.6115096,
+    "seen": 1794751334.318505,
+    "ast_hash": "a26e566790095eeebf8c66438f5d41f0",
+    "semantic_hash": "a26e566790095eeebf8c66438f5d41f0"
+  },
+  "backend/src/infrastructure/framework/controllers/users/dto/update-user.dto.ts": {
+    "mtime": 1775589919.0308964,
+    "seen": 1794751334.318506,
+    "ast_hash": "8e9ee19da2cb8fbab76b6e3ea3ffd33c",
+    "semantic_hash": "8e9ee19da2cb8fbab76b6e3ea3ffd33c"
+  },
+  "backend/src/infrastructure/framework/controllers/users/user.controller.spec.ts": {
+    "mtime": 1775589959.9993067,
+    "seen": 1794751334.318507,
+    "ast_hash": "becc40f9c002326e61d0f057c464fcd0",
+    "semantic_hash": "becc40f9c002326e61d0f057c464fcd0"
+  },
+  "backend/src/infrastructure/framework/controllers/users/user.controller.ts": {
+    "mtime": 1775589931.6537771,
+    "seen": 1794751334.3185081,
+    "ast_hash": "3c44e424a187a67da96d2120d39ce166",
+    "semantic_hash": "3c44e424a187a67da96d2120d39ce166"
+  },
+  "backend/src/infrastructure/framework/controllers/users/user.presenter.ts": {
+    "mtime": 1775589667.612264,
+    "seen": 1794751334.318509,
+    "ast_hash": "cb149521c281a6725d1b396bdc826355",
+    "semantic_hash": "cb149521c281a6725d1b396bdc826355"
+  },
+  "backend/src/infrastructure/framework/di/modules/user.module.ts": {
+    "mtime": 1775589942.8143928,
+    "seen": 1794751334.318509,
+    "ast_hash": "34ec77d7ea34ebceae0ed117e63ba70d",
+    "semantic_hash": "34ec77d7ea34ebceae0ed117e63ba70d"
+  },
+  "backend/src/infrastructure/framework/filters/http-exception.filter.ts": {
+    "mtime": 1775589667.6126392,
+    "seen": 1794751334.31851,
+    "ast_hash": "0741f0ab4fc23127dae7c7b07ad864ee",
+    "semantic_hash": "0741f0ab4fc23127dae7c7b07ad864ee"
+  },
+  "backend/src/infrastructure/framework/interceptors/logging.interceptor.ts": {
+    "mtime": 1775589667.6128802,
+    "seen": 1794751334.318511,
+    "ast_hash": "ea30e19668932f4895ea0f21e1f3f24b",
+    "semantic_hash": "ea30e19668932f4895ea0f21e1f3f24b"
+  },
+  "backend/src/infrastructure/identifier/identifier.factory.spec.ts": {
+    "mtime": 1775514360.2094707,
+    "seen": 1794751334.318511,
+    "ast_hash": "75cdf41e6489dd46f99bcca4a62a0802",
+    "semantic_hash": "75cdf41e6489dd46f99bcca4a62a0802"
+  },
+  "backend/src/infrastructure/identifier/identifier.factory.ts": {
+    "mtime": 1775514360.2096639,
+    "seen": 1794751334.3185122,
+    "ast_hash": "b69bfb11c3bd8a1ce549c9e9e975b7a3",
+    "semantic_hash": "b69bfb11c3bd8a1ce549c9e9e975b7a3"
+  },
+  "backend/src/infrastructure/mappers/user.mapper.ts": {
+    "mtime": 1775589667.613073,
+    "seen": 1794751334.318513,
+    "ast_hash": "894a2ec27866dd37eabdc677f647c8dc",
+    "semantic_hash": "894a2ec27866dd37eabdc677f647c8dc"
+  },
+  "backend/src/infrastructure/units-of-work/unit-of-work.factory.ts": {
+    "mtime": 1775587884.3910272,
+    "seen": 1794751334.3185139,
+    "ast_hash": "a966bc8a64112b912efbec726cf1a62b",
+    "semantic_hash": "a966bc8a64112b912efbec726cf1a62b"
+  },
+  "backend/src/infrastructure/units-of-work/unit-of-work.prisma.ts": {
+    "mtime": 1775517706.632559,
+    "seen": 1794751334.3185139,
+    "ast_hash": "b461c5965c37f68c59f7abbb0bb226ad",
+    "semantic_hash": "b461c5965c37f68c59f7abbb0bb226ad"
+  },
+  "backend/src/main.ts": {
+    "mtime": 1775588531.6749325,
+    "seen": 1794751334.318515,
+    "ast_hash": "983a1b83bab77a253232a784d456f5ff",
+    "semantic_hash": "983a1b83bab77a253232a784d456f5ff"
+  },
+  "backend/tsconfig.build.json": {
+    "mtime": 1775589667.6132061,
+    "seen": 1794751334.318516,
+    "ast_hash": "ae9dde4e09c71ea08d9fcf0026f74064",
+    "semantic_hash": "ae9dde4e09c71ea08d9fcf0026f74064"
+  },
+  "backend/tsconfig.eslint.json": {
+    "mtime": 1775419839.1004562,
+    "seen": 1794751334.318516,
+    "ast_hash": "e65b0c89e906d44b31c73b65818357b9",
+    "semantic_hash": "e65b0c89e906d44b31c73b65818357b9"
+  },
+  "backend/tsconfig.json": {
+    "mtime": 1775419633.2117438,
+    "seen": 1794751334.318517,
+    "ast_hash": "6b781f936cfb52caf6081c0cf2550f88",
+    "semantic_hash": "6b781f936cfb52caf6081c0cf2550f88"
+  }
+}

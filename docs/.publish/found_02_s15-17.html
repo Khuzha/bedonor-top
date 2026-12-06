@@ -1,0 +1,1772 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §15]).</em></p>
+<h2>15. Cross-machine cascades</h2>
+<p>A cascade is the set of transitions that one triggering transition causes in other machines. The machines name their cascades in their side effects (sections 3, 9.1, 10.1 and 13.2); this section lists, per trigger, what happens to every other object, so that each owner feature applies the same effects and no PRD invents its own. Rule R-9 makes the message rules of a cascade override every message a machine would otherwise send. Effects marked (proposed) are this document&#39;s reading of an inventory row that names the effect without defining it; section 17 lists them with their owners.</p>
+<h3>15.1 Rules for every cascade</h3>
+<ol>
+<li><strong>CS-1 Trigger and audit.</strong> A cascade starts only from the triggering transition named in its table and runs at once. Every resulting transition writes its own audit entry with the trigger as its cause (rule R-2).</li>
+<li><strong>CS-2 Messages first.</strong> Message suppression takes effect before any other effect: nothing budgeted reaches the affected account after the trigger, and counterparties (requesters, invitees, hosts, centres) receive only the neutral notices the tables name (rules R-9, R-12).</li>
+<li><strong>CS-3 Medical and ledger records stay.</strong> No cascade deletes, moves or edits an attendance, a donation record, a deferral, a reaction or a laboratory result, except the merge of duplicate accounts (15.2) and the archiving of a deleted account&#39;s ledger view; these records stay with the recording and issuing centres (rule R-11; section 9.1.2, invariant 5). Recognition may leave public surfaces, but it is recomputed only when the counted records change (rule R-10).</li>
+<li><strong>CS-4 No resurrection.</strong> Objects that a cascade ended stay ended when the trigger is reversed, lifted or expires (rule R-6); the person is told how to start again with a new pledge, booking, intent or request.</li>
+<li><strong>CS-5 Never a reliability event.</strong> Nothing a cascade ends is a reliability event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>), and a cancellation made by a cascade never counts in the short-notice cancellation KPI (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060">RPT-01</a>).</li>
+<li><strong>CS-6 Donation is never barred.</strong> An account restriction never stops a person donating as an unplanned walk-in; the physician decides as for anyone (section 10.1.2, invariant 4; rule R-11).</li>
+<li><strong>CS-7 Reason groups.</strong> Every transition a cascade makes carries one reason group: <code>account_cascade</code> (suspension, ban, death), <code>account_closed</code> (deletion), <code>duplicate_merged</code> (merge), <code>requester_account_closed</code> (requests of a deleted or deceased requester), <code>request_ended</code> (a request ending) or <code>centre_unavailable</code> (a centre suspended or closed). <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a> owns the codes and their four-language texts (rule R-3).</li>
+<li><strong>CS-8 Owners.</strong> The account cascades belong to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> (suspension and ban), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a> (deletion), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a> (death) and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> (merge); the request cascades to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>; the centre and site cascades to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>. Each owner PRD details screens and copy and may not change the effects listed here.</li>
+</ol>
+<h3>15.2 Account cascades</h3>
+<p>Triggers: suspension <code>account: active → suspended</code> and ban <code>account: → banned</code> (from <code>sanction.active</code>, section 13.2); deletion requested <code>account: → pending_deletion</code>; deletion executed <code>account: pending_deletion → deleted</code>; death <code>account: → deceased</code> (V1); merge <code>account: active → merged</code> (the duplicate side). The account states themselves are in section 10.1.</p>
+<table>
+<thead>
+<tr>
+<th>Affected object</th>
+<th>Suspension</th>
+<th>Ban</th>
+<th>Deletion requested</th>
+<th>Deletion executed</th>
+<th>Death (V1)</th>
+<th>Merge</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>)</td>
+<td>Budgeted messages stop; transactional notices only about the sanction, the appeal and data rights (section 10.1.2, invariant 6)</td>
+<td>As for suspension, with no end date</td>
+<td>Budgeted messages stop; transactional messages about open commitments continue until execution, with the deletion notices [personal, T]</td>
+<td>One confirmation to the phone before it is erased [personal, T]; then nothing</td>
+<td>Every message stops at once on every channel and delivery is suppressed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>)</td>
+<td>Both accounts told on all channels [personal, T]; afterwards messages go only to the surviving account</td>
+</tr>
+<tr>
+<td>Sessions and sign-in</td>
+<td>Every session ends; sign-in only to the restricted screens (sanction notice, own data, documents, inbox, data rights, appeal route)</td>
+<td>Every session ends; sign-in only to the ban notice, data rights and the appeal route</td>
+<td>Unchanged; the holder can cancel the deletion</td>
+<td>Every session ends; sign-in impossible</td>
+<td>Every session ends</td>
+<td>The merged account&#39;s sessions end; its identifiers lead to the surviving account or to support</td>
+</tr>
+<tr>
+<td>Phone binding and Telegram link (section 10.2)</td>
+<td>Unchanged</td>
+<td>Unchanged; the phone, the PINFL or document and known devices are blocklisted for new registrations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>)</td>
+<td>Unchanged</td>
+<td><code>phone_verification</code> → <code>detached</code>; <code>telegram_link</code> → <code>not_linked</code></td>
+<td>Unchanged until archiving; nothing is delivered</td>
+<td>The merged account&#39;s bindings end (<code>phone_verification.detached</code>, <code>telegram_link.not_linked</code>)</td>
+</tr>
+<tr>
+<td>Requests the account authors or manages (section 3)</td>
+<td>Live requests keep their state and keep recruiting through invitation links and the centre; the public card and channel posts are hidden (flag <code>hidden_from_public</code>) and budgeted fan-out pauses; an accepted delegate becomes the acting requester, otherwise the responsible centre gets a Task to manage the request with the family; requests awaiting moderation stay with the centre, which is told (proposed)</td>
+<td>As for suspension; a request found fraudulent is cancelled through its report (<code>request.cancelled</code>, reason <code>invalid_or_fraud</code>, section 13.1)</td>
+<td>Keep running; the holder is shown which requests will be handed over or closed at execution; no new request can be posted</td>
+<td>Drafts discarded; every other open request passes to an accepted delegate or to the responsible centre when it takes the request over; otherwise a request awaiting moderation → <code>cancelled</code> and a live request → <code>closed</code>, both with reason <code>requester_account_closed</code> (section 3.3)</td>
+<td>Drafts discarded; requests awaiting moderation → <code>cancelled</code> and live requests → <code>closed</code>, both with reason <code>requester_account_closed</code>, with neutral notices to pledged donors and invitees (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>); the centre may open a desk request for the family (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>)</td>
+<td>Requests move to the surviving account, which becomes their requester; a request that duplicates a live request of the survivor → <code>closed</code> (reason <code>duplicate_merged</code>) and its pledges move to the surviving request</td>
+</tr>
+<tr>
+<td>Pledges (section 4)</td>
+<td>Open pledge visits (<code>waitlisted</code>, <code>pledged</code>, <code>confirmed</code>) → <code>released</code> (reason <code>account_cascade</code>); requesters see only the counter change</td>
+<td>As for suspension</td>
+<td>Keep running; new pledges refused</td>
+<td>Open pledge visits → <code>released</code> (reason <code>account_closed</code>)</td>
+<td>Open pledge visits → <code>released</code> (reason <code>account_cascade</code>); requesters see the counter only</td>
+<td>Move to the surviving account unless they conflict there; conflicting visits → <code>released</code> (reason <code>duplicate_merged</code>)</td>
+</tr>
+<tr>
+<td>Appointments and walk-in intents (section 6)</td>
+<td>Future appointments → <code>cancelled_by_centre</code> and intents → <code>cancelled</code> (reason <code>account_cascade</code>); the sanction notice says so and that the person may still come as a walk-in (CS-6) (proposed)</td>
+<td>As for suspension</td>
+<td>Keep running until execution; new bookings and intents refused</td>
+<td>Future appointments → <code>cancelled_by_donor</code> and intents → <code>cancelled</code> (reason <code>account_closed</code>); never late cancellations</td>
+<td>Future appointments → <code>cancelled_by_centre</code> and intents → <code>cancelled</code> (reason <code>account_cascade</code>); slots released</td>
+<td>Move to the surviving account unless they conflict there; conflicting ones → <code>cancelled_by_centre</code> or <code>cancelled</code> (reason <code>duplicate_merged</code>)</td>
+</tr>
+<tr>
+<td>Replacement cases (section 5)</td>
+<td>Unchanged: the case belongs to the patient admission and stays with the case centre; the person sees it only in their own data</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+<td>Unchanged; the account&#39;s link as requester or family contact ends and the case centre reaches the family through the desk</td>
+<td>Unchanged; the link ends as for deletion</td>
+<td>The link moves to the surviving account</td>
+</tr>
+<tr>
+<td>Attendances, donation records, deferrals, reactions (sections 7, 8.3)</td>
+<td>Unchanged (CS-3)</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+<td>Pending self-reports → <code>donation.withdrawn</code>; the account&#39;s verified records → <code>donation.archived</code>, while the centres keep their own donor records and statutory registers without an account link (Regulation 2556 Art. 17); deferrals stay with the issuing centre without an account link</td>
+<td>Unchanged; kept so that the family can obtain certificates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>)</td>
+<td>Records move to the surviving account with the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> field precedence (centre-confirmed over self-declared); duplicates → <code>donation.reversed</code> (section 7.2)</td>
+</tr>
+<tr>
+<td>Recognition (sections 12.1 to 12.6)</td>
+<td>Kept but not public: public profile, leaderboard rows, badge feed entries and honour lists hidden; rows return when the sanction ends, without re-opening periods completed meanwhile (section 12.6.2, invariant 5); no milestone item is posted or presented (section 12.5.2, invariant 5)</td>
+<td>As for suspension, with no end date</td>
+<td>Public profile and leaderboard rows hidden at once</td>
+<td>Tiers, badges, regular-donor status, Faxriy progress, milestone awards and leaderboard rows removed with the account; Faxriy counters and issued documents handled as <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a> specifies</td>
+<td>Every public trace removed (profile, leaderboard rows, honour lists, feeds); records and awards kept for the family; a pending Faxriy nomination follows <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a></td>
+<td>Recomputed on the surviving account (rule R-10); duplicate awards → <code>revoked</code></td>
+</tr>
+<tr>
+<td>Teams, organisations and events (section 11)</td>
+<td>Team memberships paused and hidden from team pages; events the person created (virtual campaigns, joint donations) → <code>event.cancelled</code> (reason <code>account_cascade</code>) (proposed)</td>
+<td>Team memberships end; events the person created → <code>event.cancelled</code> (proposed)</td>
+<td>Unchanged until execution</td>
+<td>Team memberships removed; a team the person champions passes to a member who accepts, otherwise it is archived (proposed, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>); events the person created → <code>event.cancelled</code></td>
+<td>Team memberships removed; events the person created → <code>event.cancelled</code> with neutral notices to participants</td>
+<td>Memberships and created events move to the surviving account</td>
+</tr>
+<tr>
+<td>Role assignments (section 10.3)</td>
+<td>→ <code>blocked</code></td>
+<td>→ <code>blocked</code></td>
+<td>→ <code>blocked</code></td>
+<td>→ <code>revoked</code></td>
+<td>→ <code>revoked</code></td>
+<td>→ <code>revoked</code> on the merged account; the surviving account keeps its own</td>
+</tr>
+<tr>
+<td>Sanctions, reports and appeals (section 13)</td>
+<td>The sanction is the trigger; its appeal stays open</td>
+<td>As for suspension</td>
+<td>Sanctions and appeals continue</td>
+<td>Sanction records and blocklist entries are kept as fraud-prevention data under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a></td>
+<td>Appeals still in <code>pending_review</code> → <code>cancelled</code>; appeals in review and reports about the person&#39;s content are decided as usual</td>
+<td>Sanctions in force on either account apply to the surviving account (proposed)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p><strong>When the trigger ends.</strong> A suspension that expires, is lifted or is overturned returns hidden rows and paused memberships, and blocked role assignments return to <code>active</code> when no other precondition has lapsed (section 10.3); a cancelled deletion request returns the public rows hidden at entry; a death reported in error restores the account, its records and its recognition (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>); a merge reversed inside <code>account.merge_reversal_days</code> splits the ledgers back. In every case the pledges, appointments, intents, requests and events that the cascade ended stay ended (CS-4).</p>
+<h3>15.3 Request endings</h3>
+<p>When a request leaves its live states, every linked object follows (section 3.4, invariant 8). Section 3 owns the transitions; this table collects their effects on other machines.</p>
+<table>
+<thead>
+<tr>
+<th>Request ending</th>
+<th>Pledges and waitlist (section 4)</th>
+<th>Linked replacement case (section 5)</th>
+<th>Appointments and intents of pledged donors (section 6)</th>
+<th>Broadcasts and public feed (section 14.3; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>)</th>
+<th>Messages</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fulfilled</code></td>
+<td>Remaining open visits and the waitlist → <code>released</code> (reason <code>request_ended</code>)</td>
+<td>Credits stand; the case settles on its own rule when its quota is met</td>
+<td>Stay valid as ordinary visits; the pledge link ends</td>
+<td><code>request_alert</code> broadcasts → <code>cancelled</code>; card and channel posts edited to the final state, off the board</td>
+<td>Thanks to the requester and credited donors [personal, T]; impact messages (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233">LCY-04</a>, V1); requester conversion journey (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169">REQ-08</a>, V1)</td>
+</tr>
+<tr>
+<td><code>closed</code>: <code>covered_from_stock</code>, <code>no_longer_needed</code>, <code>patient_discharged_or_transferred</code>, <code>case_settled</code></td>
+<td>Open visits and the waitlist → <code>released</code> (reason <code>request_ended</code>)</td>
+<td>Unchanged, or the trigger itself (<code>case_settled</code>)</td>
+<td>As for <code>fulfilled</code></td>
+<td>As for <code>fulfilled</code>; the card shows &quot;no longer active&quot;</td>
+<td>Neutral thanks to pledged donors [personal, T]</td>
+</tr>
+<tr>
+<td><code>closed</code>: <code>patient_died</code> (compassionate closure)</td>
+<td>→ <code>released</code> (reason <code>request_ended</code>)</td>
+<td>The case centre gets a Task to close the case with reason <code>patient_died</code></td>
+<td>Stay valid; every reminder that mentions the request stops at once</td>
+<td>All broadcasts → <code>cancelled</code>; card hidden on request, channel posts deleted</td>
+<td>Every nudge, alert and reminder stops at once; thanks to pledged donors without the reason; no celebration (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>)</td>
+</tr>
+<tr>
+<td><code>closed</code>: <code>patient_withdrew_consent</code> (takedown)</td>
+<td>→ <code>released</code> (reason <code>request_ended</code>)</td>
+<td>Unchanged</td>
+<td>As for <code>fulfilled</code></td>
+<td>Card hidden at once; channel posts deleted</td>
+<td>Neutral wording only (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>)</td>
+</tr>
+<tr>
+<td><code>closed</code>: <code>duplicate_merged</code></td>
+<td>Move to the surviving request</td>
+<td>Linked to the surviving request&#39;s case</td>
+<td>Links move with the pledges</td>
+<td>Card and posts removed; the surviving card continues</td>
+<td>Each donor told where the pledge now counts [personal, T]</td>
+</tr>
+<tr>
+<td><code>closed</code>: <code>requester_account_closed</code> (section 15.2)</td>
+<td>→ <code>released</code> (reason <code>request_ended</code>)</td>
+<td>Unchanged; the case centre keeps the case</td>
+<td>As for <code>fulfilled</code></td>
+<td>Card and posts removed</td>
+<td>Neutral notices to pledged donors and invitees [personal, T]</td>
+</tr>
+<tr>
+<td><code>cancelled</code>: <code>withdrawn_before_approval</code>, <code>invalid_or_fraud</code>, <code>requester_account_closed</code></td>
+<td>Open pledge visits, including invitation pledges, → <code>released</code></td>
+<td>Unchanged; a fraudulent case is reviewed by the centre</td>
+<td>As for <code>fulfilled</code></td>
+<td>Card and posts deleted</td>
+<td>Invitees told neutrally; for fraud a safety reminder to pledged donors and a <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a> case (V1)</td>
+</tr>
+<tr>
+<td><code>expired</code></td>
+<td>Open visits keep their own timers; a visit planned for today can still arrive and be credited</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+<td><code>request_alert</code> broadcasts → <code>cancelled</code>; card leaves the board</td>
+<td>Re-open options to the requester [personal, T]</td>
+</tr>
+<tr>
+<td><code>rejected</code></td>
+<td>Invitation pledges → <code>released</code> (reason <code>request_ended</code>)</td>
+<td>A case opened from the request stays with the centre</td>
+<td>Unchanged</td>
+<td>Nothing was published</td>
+<td>Invitees with pledges told neutrally [personal, T]</td>
+</tr>
+</tbody></table>
+<h3>15.4 Centre and site cascades</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Requests and cases</th>
+<th>Appointments, intents and pledges</th>
+<th>Roles and staff</th>
+<th>Stock, need levels and broadcasts</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>centre: active → suspended</code> (section 9.1)</td>
+<td>Live requests transferred by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>, keeping their coverage state (section 3.4, invariant 2); no new requests</td>
+<td>Future appointments and intents stay valid for <code>centre.suspension_grace_days</code>, then → <code>cancelled_by_centre</code> or <code>cancelled</code> with alternatives (reason <code>centre_unavailable</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>) unless the centre is reinstated; no new bookings, intents or pledges at its sites</td>
+<td>Assignments in the centre&#39;s scope → <code>suspended</code> (section 10.3); staff keep read and close-out access</td>
+<td>Need levels shown as <code>unknown</code>; the centre&#39;s broadcasts not yet completed → <code>cancelled</code> and its active shortage declarations → <code>closed</code> (reason <code>centre_unavailable</code>)</td>
+<td>Unchanged; documents stay verifiable (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>)</td>
+</tr>
+<tr>
+<td><code>centre: → closed</code> (section 9.1)</td>
+<td>Live requests transferred (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>); open replacement cases moved to another centre with hospital consent, or closed</td>
+<td>Future appointments and intents cancelled with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>); open pledge visits follow their requests</td>
+<td>Assignments → <code>revoked</code>; former staff lose access</td>
+<td>Sites → <code>closed</code>; mobile units → <code>decommissioned</code>; broadcasts not yet completed → <code>cancelled</code>; active shortage declarations → <code>closed</code></td>
+<td>Unchanged; pending self-reports naming the centre move to the platform queue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>)</td>
+</tr>
+<tr>
+<td><code>site: active → temporarily_closed</code> (section 9.2)</td>
+<td>Requests continue at the centre&#39;s other sites</td>
+<td>Appointments and intents in the period → <code>cancelled_by_centre</code> or <code>cancelled</code> with one-tap alternatives; pledge visits without a booking told with alternatives</td>
+<td>Unchanged</td>
+<td>The site&#39;s need levels shown as <code>unknown</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>site: → closed</code> (section 9.2)</td>
+<td>Requests continue at the centre&#39;s other sites</td>
+<td>Future appointments and intents cancelled with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>)</td>
+<td>Staff scopes moved or ended</td>
+<td>Stock and need levels no longer published; mobile-session records move to another site</td>
+<td>Past attendances and records keep the site</td>
+</tr>
+<tr>
+<td><code>mobile_unit: → out_of_service</code> or <code>→ decommissioned</code> (section 9.2)</td>
+<td>Unchanged</td>
+<td>Sessions assigned to the unit get a Task to assign another unit or to cancel through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>, with notices to booked donors and the host</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+</tr>
+</tbody></table>
+<h2>16. Parameters and timer defaults</h2>
+<p>Every timer and limit of the machines is a parameter <code>machine.parameter_unit</code>. This section is the single home of their defaults (00-glossary-and-roles.md §5.5, rule RF-2); medical, legal and recognition values stay in 01-domain-rules.md, and 16.13 only points to the ones the machines read. Times are Asia/Tashkent (rule R-5), and working hours and days follow the centre&#39;s settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>) and the holiday calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a>). Basis: a feature, act or decision named in the machine&#39;s section; &quot;product default&quot; for a value this document sets for the PRD phase, which the owner feature confirms or changes in its PRD; &quot;proposed&quot; for a value the machine&#39;s section marks as proposed. Section 17 names the owner of every value that is not settled by a source.</p>
+<h3>16.1 Request (<code>request</code>, section 3.5)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>request.draft_retention_days</code></td>
+<td>7 days after the last edit</td>
+<td>Draft deleted</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.moderation_sla_urgent_minutes</code></td>
+<td>60</td>
+<td>Expected time to decision for urgent requests; a breach nudges the centre</td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>)</td>
+</tr>
+<tr>
+<td><code>request.moderation_sla_standard_working_hours</code></td>
+<td>8</td>
+<td>Expected time to decision for standard requests; a breach nudges the centre</td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>)</td>
+</tr>
+<tr>
+<td><code>request.escalation_on_call_minutes</code></td>
+<td>30</td>
+<td>Urgent request outside moderation hours goes to the on-call centre moderator</td>
+<td>Order: OD-06 default; minutes: product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>)</td>
+</tr>
+<tr>
+<td><code>request.escalation_regional_minutes</code></td>
+<td>60 (once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a> exists)</td>
+<td>Goes to the regional coordinator</td>
+<td>As above</td>
+</tr>
+<tr>
+<td><code>request.escalation_platform_minutes</code></td>
+<td>90</td>
+<td>Goes to a platform moderator, the centre notified</td>
+<td>As above</td>
+</tr>
+<tr>
+<td><code>request.needs_changes_timeout_hours</code></td>
+<td>Urgent 6; standard 48</td>
+<td><code>needs_changes → expired</code>; one reminder at half the timeout</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.resubmit_window_days</code></td>
+<td>7</td>
+<td>Resubmission allowed after a rejection</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.resubmission_cap</code></td>
+<td>2</td>
+<td>Beyond the cap the request enters with <code>on_hold</code></td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>)</td>
+</tr>
+<tr>
+<td><code>request.search_until_default_days</code></td>
+<td>7 days after approval, when no needed-by date applies</td>
+<td>Default search-until</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.search_until_max_days</code></td>
+<td>30 days after approval</td>
+<td>Latest search-until, also for extensions</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.max_extensions</code></td>
+<td>3</td>
+<td>Extensions inside the maximum</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.still_needed_interval_hours</code></td>
+<td>Standard 72; urgent 24</td>
+<td>&quot;Still needed?&quot; nudge to the requester</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.still_needed_before_end_hours</code></td>
+<td>24</td>
+<td>Nudge before the search-until date</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.stale_after_unanswered_nudges</code></td>
+<td>2</td>
+<td>Sets the flag <code>stale</code></td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.alert_widening_after_minutes</code></td>
+<td>Urgent 60; standard 720 (12 hours) without any pledge</td>
+<td>Next radius preset or region step</td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>)</td>
+</tr>
+<tr>
+<td><code>request.pledge_notice_daily_cap</code></td>
+<td>5</td>
+<td>Pledge notices to the requester beyond the cap go into the daily digest</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>)</td>
+</tr>
+<tr>
+<td><code>request.max_live_per_account</code></td>
+<td>3</td>
+<td>Further live requests refused; one live request per patient, component and hospital applies in any case</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>)</td>
+</tr>
+<tr>
+<td><code>request.reopen_window_hours</code></td>
+<td>72</td>
+<td>Re-open after an end state, or after a reversal undoes fulfilment</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.max_reopens</code></td>
+<td>1</td>
+<td>Re-opens per request</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>request.crediting_window_days</code></td>
+<td>14</td>
+<td>Late credits update counters; <code>expired</code> may become <code>fulfilled</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a> (retroactive claims within 14 days)</td>
+</tr>
+<tr>
+<td><code>request.requisition_delete_after_days</code></td>
+<td>30</td>
+<td>Requisition upload deleted after the end state</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a></td>
+</tr>
+<tr>
+<td><code>request.archive_after_days</code></td>
+<td>90</td>
+<td><code>→ archived</code></td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<h3>16.2 Pledge (<code>pledge</code>, section 4.3)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pledge.confirm_request_hours_before</code></td>
+<td>48</td>
+<td>One-tap Confirm or Reschedule</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>pledge.second_nudge_hours_before</code></td>
+<td>24</td>
+<td>Second nudge; waitlist offer when the request is <code>covered</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>pledge.final_reminder_hours_before</code></td>
+<td>2 before a slot</td>
+<td>Address, documents to bring, checklist</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>pledge.walk_in_reminder_time</code></td>
+<td>08:00 on the planned date</td>
+<td>Final reminder for a walk-in visit</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>pledge.arrival_grace_days</code></td>
+<td>1 (the planned date plus one day)</td>
+<td>After the next close-out <code>→ no_show</code></td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>pledge.late_withdrawal_hours</code></td>
+<td>24</td>
+<td>A withdrawal inside it is late</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>pledge.retro_claim_window_days</code></td>
+<td>14 after the donation</td>
+<td>No-show, withdrawn or released visits may become <code>credited</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a></td>
+</tr>
+<tr>
+<td><code>pledge.waitlist_offer_accept_hours</code></td>
+<td>4</td>
+<td>Unanswered offer passes to the next place</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>pledge.contact_relay_close_hours</code></td>
+<td>48 after the visit ends</td>
+<td>Bot relay stops</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>pledge.max_open_per_donor</code></td>
+<td>3</td>
+<td>Open pledges (<code>waitlisted</code>, <code>pledged</code>, <code>confirmed</code>) across all requests</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>)</td>
+</tr>
+</tbody></table>
+<h3>16.3 Replacement case (<code>replacement_case</code>, section 5.3)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>replacement_case.claim_window_days</code></td>
+<td>14 after the donation</td>
+<td>Later claims refused</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a></td>
+</tr>
+<tr>
+<td><code>replacement_case.close_reminder_working_days</code></td>
+<td>2 after <code>settled</code></td>
+<td>Task repeated until the case is closed</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>replacement_case.stale_after_days</code></td>
+<td>30 without a new link or credit</td>
+<td>Task &quot;close or keep&quot;</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>replacement_case.lapse_after_days</code></td>
+<td>30 in <code>open</code> with no link, credit or live request</td>
+<td><code>→ closed</code> (reason <code>lapsed</code>)</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>replacement_case.reopen_window_days</code></td>
+<td>7 after <code>closed</code></td>
+<td>Re-open for a raised quota of the same admission</td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<p>Fixed rule without a parameter: at 23:59 of the needed-by date with credits below the quota, a Task &quot;extend or close&quot;.</p>
+<h3>16.4 Appointment and walk-in intent (<code>appointment</code>, <code>walk_in_intent</code>, section 6.4)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>appointment.early_reminder_days_before</code></td>
+<td>3</td>
+<td>Preparation tips</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>appointment.confirm_request_hours_before</code></td>
+<td>48</td>
+<td><code>booked → reminded</code>; a fresh booking inside it counts as confirmed</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>appointment.second_nudge_hours_before</code></td>
+<td>24</td>
+<td>Nudge; the slot may be offered to a waitlisted donor</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>appointment.final_reminder_hours_before</code></td>
+<td>2</td>
+<td>Address, documents, checklist</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a></td>
+</tr>
+<tr>
+<td><code>appointment.request_response_hours</code></td>
+<td>24</td>
+<td>Unanswered requested appointment <code>→ cancelled_by_centre</code> (reason <code>request_lapsed</code>)</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>appointment.no_show_after_minutes</code></td>
+<td>60 after slot start</td>
+<td>Staff may mark <code>no_show</code>; the system marks at close-out</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>appointment.cancellation_notice_hours</code></td>
+<td>24, set per centre</td>
+<td>Later donor cancellations are late</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a> (centre setting)</td>
+</tr>
+<tr>
+<td><code>appointment.short_notice_hours</code></td>
+<td>48</td>
+<td>Centre cancellation inside it is flagged for the KPI</td>
+<td>NHSBT definition</td>
+</tr>
+<tr>
+<td><code>walk_in_intent.eve_reminder_time</code></td>
+<td>18:00 on the day before</td>
+<td>Intent reminder</td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+</tr>
+<tr>
+<td><code>walk_in_intent.morning_reminder_time</code></td>
+<td>08:00 on the planned date</td>
+<td>Intent reminder</td>
+<td>Product default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+</tr>
+<tr>
+<td><code>walk_in_intent.attach_window_days</code></td>
+<td>1 before or after the planned date</td>
+<td>Desk may attach the intent</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>walk_in_intent.planning_horizon_days</code></td>
+<td>30</td>
+<td>Later dates refused</td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<p>Fixed rules without a parameter: the booking confirmation is sent at once; <code>declared → expected_today</code> at 00:00 of the planned date; <code>expected_today → lapsed</code> at the site&#39;s close-out, or 23:59 when the site has none that day; the questionnaire pass is valid until midnight of the day it was produced (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>; 01 R-QST-04).</p>
+<h3>16.5 Attendance, donation record, processing and adverse reaction (section 7)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>attendance.unresolved_cutoff_time</code></td>
+<td>23:59 of the visit day</td>
+<td><code>checked_in</code> and <code>in_screening</code> <code>→ left_without_donating</code> (reason <code>no_outcome_recorded</code>)</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>attendance.closeout_reminder_hours</code></td>
+<td>2 after the site&#39;s last session hour; repeated at 09:00 the next day</td>
+<td>Task to the physician in charge, then the centre admin</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.verification_sla_working_days</code></td>
+<td>5 from the evidence upload</td>
+<td>Breach Task; counted in the verification backlog</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.verification_escalation_working_days</code></td>
+<td>15 without a centre decision</td>
+<td>Item offered to the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a> queue</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.evidence_reminder_days</code></td>
+<td>7 and 30 after saving without evidence</td>
+<td>Reminder [personal, B]</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.resubmit_window_days</code></td>
+<td>30 after the rejection</td>
+<td>Resubmission allowed</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.max_resubmissions</code></td>
+<td>2</td>
+<td>Later only through support</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation.unclaimed_retention_years</code></td>
+<td>5 after the import</td>
+<td><code>unclaimed → archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+<tr>
+<td><code>donation_processing.results_overdue_days</code></td>
+<td>7 after collection</td>
+<td>Task to the laboratory</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation_processing.results_pending_display_days</code></td>
+<td>14 after collection</td>
+<td>&quot;Results pending&quot; card removed</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>donation_processing.impact_message_max_days</code></td>
+<td>5 after the first issue event</td>
+<td>Impact message sent once per donation</td>
+<td>PP-348 (01 §15)</td>
+</tr>
+<tr>
+<td><code>adverse_reaction.acknowledge_working_days</code></td>
+<td>1 after <code>reported</code></td>
+<td>Task escalated to the centre&#39;s medical lead</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>adverse_reaction.follow_up_review_days</code></td>
+<td>7 after entering <code>under_follow_up</code>, then weekly</td>
+<td>Task repeated until closed</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>adverse_reaction.reopen_window_days</code></td>
+<td>90 after <code>closed</code></td>
+<td>Re-open for new information</td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<p>Fixed rules without a parameter: corrections and reversals need no second approval until the site&#39;s close-out is signed; open collections at the cutoff block the close-out; a unit expires on its label date, else on the shelf life of 01 §11. The rule-profile timers that section 7 reads (observation, day-3 check, report windows, plasma recall, result contact) are in 16.13.</p>
+<h3>16.6 Donor status, deferral and identity level (section 8)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>donor_status.deferral_end_reminder_days</code></td>
+<td>7 before the end of a dated class A or B deferral</td>
+<td>Reminder [health, B]</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a> (one week)</td>
+</tr>
+<tr>
+<td><code>deferral.review_due_working_days</code></td>
+<td>10 without a decision</td>
+<td>Task to the issuing physician, repeated weekly</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>deferral.self_declared_default_days</code></td>
+<td>30 when the self-check gives no end date</td>
+<td><code>self_declared → ended</code>, with a prompt to repeat the self-check</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>identity_level.review_sla_working_days</code></td>
+<td>5 in <code>under_review</code></td>
+<td>Task escalated to the platform admin</td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<p>Fixed rules without a parameter: donor status is recomputed at 00:00 every day; the interval-end notice goes out on the morning of the first eligible date, outside quiet hours; a fixed deferral ends at 00:00 of its end date; a document change is re-verified at the next gated action. The merge windows that section 8.4 uses are the account parameters of 16.8.</p>
+<h3>16.7 Centre, site and mobile unit (section 9)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>centre.draft_retention_days</code></td>
+<td>30 after the last edit</td>
+<td>Applicant&#39;s unsubmitted draft deleted</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.verification_sla_working_days</code></td>
+<td>10 in <code>pending_verification</code></td>
+<td>Task escalated in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a></td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.needs_changes_timeout_days</code></td>
+<td>30</td>
+<td><code>→ listed</code> (the application lapses)</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.onboarding_stale_days</code></td>
+<td>60 without checklist progress</td>
+<td>Task to the platform admin and the centre admin</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.suspension_grace_days</code></td>
+<td>7</td>
+<td>Future appointments and intents at its sites cancelled with alternatives</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.reopen_window_days</code></td>
+<td>30 after <code>closed</code></td>
+<td>Re-open when closed in error</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>centre.archive_after_days</code></td>
+<td>180 after <code>closed</code></td>
+<td><code>→ archived</code></td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>site.reopen_reminder_days</code></td>
+<td>2 before the reopen date</td>
+<td>Task to confirm or extend</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>site.closure_review_days</code></td>
+<td>7, repeated while no reopen date is set</td>
+<td>Task to the centre admin</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>site.reopen_window_days</code></td>
+<td>30 after <code>closed</code></td>
+<td>Re-open when closed in error</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>site.archive_after_days</code></td>
+<td>180 after <code>closed</code></td>
+<td><code>→ archived</code></td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>mobile_unit.return_reminder_days</code></td>
+<td>0 (on the expected return date)</td>
+<td>Task to confirm <code>in_service</code> or set a new date</td>
+<td>Product default</td>
+</tr>
+</tbody></table>
+<h3>16.8 Accounts and staff (section 10)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>account.max_failed_attempts</code></td>
+<td>5 within <code>account.failed_attempts_window_minutes</code></td>
+<td><code>→ locked</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>account.failed_attempts_window_minutes</code></td>
+<td>15</td>
+<td>Window for counting failed codes or PINs</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>account.lockout_minutes</code></td>
+<td>30, doubled for each repeat within 24 hours</td>
+<td>Lock length</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>account.deletion_cooling_off_days</code></td>
+<td>7</td>
+<td><code>pending_deletion → deleted</code> unless cancelled or on legal hold</td>
+<td>Proposed; legal to confirm against the statutory term tracked in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a></td>
+</tr>
+<tr>
+<td><code>account.deletion_reminder_hours</code></td>
+<td>24 before execution</td>
+<td>Notice with a cancel link</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>account.merge_dispute_days</code></td>
+<td>14 after both accounts are told</td>
+<td>Merge executes unless disputed; also the dispute window of section 8.4</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+</tr>
+<tr>
+<td><code>account.merge_reversal_days</code></td>
+<td>90 after the merge</td>
+<td>Reversal no longer possible; also the reversal window of section 8.4</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+</tr>
+<tr>
+<td><code>account.deceased_archive_days</code></td>
+<td>365 (one year)</td>
+<td><code>deceased → archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a> schedule)</td>
+</tr>
+<tr>
+<td><code>account.pre_member_conversion_days</code></td>
+<td>90 after the 18th birthday</td>
+<td><code>pre_member → pending_deletion</code> without fresh consent</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561">LCY-05</a>, V2)</td>
+</tr>
+<tr>
+<td><code>phone_verification.dormancy_months</code></td>
+<td>6 without activity</td>
+<td><code>verified → dormant</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>)</td>
+</tr>
+<tr>
+<td><code>phone_verification.max_challenge_failures</code></td>
+<td>3</td>
+<td><code>dormant → marked_foreign</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>)</td>
+</tr>
+<tr>
+<td><code>phone_verification.detach_grace_days</code></td>
+<td>30</td>
+<td><code>marked_foreign → detached</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>)</td>
+</tr>
+<tr>
+<td><code>telegram_link.confirm_window_minutes</code></td>
+<td>30</td>
+<td><code>pending_confirmation → not_linked</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>)</td>
+</tr>
+<tr>
+<td><code>telegram_link.broken_clear_days</code></td>
+<td>30</td>
+<td><code>broken → not_linked</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>)</td>
+</tr>
+<tr>
+<td><code>role_assignment.invitation_valid_days</code></td>
+<td>7</td>
+<td><code>invited → expired</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>)</td>
+</tr>
+<tr>
+<td><code>role_assignment.end_reminder_days</code></td>
+<td>7 before an optional end date</td>
+<td>Notice to the holder and the granting admin</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>role_assignment.dormant_days</code></td>
+<td>90 without sign-in</td>
+<td><code>→ expired</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>)</td>
+</tr>
+<tr>
+<td><code>role_assignment.recertification_days</code></td>
+<td>14 to confirm, in each quarterly cycle</td>
+<td>Unconfirmed assignments <code>→ blocked</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, V1)</td>
+</tr>
+<tr>
+<td><code>role_assignment.break_glass_hours</code></td>
+<td>4</td>
+<td>Break-glass assignment <code>→ expired</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>)</td>
+</tr>
+<tr>
+<td><code>role_assignment.break_glass_review_working_days</code></td>
+<td>2 after expiry</td>
+<td>Review Task due</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>)</td>
+</tr>
+</tbody></table>
+<h3>16.9 Drives and events (section 11)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drive_request.draft_retention_days</code></td>
+<td>30 after the last edit</td>
+<td>Draft deleted</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>drive_request.review_sla_working_days</code></td>
+<td>5</td>
+<td>Breach nudges the centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a>)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>drive_request.needs_changes_timeout_days</code></td>
+<td>10</td>
+<td><code>→ expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>drive_request.min_lead_days</code></td>
+<td>28 for an on-site drive; 7 for a group visit to the centre</td>
+<td>Closer dates refused; sets the latest decision date</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a> recommends 8 to 12 weeks of planning)</td>
+</tr>
+<tr>
+<td><code>drive_request.resubmit_window_days</code></td>
+<td>30</td>
+<td>After it a new request is needed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>event.draft_retention_days</code></td>
+<td>60 after the last edit</td>
+<td>Draft deleted</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>event.attribution_window_days</code></td>
+<td>14 after the donation</td>
+<td>Staff attribution closes</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a></td>
+</tr>
+<tr>
+<td><code>event.joint_confirm_hours</code></td>
+<td>48 for the paired friend</td>
+<td>The pairing dissolves; the author&#39;s booking stays</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>)</td>
+</tr>
+<tr>
+<td><code>event.campaign_max_days</code></td>
+<td>90</td>
+<td>Longer virtual campaigns refused</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>event.reopen_window_hours</code></td>
+<td>72</td>
+<td>A cancellation in error can no longer be undone</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>event.archive_after_days</code></td>
+<td>365 after <code>reported</code></td>
+<td><code>→ archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table>
+<h3>16.10 Recognition (section 12)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>badge_award.seasonal_claim_deadline_days</code></td>
+<td>14 after the window ends, when the definition sets no deadline</td>
+<td><code>earned → expired</code> for seasonal badges</td>
+<td>Proposed seed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>)</td>
+</tr>
+<tr>
+<td><code>badge_award.claim_reminder_days</code></td>
+<td>7 after <code>earned</code></td>
+<td>Reminder [personal, B]</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>badge_award.deadline_reminder_days</code></td>
+<td>3 before a claim deadline</td>
+<td>Reminder [personal, B]</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>badge_award.review_sla_working_days</code></td>
+<td>3</td>
+<td>Breach escalates to the platform admin</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>tier.beginner_min_count</code></td>
+<td>1</td>
+<td>Counted donations for <code>beginner</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a>)</td>
+</tr>
+<tr>
+<td><code>tier.responsible_min_count</code></td>
+<td>3</td>
+<td>For <code>responsible</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.dedicated_min_count</code></td>
+<td>5</td>
+<td>For <code>dedicated</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.experienced_min_count</code></td>
+<td>10</td>
+<td>For <code>experienced</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.veteran_min_count</code></td>
+<td>20</td>
+<td>For <code>veteran</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.steadfast_min_count</code></td>
+<td>40</td>
+<td>For <code>steadfast</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.tireless_min_count</code></td>
+<td>60</td>
+<td>For <code>tireless</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>tier.legendary_min_count</code></td>
+<td>100</td>
+<td>For <code>legendary</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example</td>
+</tr>
+<tr>
+<td><code>regular_donor_status.renewal_notice_days</code></td>
+<td>60 before the status end date</td>
+<td><code>regular → expiring</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>regular_donor_status.second_nudge_days</code></td>
+<td>21 before the end date, only if the donor can still donate in time</td>
+<td>Nudge [personal, B]</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>faxriy_progress.nomination_cutoff</code></td>
+<td>1 April for the order presented on the award day</td>
+<td>Later nominations wait for the next cycle</td>
+<td>Proposed (Ministry to confirm through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>)</td>
+</tr>
+<tr>
+<td><code>faxriy_progress.consent_answer_days</code></td>
+<td>30</td>
+<td><code>nominated → application_ready</code> with <code>nomination_declined</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>faxriy_progress.consent_reminder_days</code></td>
+<td>14</td>
+<td>Consent reminder</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>milestone_award.souvenir_period</code></td>
+<td>Calendar year</td>
+<td><code>queued → earned</code> at 00:00 on 1 January</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a> (once-per-year rule)</td>
+</tr>
+<tr>
+<td><code>milestone_award.collect_window_days</code></td>
+<td>180</td>
+<td><code>to_collect → expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>milestone_award.collect_reminder_days</code></td>
+<td>14 before the collect window ends</td>
+<td>Reminder</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>milestone_award.mail_window_days</code></td>
+<td>56 (eight weeks)</td>
+<td><code>mailed → delivered</code> without a &quot;not received&quot; report</td>
+<td>Proposed (mailed items take 4 to 8 weeks in the research)</td>
+</tr>
+<tr>
+<td><code>leaderboard_period.finalising_days</code></td>
+<td>21: the 14-day crediting and retroactive-claim window plus 7 days of review</td>
+<td><code>finalising → completed</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>leaderboard_period.correction_window_days</code></td>
+<td>30 after <code>completed</code></td>
+<td>Re-opening no longer possible</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>leaderboard_period.archive_after_days</code></td>
+<td>730 (two years) after <code>completed</code></td>
+<td><code>→ archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table>
+<p>Fixed rules without a parameter: hide-on-request is executed within 24 hours (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>); the transfer notice to a nominated donor goes out within 3 days of the export (ZRU-547 Art. 31, owned by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>); leaderboard periods start at 00:00 of the start date and end at 23:59 of the end date; badge windows end at 23:59 of their last day. The Faxriy thresholds, the award day and the regular-donor window are rule-profile parameters (16.13).</p>
+<h3>16.11 Trust and moderation (section 13)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>report.review_sla_hours</code></td>
+<td>Urgent 4 at any time; standard 2 working days</td>
+<td>Breach escalates to the platform admin</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>report.escalation_followup_working_days</code></td>
+<td>10</td>
+<td>Reminder Task to the owner</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>report.reopen_window_days</code></td>
+<td>30 after <code>dismissed</code></td>
+<td>Later evidence opens a new item</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>report.archive_after_days</code></td>
+<td>365 after the end state, unless on legal hold</td>
+<td><code>→ archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+<tr>
+<td><code>sanction.review_sla_working_days</code></td>
+<td>2</td>
+<td>Breach escalates to the platform admin</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>sanction.ladder_window_days</code></td>
+<td>180, rolling</td>
+<td>Older reliability events stop counting</td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> sets the thresholds)</td>
+</tr>
+<tr>
+<td><code>sanction.warning_memory_days</code></td>
+<td>180</td>
+<td>Warning <code>→ expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>sanction.cooling_off_days</code></td>
+<td>14</td>
+<td><code>→ expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>sanction.suspension_days</code></td>
+<td>30 by default, set per reason code</td>
+<td><code>→ expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>appeal.request_window_days</code></td>
+<td>7 after the rejection or removal</td>
+<td>Later appeals refused</td>
+<td>Aligned with <code>request.resubmit_window_days</code></td>
+</tr>
+<tr>
+<td><code>appeal.window_days</code></td>
+<td>30 after the decision notice</td>
+<td>Later appeals refused</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>appeal.request_decision_hours</code></td>
+<td>Urgent requests 2 at any time; standard requests 2 working days</td>
+<td>Breach escalates to the platform admin (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>)</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>appeal.decision_working_days</code></td>
+<td>18, with the acknowledgement at once and within 3 working days at the latest</td>
+<td>Breach escalates to the platform admin</td>
+<td>OD-12 default (NHSBT values)</td>
+</tr>
+<tr>
+<td><code>appeal.needs_info_timeout_hours</code></td>
+<td>168 (seven days); 6 for urgent requests</td>
+<td><code>needs_info → expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>appeal.archive_after_days</code></td>
+<td>365 after the end state</td>
+<td><code>→ archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table>
+<h3>16.12 Stock, shortage and broadcast (section 14)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>need_level.stale_after_hours</code></td>
+<td>72 without a stock update</td>
+<td><code>→ unknown</code></td>
+<td>Proposed (covers a Friday-to-Monday gap)</td>
+</tr>
+<tr>
+<td><code>need_level.stale_reminder_hours</code></td>
+<td>48 after the last update</td>
+<td>Reminder to inventory staff</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>need_level.manual_valid_hours</code></td>
+<td>72, renewable</td>
+<td>Back to the derived level, or <code>unknown</code> without fresh data</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>shortage.approval_sla_hours</code></td>
+<td>Centre and regional scope 2 working hours; national scope and mass-casualty 2 hours at any time</td>
+<td>Unanswered <code>→ cancelled</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>shortage.max_duration_days</code></td>
+<td>Centre 7, regional 14, national 30, mass-casualty 3</td>
+<td><code>→ expired</code> unless renewed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>shortage.expiry_reminder_hours</code></td>
+<td>24 before the expiry</td>
+<td>Notice to the declarer</td>
+<td>Product default</td>
+</tr>
+<tr>
+<td><code>shortage.escalation_prompt_hours</code></td>
+<td>48 at the highest level with responses below the target</td>
+<td>Task to the regional coordinator (V1) or the platform admin</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>shortage.reopen_window_hours</code></td>
+<td>72</td>
+<td>After it a new declaration is needed</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>shortage.outcome_window_days</code></td>
+<td>14 after the end</td>
+<td>Outcome report final</td>
+<td>Aligned with <code>event.attribution_window_days</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+</tr>
+<tr>
+<td><code>broadcast.approval_timeout_hours</code></td>
+<td>24; 2 for shortage appeals and call-ups</td>
+<td><code>pending_approval → expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>broadcast.first_stage_percent</code></td>
+<td>10</td>
+<td>Share of the audience in the first stage</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>broadcast.stage_interval_minutes</code></td>
+<td>30</td>
+<td>Time between stages</td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>broadcast.latest_send_hours</code></td>
+<td>24 after the scheduled time unless the author sets an earlier one; a request alert ends with the request&#39;s live states</td>
+<td><code>scheduled</code> or <code>paused</code> <code>→ expired</code></td>
+<td>Proposed</td>
+</tr>
+<tr>
+<td><code>broadcast.response_window_days</code></td>
+<td>14</td>
+<td>Response attribution closes</td>
+<td>Aligned with <code>event.attribution_window_days</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+</tr>
+<tr>
+<td><code>broadcast.archive_after_days</code></td>
+<td>180 after <code>completed</code></td>
+<td><code>→ archived</code></td>
+<td>Proposed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table>
+<p>Contact-budget caps, quiet hours and digest schedules are <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a> configuration edited in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623362">CFG-05</a>; they are neither lifecycle parameters nor rule-profile parameters.</p>
+<h3>16.13 Rule-profile parameters that the machines read</h3>
+<p>The values of these parameters live only in 01-domain-rules.md; this table says where each machine reads them.</p>
+<table>
+<thead>
+<tr>
+<th>Parameters</th>
+<th>Read by</th>
+<th>01-domain-rules section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>interval.*</code>, <code>cap.*</code>, including <code>interval.undercollected_counts_as_donation</code></td>
+<td>Next-eligible dates (section 8.2); under-collected records (section 7.1)</td>
+<td>§3.3, §3.4</td>
+</tr>
+<tr>
+<td><code>eligibility.age.routine_max_years</code>, <code>eligibility.age.physician_approval_max_years</code>, <code>eligibility.age.physician_approval_validity_months</code></td>
+<td><code>donor_status.age_limit_reached</code> and the flag <code>age_approval_needed</code> (section 8.1)</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td><code>eligibility.lapsed_after_months</code></td>
+<td>The donor-status flag <code>lapsed</code> (section 8.1)</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td><code>deferral.low_hb_min_days</code>, <code>deferral.apheresis_labs_min_days</code>, <code>deferral.alt_min_days</code></td>
+<td>Until-normalised deferral ends (section 8.3)</td>
+<td>§5.3</td>
+</tr>
+<tr>
+<td><code>result.indeterminate_retest_after_days</code>, <code>result.alloantibody_retest_after_days</code>, <code>result.positive_contact_task_due_working_days</code></td>
+<td>Retest and contact Tasks (sections 7.3, 8.3)</td>
+<td>§5.3, §8.2</td>
+</tr>
+<tr>
+<td><code>quarantine.plasma.source_donations</code>, <code>quarantine.plasma.retest_sample_min_days_after_donation</code>, <code>quarantine.plasma.recall_reminder_days</code>, <code>quarantine.plasma.decision_deadline_days</code></td>
+<td>The processing flag <code>plasma_held</code> and plasma recall (section 7.3)</td>
+<td>§9.2</td>
+</tr>
+<tr>
+<td><code>adverse.observation_minutes</code>, <code>adverse.serious_min_grade</code>, <code>adverse.serious_notify_lead_hours</code></td>
+<td>Observation and serious-event notices (sections 7.1, 7.4)</td>
+<td>§14.2, §14.4</td>
+</tr>
+<tr>
+<td><code>aftercare.reaction_check_day</code>, <code>aftercare.self_report_window_days</code>, <code>aftercare.illness_report_window_days</code></td>
+<td>Day-3 check, reaction self-reports and post-donation illness reports (sections 7.1, 7.4)</td>
+<td>§14.4</td>
+</tr>
+<tr>
+<td><code>recognition.regular_donor.min_donations_count</code>, <code>recognition.regular_donor.window</code>, <code>recognition.regular_donor.counts_paid</code>, <code>recognition.regular_donor.counts_replacement</code></td>
+<td>Counting rules and regular-donor status (sections 7.5, 12.3)</td>
+<td>§12.1</td>
+</tr>
+<tr>
+<td><code>recognition.faxriy.whole_blood_count</code>, <code>recognition.faxriy.component_count</code>, <code>recognition.faxriy.mixed_counting</code>, <code>recognition.faxriy.awarded_once</code>, <code>recognition.faxriy.award_day</code>, <code>recognition.faxriy.reward_brv_multiple</code>, <code>constant.brv_uzs</code></td>
+<td>Faxriy progress (section 12.4) and the award-day ceremony lists (section 12.5)</td>
+<td>§12.2</td>
+</tr>
+</tbody></table>
+<h2>17. Open items and owners</h2>
+<p>Values and rules of this document that are not settled, with the default PRDs assume and the owner who confirms or changes it. Rows of 04-open-decisions-register.md (OD-nn) and confirmation items of 01-domain-rules.md §17 (CNF-nn) are referenced, not repeated. The open items owned through this document carry the local IDs OI-nn; cite one as [02 §17 OI-09]. A PRD that relies on an item links its row and states the default as a parameter, a setting or a flag, so that the owner&#39;s decision changes configuration rather than the PRD.</p>
+<h3>17.1 Items owned through this document</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Default assumed</th>
+<th>Owner</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OI-01</td>
+<td>Request timers and limits, including the seeded <code>request.max_live_per_account</code> and <code>request.pledge_notice_daily_cap</code></td>
+<td>Section 16.1</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a> (limits), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a> (moderation and escalation), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a> (alert widening), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a> (the rest)</td>
+<td>3.5, 16.1</td>
+</tr>
+<tr>
+<td>OI-02</td>
+<td>Pledge timers and the seeded open-pledge cap <code>pledge.max_open_per_donor</code></td>
+<td>Section 16.2</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a></td>
+<td>4.3, 16.2</td>
+</tr>
+<tr>
+<td>OI-03</td>
+<td>Replacement-case timers</td>
+<td>Section 16.3</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a></td>
+<td>5.3, 16.3</td>
+</tr>
+<tr>
+<td>OI-04</td>
+<td>Appointment and walk-in intent timers</td>
+<td>Section 16.4</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754001">APT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a></td>
+<td>6.4, 16.4</td>
+</tr>
+<tr>
+<td>OI-05</td>
+<td>Attendance cut-off and close-out reminders</td>
+<td>Section 16.5</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641">DNR-04</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a></td>
+<td>7.1.3, 16.5</td>
+</tr>
+<tr>
+<td>OI-06</td>
+<td>Verification timers and the unclaimed-record retention</td>
+<td>Section 16.5</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225">DNR-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a></td>
+<td>7.2.3, 16.5</td>
+</tr>
+<tr>
+<td>OI-07</td>
+<td>Processing and adverse-reaction timers</td>
+<td>Section 16.5</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233">LCY-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202">DNR-05</a></td>
+<td>7.3.3, 7.4.3, 16.5</td>
+</tr>
+<tr>
+<td>OI-08</td>
+<td>Donor-status, deferral and identity-review timers</td>
+<td>Section 16.6</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a></td>
+<td>8.1.3, 8.3.3, 8.4.3, 16.6</td>
+</tr>
+<tr>
+<td>OI-09</td>
+<td>Merge windows: one dispute window and one reversal window for every merge of duplicate accounts</td>
+<td><code>account.merge_dispute_days</code> and <code>account.merge_reversal_days</code> (section 16.8), which section 8.4 also uses</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a></td>
+<td>8.4.3, 10.1.3, 16.8</td>
+</tr>
+<tr>
+<td>OI-10</td>
+<td>Centre, site and mobile-unit timers</td>
+<td>Section 16.7</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a></td>
+<td>9.1.3, 9.2.4, 16.7</td>
+</tr>
+<tr>
+<td>OI-11</td>
+<td>Account security, deletion, pre-member, phone and Telegram timers</td>
+<td>Section 16.8; the deletion cooling-off checked by legal against the statutory term</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561">LCY-05</a></td>
+<td>10.1.3, 10.2.5, 16.8</td>
+</tr>
+<tr>
+<td>OI-12</td>
+<td>Role-assignment timers, recertification and break-glass</td>
+<td>Section 16.8</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a></td>
+<td>10.3.3, 16.8</td>
+</tr>
+<tr>
+<td>OI-13</td>
+<td>Drive-request and event timers</td>
+<td>Section 16.9</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a></td>
+<td>11.1.3, 11.2.3, 16.9</td>
+</tr>
+<tr>
+<td>OI-14</td>
+<td>Recognition timers, the seasonal claim-deadline seed and the display names &quot;Steadfast&quot; and &quot;Tireless&quot;</td>
+<td>Section 16.10; tier names as section 12.2</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a> to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a></td>
+<td>12, 16.10</td>
+</tr>
+<tr>
+<td>OI-15</td>
+<td>Faxriy nomination cut-off and consent windows</td>
+<td>1 April; section 16.10</td>
+<td>Ministry of Health through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a></td>
+<td>12.4.3, 16.10</td>
+</tr>
+<tr>
+<td>OI-16</td>
+<td>Trust timers, sanction ladder windows and appeal terms other than the OD-12 seed</td>
+<td>Section 16.11</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a></td>
+<td>13, 16.11</td>
+</tr>
+<tr>
+<td>OI-17</td>
+<td>Need-level, shortage and broadcast timers and the shortage level scale (three levels modelled on NHSBT)</td>
+<td>Section 16.12; section 14.2</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a></td>
+<td>14, 16.12</td>
+</tr>
+<tr>
+<td>OI-18</td>
+<td>Identity level 1 as the gate for pledging, platform documents and Faxriy counting</td>
+<td>Level 1 (rule C-5; section 8.4)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281">ACC-07</a> (00-glossary-and-roles.md §6.2 PR-1)</td>
+<td>7.5, 8.4, 10.2.3</td>
+</tr>
+<tr>
+<td>OI-19</td>
+<td>A multicomponent procedure counts once for every counter</td>
+<td>One count (rule C-3); Faxriy treatment under CNF-54</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a></td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>OI-20</td>
+<td>Exclusion of the donation whose result permanently excluded the donor</td>
+<td>Rule C-4</td>
+<td>RBTC and Ministry of Health (CNF-53, CNF-54)</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>OI-21</td>
+<td>Paid donations excluded from team tallies</td>
+<td>Excluded, following the OD-03 leaderboard default</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a> with the OD-03 owners</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>OI-22</td>
+<td>A configuration change never demotes a tier</td>
+<td>No demotion until the ledger moves the donor</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a></td>
+<td>12.2.2</td>
+</tr>
+<tr>
+<td>OI-23</td>
+<td>Need-level floor of <code>needed</code> while a shortage declaration is active</td>
+<td>Floor applies</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a></td>
+<td>14.1.2</td>
+</tr>
+<tr>
+<td>OI-24</td>
+<td>Mass-casualty emergencies declared by the platform admin with two-person approval</td>
+<td>As section 14.2.2, invariant 6</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a></td>
+<td>14.2.2</td>
+</tr>
+<tr>
+<td>OI-25</td>
+<td>Cascade effects marked (proposed) in section 15: requests and plans during a suspension or ban, team and event handling, sanctions after a merge</td>
+<td>As section 15.2</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a></td>
+<td>15.2</td>
+</tr>
+</tbody></table>
+<h3>17.2 Decisions and confirmations owned elsewhere</h3>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>What the machines assume</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OD-01</td>
+<td>Cross-centre crediting allowed with hospital consent; crediting centre on the ledger; case centre notified</td>
+<td>4, 5, 7.1</td>
+</tr>
+<tr>
+<td>OD-02</td>
+<td>Replacement donations count toward regular-donor status, flagged for review (<code>includes_replacement</code>)</td>
+<td>5.2, 7.5, 12.3</td>
+</tr>
+<tr>
+<td>OD-03</td>
+<td>Paid donations in the ledger with the paid chip, out of tiers, leaderboards and Faxriy counts</td>
+<td>7.5, 12</td>
+</tr>
+<tr>
+<td>OD-04</td>
+<td>Private plasma centres: profile only unless licensed</td>
+<td>9.1, 14.1, 14.2</td>
+</tr>
+<tr>
+<td>OD-05</td>
+<td>Other centres see existence, class and end date of a deferral, else &quot;deferred, contact issuing centre&quot;</td>
+<td>7.1, 8.1, 8.3</td>
+</tr>
+<tr>
+<td>OD-06</td>
+<td>After-hours chain: on-call centre moderator, regional coordinator, platform moderator</td>
+<td>3.1, 3.5</td>
+</tr>
+<tr>
+<td>OD-07</td>
+<td>Desk-authored requests approved on creation; department auto-approval per centre</td>
+<td>3</td>
+</tr>
+<tr>
+<td>OD-08</td>
+<td>Quota stored in units; donors needed shown</td>
+<td>3.2, 5</td>
+</tr>
+<tr>
+<td>OD-09</td>
+<td>Tiered consent; health-data consent at the first visit or through OneID</td>
+<td>7.1, 8.4</td>
+</tr>
+<tr>
+<td>OD-10</td>
+<td>Plasma quarantine with the 120/150/170-day recall schedule</td>
+<td>7.3</td>
+</tr>
+<tr>
+<td>OD-12</td>
+<td>Appeal and complaint terms seeded with NHSBT-style values</td>
+<td>13.3</td>
+</tr>
+<tr>
+<td>OD-13</td>
+<td>System-of-record stance per centre decides whether the processing chain is used</td>
+<td>7.3, 9.1</td>
+</tr>
+<tr>
+<td>OD-14</td>
+<td>Operators and processors per data set</td>
+<td>10, 15</td>
+</tr>
+<tr>
+<td>CNF-12, CNF-14</td>
+<td>Under-collected donations start intervals; rolling 365-day &quot;per year&quot; window</td>
+<td>7.1, 8.2</td>
+</tr>
+<tr>
+<td>CNF-18, CNF-19</td>
+<td>Upper-age rules; lapse after 24 months</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>CNF-33</td>
+<td>Confidentiality class of every deferral code</td>
+<td>8.1, 8.3</td>
+</tr>
+<tr>
+<td>CNF-39</td>
+<td>Lifting a permanent deferral entered in error</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td>CNF-46, CNF-47</td>
+<td>Positive-result contact; exclusion reports to the Unified Donor Centre made by the centre</td>
+<td>7.3, 8.3</td>
+</tr>
+<tr>
+<td>CNF-48, CNF-49</td>
+<td>Plasma quarantine parameters and source donations</td>
+<td>7.3</td>
+</tr>
+<tr>
+<td>CNF-53, CNF-54, CNF-55</td>
+<td>Regular-donor counting; Faxriy counting; state certificates of I, II and III degree</td>
+<td>7.5, 12.3, 12.4, 12.5</td>
+</tr>
+<tr>
+<td>CNF-61 to CNF-65</td>
+<td>Adverse-reaction taxonomy, serious-event reporting, reaction rules and report windows</td>
+<td>7.1, 7.4</td>
+</tr>
+</tbody></table>

@@ -1,0 +1,54 @@
+<p>The foundation documents hold everything that more than one PRD needs: the words, the people, the roles, the rule values, the state machines and the local facts. PRDs cite them by section instead of restating them, so a rule or a state is defined in exactly one place and can be changed in one place. Read the inventory first, then the glossary; open the others when a PRD cites them.</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it holds</th>
+<th>Open it when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623458">00 Glossary, personas, roles and conventions</a></td>
+<td>Part A: the glossary (Uzbek, Russian and English working terms). Part B: ten personas. Part C: identity levels, the role catalogue, designations and the permission matrix (rows M01–M60). Part D: the shared conventions for PRDs (message sensitivity classes, channel matrix, degraded-connection and paper fallback, citing legal sources, referencing rules, wording rules). Part E: unverified and proposed items and the index of every shared name</td>
+<td>A PRD uses a term, a role key, a persona, a permission row or a convention you need defined</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721457">01 Domain rules</a></td>
+<td>The Uzbekistan default rule profile: donation types and volumes, minimum intervals and annual limits, eligibility thresholds, temporary and permanent deferrals, the pre-donation questionnaire, laboratory screening and result handling, plasma quarantine, compatibility, shelf lives, regular and honorary donor rules, donor guarantees, adverse reactions, preparation advice; a map of which feature uses which rule and a confirmation register (CNF rows) for every value that medical or legal review must confirm</td>
+<td>A PRD cites a dotted parameter name or a section such as <code>[01 §3.2]</code></td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819634">02 Lifecycles</a></td>
+<td>The canonical state machines: blood request, pledge, replacement case, appointment and walk-in intent, attendance and donation, donor status and deferral, identity level, blood centre and site, account and verification, staff roles, drives and events, recognition (badges, tiers, regular and honorary status, awards, leaderboards), moderation reports, sanctions and appeals, need level, shortage and broadcast; cross-machine cascades; every timer and limit with its default; open items</td>
+<td>A PRD names a state, a transition, a timer or a cascade</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623493">03 Uzbekistan context</a></td>
+<td>Legal basis and product implications, the national blood service, regions as reference data, identity (PINFL, OneID, MyID), phone numbers and SMS, Telegram, maps, language and script, dates and numbers, holidays and donor days, replacement donation today, existing services, cultural notes, unverified facts</td>
+<td>A PRD touches law, regions, identity, phones, language or the calendar</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688467">04 Open decisions register</a></td>
+<td>The fourteen policy decisions (OD-01 to OD-14) that belong to the Ministry of Health, the Republican Blood Transfusion Center, legal counsel or the product owner, each with the default the PRDs assume and the features it affects</td>
+<td>A PRD cites an OD row, or a decision has been taken and the PRDs must follow it</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688558">05 Feature inventory</a></td>
+<td>All 226 features by portal and area with priority, dependencies and a one-line summary; the dependency overview; the suggested implementation order; the ID changes made in this revision</td>
+<td>Planning a release, choosing the next feature, checking what depends on what</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/425995">PRD template</a></td>
+<td>The 14-section structure every feature page follows</td>
+<td>Writing or reviewing a PRD</td>
+</tr>
+</tbody></table>
+<h2>How the documents fit together</h2>
+<ol>
+<li>The <strong>inventory</strong> (05) names the features and their dependencies; every PRD is one row of it.</li>
+<li>The <strong>glossary</strong> (00) fixes the words and the roles; the <strong>lifecycles</strong> (02) fix the states those words move through; the <strong>domain rules</strong> (01) fix the numbers that decide the transitions. The glossary&#39;s index of shared names (Part E) lists every parameter, machine, state, timer, role and class with the section that defines it.</li>
+<li>The <strong>Uzbekistan context</strong> (03) and the <strong>open decisions register</strong> (04) hold the facts and the unknowns the other documents rely on. Markers: <code>(unverified)</code> means the fact still needs a source; <code>(proposed)</code> means the design needs confirmation; <code>CNF-nn</code> means a medical or legal owner must confirm the value; <code>OD-nn</code> means a policy owner must decide.</li>
+</ol>
+<h2>Status</h2>
+<p>All six documents are drafts for the PRD phase. The domain rules await review by the Republican Blood Transfusion Center, the Ministry of Health and legal counsel; the glossary&#39;s Uzbek and Russian working terms await native-speaker and legal review. Changing a shared value means changing it in the foundation document and letting the PRDs that cite it inherit the change.</p>
+<h2>Pages in this section</h2><div data-type="extension" data-extension-key="children" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"all":{"value":"false"},"depth":{"value":"1"}},"macroMetadata":{"schemaVersion":{"value":"2"},"title":"Child pages"}}'></div>

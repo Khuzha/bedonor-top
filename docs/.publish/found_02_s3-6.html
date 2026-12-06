@@ -1,0 +1,834 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §3]).</em></p>
+<h2>3. Blood request (<code>request</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>)</h2>
+<p>A request asks for donors for one patient, one component and one responsible centre. Happy path: <code>draft → pending_moderation → active → partially_covered → covered → fulfilled → archived</code>. Desk-authored requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>) and auto-approved department requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930">HOS-03</a>, V1) start at <code>active</code> (OD-07). Urgency (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>) is an attribute with two SLA classes in this document, <code>urgent</code> and <code>standard</code>.</p>
+<h3>3.1 States</h3>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>Being filled in the form (web, bot, mini app, desk). Nothing is checked except field validation.</td>
+<td>Self (author); for desk drafts the centre staff member who started it</td>
+<td>→ <code>pending_moderation</code>: submit with verified phone (OTP for guests), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a> attestation and consent, required fields valid. → <code>active</code>: submit of a desk-authored request (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>) or an auto-approved department request (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930">HOS-03</a>, OD-07). Discard or purge after <code>request.draft_retention_days</code> (no state kept).</td>
+<td><code>requester</code>, <code>guest</code>, <code>centre_registrar</code>, <code>centre_moderator</code>, <code>hospital_dept_user</code> (V1), <code>system</code></td>
+<td>On submit: request ID and short code issued; family invitation link and code issued at once (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>); duplicate check and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a> auto-hold check run; moderation SLA starts; Notify requester &quot;received, expected time to decision&quot; [personal, T]</td>
+</tr>
+<tr>
+<td>Pending moderation / <code>pending_moderation</code></td>
+<td>Submitted and waiting for the responsible centre&#39;s decision. No public card, no matched alerts. Family invitation pledges are allowed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</td>
+<td>Requester; Invitees (status &quot;awaiting centre approval&quot;); Centre (moderators and on-call rota); Region (V1); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> when on hold, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>)</td>
+<td>→ <code>active</code>: approve (accepted groups and components set, target and search-until checked, PII checklist passed, not <code>on_hold</code>). → <code>needs_changes</code>: ask for information. → <code>rejected</code>: reject with reason. → <code>pending_moderation</code>: transfer to another centre (SLA restarts) or escalation step (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>). → <code>cancelled</code>: withdrawn by requester, removed as invalid, or ended by the requester&#39;s account cascade (section 15.2). → <code>expired</code>: search-until date passed without a decision.</td>
+<td><code>centre_moderator</code>, on-call <code>centre_moderator</code>, <code>regional_coordinator</code> (V1), <code>platform_moderator</code> acting for the centre (OD-06), <code>requester</code>, <code>system</code></td>
+<td>Urgent requests outside moderation hours escalate on the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a> chain (section 3.5) with Notify [personal, T] to each escalation step; requester sees expected time to decision; likely duplicates and stock context shown to the moderator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>); invitation pledges counted but no alerts sent</td>
+</tr>
+<tr>
+<td>Needs changes / <code>needs_changes</code></td>
+<td>The moderator asked for information or corrections (hospital, quota, story, requisition, consent). The response clock runs.</td>
+<td>Requester; Invitees (still &quot;awaiting approval&quot;); Centre; Platform</td>
+<td>→ <code>pending_moderation</code>: requester answers or edits (SLA restarts, same moderator preferred). → <code>rejected</code>: moderator rejects. → <code>expired</code>: no answer within <code>request.needs_changes_timeout_hours</code> or search-until passed. → <code>cancelled</code>: requester withdraws, or the requester&#39;s account cascade ends it (section 15.2).</td>
+<td><code>requester</code>, <code>centre_moderator</code>, <code>system</code></td>
+<td>Notify requester with the question [personal, T]; one reminder at half the timeout [personal, T]; moderator sees a diff of the answer</td>
+</tr>
+<tr>
+<td>Rejected / <code>rejected</code></td>
+<td>The centre decided not to publish, with a coded reason (user-facing or internal-only text). Final unless resubmitted or overturned on appeal.</td>
+<td>Requester (reason text, resubmit and appeal routes); Invitees (neutral &quot;not approved&quot;); Centre; Region (V1); Platform</td>
+<td>→ <code>pending_moderation</code>: resubmission within <code>request.resubmit_window_days</code>, at most <code>request.resubmission_cap</code> times; beyond the cap the resubmission enters with <code>on_hold</code> for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> review. → <code>active</code>: appeal overturned (section 13.3). → <code>archived</code>: after retention.</td>
+<td><code>requester</code>, <code>regional_coordinator</code> (V1), <code>platform_moderator</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>), <code>system</code></td>
+<td>Notify requester [personal, T]; Notify invitees with pledges, neutral wording [personal, T]; all open pledge visits → <code>pledge.released</code> (reason <code>request_ended</code>); appeal window opens</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>Approved and recruiting; coverage is zero (no open pledge visit and no credit).</td>
+<td>Public (anonymised card on the board, share link, regional channel post from V1); Matched donors; Requester; Invitees; Centre; Hospital (V1); Region (V1); Platform</td>
+<td>→ <code>partially_covered</code>, <code>covered</code> or <code>fulfilled</code>: coverage changes (section 3.2). → <code>pending_moderation</code>: material change after approval (contact person, phone, hospital, component, accepted groups, target). → <code>expired</code>: search-until passed. → <code>closed</code>: closed with reason. → <code>cancelled</code>: removed as invalid. → <code>active</code>: transfer (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a> or receiving centre accepts).</td>
+<td><code>system</code>, <code>requester</code>, <code>centre_moderator</code>, <code>platform_moderator</code>, <code>platform_admin</code></td>
+<td>On entry by approval: Notify requester &quot;approved&quot; [personal, T]; fan-out to matched donors [personal, B, urgent-request class] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>); Feed: card and channel post published; staged radius widening if still uncovered after <code>request.alert_widening_after_minutes</code>; zero-match or cap-exhausted matches → Task on the centre outreach list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>); &quot;still needed?&quot; nudges to the requester (section 3.5)</td>
+</tr>
+<tr>
+<td>Partially covered / <code>partially_covered</code></td>
+<td>Recruiting; coverage is above zero and below the target.</td>
+<td>As <code>active</code>; the card shows &quot;N of M donors&quot;</td>
+<td>→ <code>covered</code>: coverage reaches target. → <code>active</code>: coverage falls back to zero. → <code>fulfilled</code>: credits reach target. → <code>pending_moderation</code>, <code>expired</code>, <code>closed</code>, <code>cancelled</code>, transfer: as for <code>active</code>.</td>
+<td><code>system</code>, <code>requester</code>, <code>centre_moderator</code>, <code>platform_admin</code></td>
+<td>Counter on card and requester dashboard; Notify requester of new pledges, digested after <code>request.pledge_notice_daily_cap</code> per day [personal, T]; fan-out continues</td>
+</tr>
+<tr>
+<td>Covered / <code>covered</code></td>
+<td>Enough donors are on the way: open pledge visits plus credited visits reach the target while credits are still below it (inventory &quot;donors found&quot;). New pledges join a waitlist.</td>
+<td>As <code>active</code>; the card shows &quot;Donors found&quot; and a waitlist option</td>
+<td>→ <code>fulfilled</code>: credits reach target. → <code>partially_covered</code>: coverage drops (withdrawal, no-show, release). → <code>pending_moderation</code>, <code>expired</code>, <code>closed</code>, <code>cancelled</code>, transfer: as for <code>active</code>.</td>
+<td><code>system</code>, <code>requester</code>, <code>centre_moderator</code>, <code>platform_admin</code></td>
+<td>Notify requester &quot;donors found&quot; [personal, T]; budgeted fan-out paused (resumes automatically if coverage drops); new pledges enter <code>pledge.waitlisted</code>; an unconfirmed pledge visit at T-24h triggers a waitlist offer</td>
+</tr>
+<tr>
+<td>Fulfilled / <code>fulfilled</code></td>
+<td>Credited donations reached the target; recruitment ends automatically (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>).</td>
+<td>Requester; Pledged donors; Invitees; Centre; Hospital (V1); Platform; Public share link shows the final &quot;fulfilled, thank you&quot; state, off the board, not indexed</td>
+<td>→ <code>covered</code> or <code>partially_covered</code>: a credited donation is reversed within <code>request.reopen_window_hours</code> of fulfilment. → <code>archived</code>: after retention. Otherwise terminal.</td>
+<td><code>system</code>, centre correction (<code>centre_registrar</code>, <code>centre_moderator</code>)</td>
+<td>Notify requester and credited donors (thank-you, non-emotive by default) [personal, T]; remaining open pledge visits and the waitlist → <code>pledge.released</code> (reason <code>request_ended</code>) with thanks; Feed: card and channel post edited to final state; Counter frozen; impact message to credited donors (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233">LCY-04</a>, V1); requester conversion journey starts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169">REQ-08</a>, V1)</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Search-until passed (or the needs-changes answer never came, or no decision was made) without fulfilment or closure.</td>
+<td>Requester; Pledged donors; Centre; Platform; Public share link shows &quot;no longer active&quot;</td>
+<td>→ previous coverage state: requester re-opens within <code>request.reopen_window_hours</code>, at most <code>request.max_reopens</code> times, with a new search-until inside the limits (a request that was never approved re-opens to <code>pending_moderation</code>). → <code>fulfilled</code>: credits recorded within <code>request.crediting_window_days</code> reach the target. → <code>archived</code>: after retention.</td>
+<td><code>requester</code>, <code>system</code>, centre crediting (<code>centre_registrar</code>)</td>
+<td>Notify requester with re-open, close and new-request options [personal, T]; open pledge visits keep their own timers (a visit planned for today can still arrive and be credited); Feed: card leaves the board; outcome computed (section 3.3)</td>
+</tr>
+<tr>
+<td>Closed / <code>closed</code></td>
+<td>Ended after approval by the requester, the centre or the platform for a coded reason other than fulfilment or expiry (section 3.3).</td>
+<td>Requester; Pledged donors; Centre; Platform; Public share link shows &quot;no longer active&quot;; compassionate and takedown closures hide the card</td>
+<td>→ previous coverage state: re-opened by the responsible centre within <code>request.reopen_window_hours</code> when closed in error (never for compassionate, takedown or fraud reasons). → <code>archived</code>: after retention. Late credits update the counters without changing the state.</td>
+<td><code>requester</code>, <code>centre_moderator</code>, <code>platform_moderator</code>, <code>platform_admin</code>, patient or representative through a verified takedown (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>), <code>system</code> (case settled, account closed)</td>
+<td>All open pledge visits and the waitlist → <code>pledge.released</code>; Notify pledged donors per the reason&#39;s messaging rule [personal, T]; Feed: card removed from the board and channel posts edited or deleted; compassionate path: every nudge, alert and reminder stops at once, no celebration, neutral thanks, no reason in any message (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>)</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped because it must not continue: withdrawn by the requester before approval, or removed by the centre or platform as invalid (fraud, impersonation, duplicate of a live request, consent not obtained).</td>
+<td>Requester (reason text unless internal-only); Centre; Platform; Public share link shows &quot;no longer active&quot;</td>
+<td>→ previous state: restored by <code>platform_moderator</code> within <code>request.reopen_window_hours</code> if removed in error. → <code>archived</code>: after retention. Otherwise terminal.</td>
+<td><code>requester</code> (before approval), <code>centre_moderator</code>, <code>platform_moderator</code>, <code>platform_admin</code></td>
+<td>Open pledge visits → <code>pledge.released</code>; Notify pledged donors neutrally [personal, T], with the scam-safety reminder when the reason is fraud (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>); Feed: card and posts deleted; fraud reasons open a <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a> case (V1)</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: patient reference anonymised, out of all working lists; aggregates and the anonymised audit remain (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Centre and Platform (anonymised record); aggregates in reports</td>
+<td>None (terminal). A legal hold delays entry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td><code>system</code> after <code>request.archive_after_days</code> from the end state</td>
+<td>Anonymisation; share link shows a generic &quot;this request has ended&quot;; requisition uploads were already deleted <code>request.requisition_delete_after_days</code> after the end (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p><strong>Flags on a request.</strong> <code>on_hold</code>: content auto-held (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>) or capped resubmission; blocks approval until a platform moderator clears it, and while a live request&#39;s edited text is held the last approved text stays public. <code>stale</code>: the requester did not answer <code>request.stale_after_unanswered_nudges</code> consecutive &quot;still needed?&quot; nudges; budgeted fan-out pauses, the card shows &quot;need not recently confirmed&quot; and the centre gets a Task. <code>urgent</code>: SLA class. <code>hidden_from_public</code>: set by a patient or representative request, a compassionate closure or a moderator; the request keeps working through invitation links and the centre. <code>replacement</code>: linked to a replacement case. <code>desk_authored</code>: created at the desk (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>).</p>
+<h3>3.2 Coverage rules</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Target (donor visits)</td>
+<td>Donors needed, shown to the family. For replacement requests it is derived from the hospital-stated quota in units through the per-component conversion of the catalogue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463">SHD-03</a>, OD-08); otherwise entered as donors needed. Set or corrected by the moderator at approval.</td>
+</tr>
+<tr>
+<td>Open pledge visits</td>
+<td>Pledge visits in <code>pledged</code>, <code>confirmed</code> or <code>arrived</code> (waitlisted visits are excluded).</td>
+</tr>
+<tr>
+<td>Credited visits</td>
+<td>Pledge visits in <code>credited</code>, plus donations credited to the request without a pledge (a donor who gives the request or case code at the desk, a confirmed retroactive claim).</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>Open pledge visits + credited visits.</td>
+</tr>
+<tr>
+<td>State rule</td>
+<td>Approved and coverage = 0 → <code>active</code>; 0 &lt; coverage &lt; target → <code>partially_covered</code>; coverage ≥ target and credited &lt; target → <code>covered</code>; credited ≥ target → <code>fulfilled</code>.</td>
+</tr>
+</tbody></table>
+<p>Crediting beyond the target is allowed only by an explicit staff decision (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>) and never re-opens recruitment.</p>
+<h3>3.3 Closing reasons and outcomes</h3>
+<table>
+<thead>
+<tr>
+<th>Reason group</th>
+<th>Ends in</th>
+<th>Who may use it</th>
+<th>Messaging rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fulfilled</code> (automatic)</td>
+<td><code>fulfilled</code></td>
+<td><code>system</code></td>
+<td>Thanks allowed; non-emotive wording by default</td>
+</tr>
+<tr>
+<td><code>covered_from_stock</code></td>
+<td><code>closed</code></td>
+<td><code>centre_moderator</code>, <code>requester</code></td>
+<td>Family told no donors are needed now; pledged donors thanked and released</td>
+</tr>
+<tr>
+<td><code>no_longer_needed</code></td>
+<td><code>closed</code></td>
+<td><code>requester</code>, <code>centre_moderator</code></td>
+<td>Neutral thanks</td>
+</tr>
+<tr>
+<td><code>patient_discharged_or_transferred</code></td>
+<td><code>closed</code></td>
+<td><code>requester</code>, <code>centre_moderator</code></td>
+<td>Neutral thanks</td>
+</tr>
+<tr>
+<td><code>patient_died</code> (compassionate closure)</td>
+<td><code>closed</code></td>
+<td><code>requester</code>, <code>centre_moderator</code></td>
+<td>Immediate stop of all nudges and alerts; no celebration; thanks to pledged donors without the reason; card hidden on request (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>)</td>
+</tr>
+<tr>
+<td><code>patient_withdrew_consent</code> (takedown)</td>
+<td><code>closed</code></td>
+<td>patient or representative verified by phone or PINFL, <code>centre_moderator</code>, <code>platform_moderator</code></td>
+<td>Immediate hiding; neutral wording (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>)</td>
+</tr>
+<tr>
+<td><code>duplicate_merged</code></td>
+<td><code>closed</code></td>
+<td><code>centre_moderator</code>, <code>platform_moderator</code>, <code>system</code> (merge of duplicate accounts, section 15.2)</td>
+<td>Pledges move to the surviving request; each donor told where their pledge now counts</td>
+</tr>
+<tr>
+<td><code>case_settled</code></td>
+<td><code>closed</code></td>
+<td><code>system</code></td>
+<td>&quot;The hospital&#39;s request is covered&quot;; neutral thanks</td>
+</tr>
+<tr>
+<td><code>requester_account_closed</code></td>
+<td><code>closed</code>; <code>cancelled</code> before approval</td>
+<td><code>system</code></td>
+<td>After a deletion only when no delegate or centre takes the request over; after a death always (section 15.2); neutral notices to pledged donors and invitees</td>
+</tr>
+<tr>
+<td><code>withdrawn_before_approval</code></td>
+<td><code>cancelled</code></td>
+<td><code>requester</code></td>
+<td>Invitees told neutrally</td>
+</tr>
+<tr>
+<td><code>invalid_or_fraud</code></td>
+<td><code>cancelled</code></td>
+<td><code>centre_moderator</code>, <code>platform_moderator</code></td>
+<td>Safety reminder to pledged donors; no accusation wording</td>
+</tr>
+<tr>
+<td>Rejection reasons (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a>: cannot verify with hospital, incomplete, duplicate, outside centre scope, prohibited content, and others)</td>
+<td><code>rejected</code></td>
+<td><code>centre_moderator</code></td>
+<td>User-facing text from the code; internal-only codes show a generic text</td>
+</tr>
+</tbody></table>
+<p>The outcome attribute is computed at the end and shown in reports: <code>fulfilled</code> (credited ≥ target), <code>partially_fulfilled</code> (0 &lt; credited &lt; target) or <code>unfulfilled</code> (no credit). It replaces the inventory&#39;s &quot;partially fulfilled&quot; state.</p>
+<h3>3.4 Invariants</h3>
+<ol>
+<li>Nothing reaches the public or matched donors before approval: in <code>draft</code>, <code>pending_moderation</code>, <code>needs_changes</code> and <code>rejected</code> there is no card, no channel post and no alert; only invitation-link holders may pledge, and only in <code>pending_moderation</code> and <code>needs_changes</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</li>
+<li>A request has exactly one responsible centre at any time, proposed from the hospital directory (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>). A transfer before approval keeps <code>pending_moderation</code> and restarts the SLA at the receiving centre; a transfer after approval is made by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a> or accepted by the receiving centre, keeps the coverage state and asks every pledged donor to re-confirm (<code>pledge: confirmed → pledged</code>) because the place of donation changed.</li>
+<li>Approval requires: not <code>on_hold</code>; PII checklist passed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>); accepted groups and components set independently of the patient&#39;s group (replacement requests default to the centre&#39;s need profile or &quot;any&quot;); target set; search-until within limits.</li>
+<li>Coverage states are derived (R-10). Staff change the inputs (credit, no-show, release), never the state.</li>
+<li>A donation credits at most one request and at most one case; crediting a replacement request credits its case too (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>).</li>
+<li>A material change after approval (contact person, phone, hospital, component, accepted groups, a lower target) returns the request to <code>pending_moderation</code>, hides the card, pauses fan-out, keeps existing pledges and notifies pledged donors (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>). Story edits are re-checked by auto-hold only.</li>
+<li>Limits (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>): at most <code>request.max_live_per_account</code> live requests per account and one live request per patient, component and hospital; a second one is handled as a duplicate.</li>
+<li>Leaving the live states (<code>fulfilled</code>, <code>expired</code>, <code>closed</code>, <code>cancelled</code>) stops every budgeted message about the request at once; only transactional closing messages follow.</li>
+<li>A public card or share link always renders the current state; ended requests leave the board and are not indexed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688306">PUB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>).</li>
+<li>Delegation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>): the delegate must accept at identity level 1; one acting requester at a time; the original author keeps read access.</li>
+<li>The requester sees pledges through the public-profile rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>) and never sees donor phone numbers, medical reasons or deferral details.</li>
+</ol>
+<h3>3.5 Timers</h3>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Applies to</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft purge (<code>request.draft_retention_days</code>)</td>
+<td><code>draft</code></td>
+<td>7 days after last edit</td>
+<td>Draft deleted</td>
+</tr>
+<tr>
+<td>Moderation SLA (<code>request.moderation_sla_urgent_minutes</code>, <code>request.moderation_sla_standard_working_hours</code>)</td>
+<td><code>pending_moderation</code></td>
+<td>urgent 60 minutes; standard 8 working hours</td>
+<td>Shown to the requester as expected time to decision; breach nudges the centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a>)</td>
+</tr>
+<tr>
+<td>After-hours escalation, urgent only (<code>request.escalation_on_call_minutes</code>, <code>request.escalation_regional_minutes</code>, <code>request.escalation_platform_minutes</code>)</td>
+<td><code>pending_moderation</code> outside the centre&#39;s moderation hours</td>
+<td>on-call centre moderator at 30 minutes; regional coordinator at 60 minutes (once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a> exists); platform moderator at 90 minutes, centre notified</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a> chain; OD-06 default</td>
+</tr>
+<tr>
+<td>Needs-changes timeout (<code>request.needs_changes_timeout_hours</code>)</td>
+<td><code>needs_changes</code></td>
+<td>urgent 6 hours; standard 48 hours</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Resubmission (<code>request.resubmit_window_days</code>, <code>request.resubmission_cap</code>)</td>
+<td><code>rejected</code></td>
+<td>within 7 days; at most 2 resubmissions</td>
+<td>Beyond the cap the request enters with <code>on_hold</code></td>
+</tr>
+<tr>
+<td>Search-until (<code>request.search_until_default_days</code>, <code>request.search_until_max_days</code>, <code>request.max_extensions</code>)</td>
+<td>live states</td>
+<td>default: the needed-by date, else 7 days after approval; maximum 30 days after approval; at most 3 extensions, each inside the maximum</td>
+<td>At 23:59 of the search-until date → <code>expired</code></td>
+</tr>
+<tr>
+<td>&quot;Still needed?&quot; nudges (<code>request.still_needed_interval_hours</code>, <code>request.still_needed_before_end_hours</code>, <code>request.stale_after_unanswered_nudges</code>)</td>
+<td>live states</td>
+<td>every 72 hours (standard) or 24 hours (urgent), plus 24 hours before search-until</td>
+<td>2 unanswered nudges set <code>stale</code></td>
+</tr>
+<tr>
+<td>Alert widening, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a> (<code>request.alert_widening_after_minutes</code>)</td>
+<td><code>active</code></td>
+<td>urgent 60 minutes; standard 12 hours without any pledge</td>
+<td>Next radius preset or region step</td>
+</tr>
+<tr>
+<td>Re-open window (<code>request.reopen_window_hours</code>, <code>request.max_reopens</code>)</td>
+<td><code>expired</code>, <code>closed</code>, <code>cancelled</code>, <code>fulfilled</code> (reversal)</td>
+<td>72 hours; one re-open</td>
+<td>See state rows</td>
+</tr>
+<tr>
+<td>Crediting window (<code>request.crediting_window_days</code>)</td>
+<td>after any end state</td>
+<td>14 days</td>
+<td>Late credits update counters; <code>expired</code> may become <code>fulfilled</code></td>
+</tr>
+<tr>
+<td>Requisition upload deletion (<code>request.requisition_delete_after_days</code>)</td>
+<td>after any end state</td>
+<td>30 days (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>Upload deleted</td>
+</tr>
+<tr>
+<td>Archive (<code>request.archive_after_days</code>)</td>
+<td>after any end state</td>
+<td>90 days</td>
+<td>→ <code>archived</code></td>
+</tr>
+<tr>
+<td>Live-request limit (<code>request.max_live_per_account</code>)</td>
+<td>live states</td>
+<td>3 live requests per account (proposed); one per patient, component and hospital</td>
+<td>A further request is refused or handled as a duplicate</td>
+</tr>
+<tr>
+<td>Pledge-notice cap (<code>request.pledge_notice_daily_cap</code>)</td>
+<td>live states</td>
+<td>5 notices a day (proposed)</td>
+<td>Further pledge notices go into the daily digest</td>
+</tr>
+</tbody></table>
+<h2>4. Pledge (<code>pledge</code>, sub-lifecycle of the request; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>)</h2>
+<p>A pledge is a donor&#39;s commitment to give for one request. States apply to each <strong>pledge visit</strong>: a single-visit pledge has one visit; a multi-visit pledge for platelets, plasma or granulocytes has one visit per planned date, each credited separately (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>). A visit is served by an appointment, a walk-in intent or an &quot;expected arrival&quot; with no booking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>). Happy path: <code>pledged → confirmed → arrived → credited</code>.</p>
+<h3>4.1 States</h3>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Waitlisted / <code>waitlisted</code></td>
+<td>The request was <code>covered</code> when the donor pledged; the donor holds a numbered place and is offered a visit if coverage drops or an unconfirmed visit needs a stand-in.</td>
+<td>Self; Requester (waitlist count only); Centre</td>
+<td>→ <code>pledged</code>: offer made and accepted within <code>pledge.waitlist_offer_accept_hours</code>. → <code>withdrawn</code>: donor leaves the waitlist. → <code>released</code>: request ended, or the offer was not needed by the planned date.</td>
+<td><code>system</code>, <code>donor</code></td>
+<td>Notify donor of the offer with one-tap accept [personal, T]; unanswered offers pass to the next place</td>
+</tr>
+<tr>
+<td>Pledged / <code>pledged</code></td>
+<td>Committed for a planned date or slot, validated against intervals (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>), the donor&#39;s other open pledges and appointments, and the open-pledge cap. Counts toward coverage.</td>
+<td>Self; Requester (alias, tier and planned date per <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>; never a phone number); Pledged-donor list of the Centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>); Other centres when the donor checks in there</td>
+<td>→ <code>confirmed</code>: one-tap confirmation from <code>pledge.confirm_request_hours_before</code>, or link to an appointment or intent that is itself confirmed. → <code>arrived</code>: check-in attaches the visit. → <code>withdrawn</code>: donor cancels. → <code>no_show</code>: arrival grace passed. → <code>released</code>: request ended, centre release, cascade (section 15) or a centre-recorded donation or deferral makes the date ineligible.</td>
+<td><code>donor</code>, <code>centre_registrar</code>, <code>system</code></td>
+<td>Masked contact relay through the bot opens (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>); Notify requester (digest) [personal, T]; reminders follow <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a> (section 4.3); Counter; a pledge on self-declared data is warned, never blocked (&quot;verify at desk&quot;)</td>
+</tr>
+<tr>
+<td>Confirmed / <code>confirmed</code></td>
+<td>The donor re-confirmed the visit (same meaning as <code>appointment.confirmed</code>).</td>
+<td>As <code>pledged</code></td>
+<td>→ <code>arrived</code>; → <code>withdrawn</code>; → <code>no_show</code>; → <code>released</code>. → <code>pledged</code>: the request was transferred to another centre after approval (re-confirmation needed).</td>
+<td><code>donor</code>, <code>system</code></td>
+<td>T-2h reminder with address, documents and checklist [personal, T]</td>
+</tr>
+<tr>
+<td>Arrived / <code>arrived</code></td>
+<td>Checked in at a connected centre against this visit (QR, PINFL, intent or request code; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>), at the responsible centre or another connected centre.</td>
+<td>Self; Centre and crediting centre; Requester (counter &quot;donor at the centre&quot; without identity details); Platform</td>
+<td>→ <code>credited</code>: the attendance ends <code>completed</code> (or <code>under_collected</code> where the centre credits it) and the centre confirms the credit. → <code>released</code> (reason <code>could_not_donate</code>): attendance ends <code>deferred_at_screening</code>, <code>aborted</code>, <code>samples_only</code> or <code>left_without_donating</code>, or the centre refuses the credit (component mismatch, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>).</td>
+<td><code>centre_registrar</code>, <code>system</code></td>
+<td>Attendance linked; case centre notified when the arrival is at another centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, OD-01); on release Notify requester &quot;one donor could not donate today&quot;, no medical detail [personal, T]</td>
+</tr>
+<tr>
+<td>Credited / <code>credited</code></td>
+<td>The visit&#39;s donation is credited to the request and, for replacement requests, to the case.</td>
+<td>Self (&quot;credited to request&quot;); Requester (credited counter, donor shown per <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>); Centre and crediting centre; Hospital (V1, counts); Platform</td>
+<td>→ <code>released</code> (reason <code>credit_reversed</code>): only through an audited reversal of the donation or a credit moved to the correct request. Otherwise terminal.</td>
+<td><code>centre_registrar</code>, <code>centre_moderator</code>, <code>system</code></td>
+<td>Ledger: donation linked to request and case; Counter; Notify donor [personal, T] and requester [personal, T]; replacement-donation certificate available (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a>); request and case states recomputed</td>
+</tr>
+<tr>
+<td>No-show / <code>no_show</code></td>
+<td>The planned date plus the arrival grace passed without check-in; set at close-out (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>) or by staff (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>).</td>
+<td>Self (neutral message with a re-pledge option); Centre; Platform (reliability, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>); Requester (generic &quot;a donor could not come&quot;)</td>
+<td>→ <code>credited</code>: a retroactive claim for a donation made at a connected centre is confirmed within <code>pledge.retro_claim_window_days</code> of that donation. Otherwise terminal.</td>
+<td><code>system</code>, <code>centre_registrar</code>, <code>centre_moderator</code></td>
+<td>Counter; reliability event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1) unless exempt; Notify donor [personal, T]</td>
+</tr>
+<tr>
+<td>Withdrawn / <code>withdrawn</code></td>
+<td>The donor cancelled the visit before arrival; &quot;late&quot; when within <code>pledge.late_withdrawal_hours</code> of the planned date.</td>
+<td>Self; Centre; Requester (only the generic &quot;a donor cannot come&quot;, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>)</td>
+<td>→ <code>credited</code>: retroactive claim as for <code>no_show</code>. Otherwise terminal.</td>
+<td><code>donor</code>, <code>support_agent</code> (on the donor&#39;s behalf)</td>
+<td>Counter; waitlist offer if the request falls below target; late withdrawal is a reliability event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1)</td>
+</tr>
+<tr>
+<td>Released / <code>released</code></td>
+<td>Ended without donor fault: the request ended or was rejected, the waitlist place was not needed, the donor could not donate at the visit, the centre refused the credit, the credit was reversed, an account cascade applied, or the planned date became medically ineligible.</td>
+<td>Self (reason in neutral words); Centre; Requester (counter only)</td>
+<td>→ <code>credited</code>: retroactive claim within the window when the donation actually happened. Otherwise terminal.</td>
+<td><code>system</code>, <code>centre_registrar</code>, <code>centre_moderator</code></td>
+<td>Notify donor [personal, T]: thanks when the request ended, neutral wording otherwise; never a reliability event</td>
+</tr>
+</tbody></table>
+<h3>4.2 Invariants</h3>
+<ol>
+<li>A donor holds at most <code>pledge.max_open_per_donor</code> open pledges (<code>waitlisted</code>, <code>pledged</code>, <code>confirmed</code>) across all requests, and all open pledge visits, appointments and intents are validated together against the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a> intervals.</li>
+<li>Validation warns on self-declared data and blocks only on centre-recorded donations and deferrals (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>).</li>
+<li>A planned date lies between today and the request&#39;s search-until date; each visit of a multi-visit pledge has its own date, state and credit.</li>
+<li>Group rules come from the request: replacement requests accept any group; group-specific requests accept the moderator&#39;s accepted groups and components, prefer centre-confirmed groups and warn donors whose group is self-declared (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</li>
+<li>Phone numbers stay masked: contact runs through the bot relay from <code>pledged</code> until <code>pledge.contact_relay_close_hours</code> after the visit ends, unless the donor opted in to share a number (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>).</li>
+<li>The requester never learns why a donor did not come or could not donate; &quot;a donor cannot come&quot; and &quot;one donor could not donate today&quot; are the only wordings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</li>
+<li>One donation credits at most one pledge visit; a visit is credited at most once.</li>
+<li>Only <code>no_show</code> and late <code>withdrawn</code> feed reliability scoring; centre-side cancellations, medical deferrals and pregnancy are exempt (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>); <code>released</code> never counts.</li>
+<li>In <code>pending_moderation</code> and <code>needs_changes</code> only invitation-link pledges exist; if the request is rejected they are released and the invitees are told (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</li>
+<li>Arrival at another connected centre is valid: that centre attaches the pledge or case at check-in and the responsible centre is notified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, OD-01).</li>
+</ol>
+<h3>4.3 Timers</h3>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Confirmation request (<code>pledge.confirm_request_hours_before</code>)</td>
+<td>48 hours before the planned date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+<td>One-tap Confirm or Reschedule; <code>pledged</code> stays until answered</td>
+</tr>
+<tr>
+<td>Second nudge and waitlist offer (<code>pledge.second_nudge_hours_before</code>)</td>
+<td>24 hours before, if still unconfirmed and the request is <code>covered</code></td>
+<td>Waitlist offer sent; the unconfirmed visit stays valid</td>
+</tr>
+<tr>
+<td>Final reminder (<code>pledge.final_reminder_hours_before</code>, <code>pledge.walk_in_reminder_time</code>)</td>
+<td>2 hours before a slot, or 08:00 on the planned date for walk-in visits</td>
+<td>Address, documents to bring, checklist</td>
+</tr>
+<tr>
+<td>Arrival grace (<code>pledge.arrival_grace_days</code>)</td>
+<td>planned date + 1 day</td>
+<td>After the next close-out → <code>no_show</code></td>
+</tr>
+<tr>
+<td>Late withdrawal threshold (<code>pledge.late_withdrawal_hours</code>)</td>
+<td>within 24 hours of the planned date</td>
+<td>Withdrawal marked late</td>
+</tr>
+<tr>
+<td>Retroactive claim window (<code>pledge.retro_claim_window_days</code>)</td>
+<td>14 days after the donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>)</td>
+<td>No-show, withdrawn or released visits may become <code>credited</code></td>
+</tr>
+<tr>
+<td>Waitlist offer acceptance (<code>pledge.waitlist_offer_accept_hours</code>)</td>
+<td>4 hours</td>
+<td>Offer passes to the next place</td>
+</tr>
+<tr>
+<td>Contact relay closes (<code>pledge.contact_relay_close_hours</code>)</td>
+<td>48 hours after the visit ends</td>
+<td>Bot relay stops</td>
+</tr>
+<tr>
+<td>Open-pledge cap (<code>pledge.max_open_per_donor</code>)</td>
+<td>3 open pledges per donor across all requests (proposed)</td>
+<td>A further pledge is refused</td>
+</tr>
+</tbody></table>
+<h2>5. Replacement case (<code>replacement_case</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>)</h2>
+<p>A case links a hospital patient admission, the family, the case centre and the donors who give &quot;for the patient&quot;. Blood goes to general supply; the case counts credits, it never reserves units. Happy path: <code>open → in_progress → settled → closed</code>. The brief&#39;s &quot;linked donors&quot; and &quot;credited units&quot; are the two counters of <code>in_progress</code>.</p>
+<h3>5.1 States</h3>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open / <code>open</code></td>
+<td>Case created with anonymised patient ID, hospital and department from the directory, component, hospital-stated quota in units with the donors-needed conversion (OD-08) and needed-by; no donor linked and no unit credited.</td>
+<td>Requester and family (counter through the linked request or the desk short code); Centre (case centre); Hospital (V1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884">HOS-04</a>); Region (V1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>, for cross-centre coordination); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>). Never public except as the anonymised counter of a linked request card.</td>
+<td>→ <code>in_progress</code>: first linked donor (pledge or case-tagged arrival) or first credit. → <code>settled</code>: a single credit meets the quota. → <code>closed</code>: reason <code>waived_by_hospital</code>, <code>patient_discharged</code>, <code>patient_died</code>, <code>transferred</code>, <code>opened_in_error</code> (zero credits only) or <code>lapsed</code>.</td>
+<td><code>centre_registrar</code>, <code>centre_moderator</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a> from an approved request, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a> at the desk), <code>hospital_dept_user</code> (V1), <code>system</code></td>
+<td>Case reference, printed short code, QR and Telegram deep link for the family (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>); linked request created or linked; Notify family [personal, T]</td>
+</tr>
+<tr>
+<td>In progress / <code>in_progress</code></td>
+<td>At least one donor linked or one unit credited, and credited units below the quota. Counters: linked donors (open pledge visits and case-tagged arrivals) and credited units.</td>
+<td>As <code>open</code>; Other centres that credited a unit see their own credit</td>
+<td>→ <code>settled</code>: credited units reach the quota. → <code>open</code>: all links released and no credit (derived). → <code>closed</code>: reason <code>partially_settled</code>, <code>waived_by_hospital</code>, <code>patient_discharged</code>, <code>patient_died</code> or <code>transferred</code>.</td>
+<td><code>system</code>, <code>centre_registrar</code>, <code>centre_moderator</code></td>
+<td>Counter; Notify family of credits (digest) [personal, T]; relation to the patient captured at every case-tagged check-in, and repeated &quot;unknown relation&quot; donors surface to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a> pattern detection; cross-centre credits notify the case centre (OD-01)</td>
+</tr>
+<tr>
+<td>Settled / <code>settled</code></td>
+<td>Credited units reached the hospital quota. The centre must confirm to the hospital and close.</td>
+<td>As <code>in_progress</code></td>
+<td>→ <code>closed</code>: the centre records the confirmation to the hospital (phone or printout at MVP, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884">HOS-04</a> from V1). → <code>in_progress</code>: a credit is reversed before closure.</td>
+<td><code>system</code> (entry), <code>centre_registrar</code>, <code>centre_moderator</code> (close)</td>
+<td>Notify family &quot;the hospital&#39;s request is covered&quot; [personal, T]; linked live requests end as <code>fulfilled</code> or <code>closed</code> (reason <code>case_settled</code>); Doc: replacement-donation certificates naming the case ID and credited units become available (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>); Task: confirm to the hospital</td>
+</tr>
+<tr>
+<td>Closed / <code>closed</code></td>
+<td>Finished, with the hospital confirmation recorded or another coded reason.</td>
+<td>Requester and family (final counter); Centre; Hospital (V1); Platform</td>
+<td>→ <code>in_progress</code>: re-opened by the case centre within <code>replacement_case.reopen_window_days</code> when the hospital raises the quota for the same admission; otherwise a new case is opened. Late credits within the claim window update the counter without changing the state.</td>
+<td><code>centre_registrar</code>, <code>centre_moderator</code>, <code>system</code> (lapse)</td>
+<td>Linked live requests closed (reason <code>case_settled</code> or the case&#39;s reason); Notify family [personal, T]; hospital confirmation printout; patient-died closures follow the compassionate messaging rule</td>
+</tr>
+</tbody></table>
+<h3>5.2 Invariants</h3>
+<ol>
+<li>One donation credits at most one case; a donor or requester may claim a recorded donation for a case within <code>replacement_case.claim_window_days</code> of the donation, and staff confirm it with one tap (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>).</li>
+<li>Cases accept any blood group by default; the centre may set a need profile (groups, components) that crediting enforces, refusing mismatches (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>).</li>
+<li>Cross-centre crediting is allowed with hospital consent; the crediting centre is recorded on the ledger and the case centre is notified (OD-01 default).</li>
+<li>The quota is stored in units; the family sees donors needed through the catalogue conversion (OD-08).</li>
+<li>Replacement donations are free donations for recognition; whether they count toward regular-donor status is OD-02 (default: they count, flagged for review).</li>
+<li>A case covers one patient admission; several requests may link to it; a request links at most one case.</li>
+<li><code>opened_in_error</code> is allowed only with zero credits; every other closure keeps credited units and certificates.</li>
+<li>Reversal of a credited donation decrements the case: a <code>settled</code> case returns to <code>in_progress</code>; a <code>closed</code> case keeps its state, the certificate is revoked (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>) and the case centre gets a Task.</li>
+</ol>
+<h3>5.3 Timers</h3>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claim window (<code>replacement_case.claim_window_days</code>)</td>
+<td>14 days after the donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>)</td>
+<td>Claims after the window are refused</td>
+</tr>
+<tr>
+<td>Close reminder (<code>replacement_case.close_reminder_working_days</code>)</td>
+<td>2 working days after <code>settled</code></td>
+<td>Task repeated until closed</td>
+</tr>
+<tr>
+<td>Needed-by passed</td>
+<td>at 23:59 of the needed-by date with credits below quota</td>
+<td>Task &quot;extend or close&quot;</td>
+</tr>
+<tr>
+<td>Stale case (<code>replacement_case.stale_after_days</code>)</td>
+<td>30 days without a new link or credit</td>
+<td>Task &quot;close or keep&quot;</td>
+</tr>
+<tr>
+<td>Lapse (<code>replacement_case.lapse_after_days</code>)</td>
+<td>30 days in <code>open</code> with no link, no credit and no live request</td>
+<td>→ <code>closed</code> (reason <code>lapsed</code>)</td>
+</tr>
+<tr>
+<td>Re-open window (<code>replacement_case.reopen_window_days</code>)</td>
+<td>7 days after <code>closed</code></td>
+<td>See state row</td>
+</tr>
+</tbody></table>
+<h2>6. Appointment and walk-in intent (<code>appointment</code>, <code>walk_in_intent</code>; APT, SCH)</h2>
+<p>Which of the two a donor sees at a site is decided by the centre&#39;s walk-in policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>): walk-in only, intent plus walk-in, or slots. Walk-ins without any record are always accepted at the desk. Happy paths: appointment <code>booked → reminded → confirmed → checked_in → completed</code>; intent <code>declared → expected_today → arrived</code>.</p>
+<h3>6.1 Appointment states</h3>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Requested / <code>requested</code></td>
+<td>The donor asked for a visit that needs centre approval before a slot is held: &quot;request an appointment&quot; for needed groups (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66575">SCH-02</a>, V1), a pool or type that requires staff approval, or a type awaiting a qualification check.</td>
+<td>Self; Centre (registrar, centre admin)</td>
+<td>→ <code>booked</code>: centre accepts and assigns a slot. → <code>cancelled_by_centre</code>: declined, or not answered within <code>appointment.request_response_hours</code> (reason <code>request_declined</code> or <code>request_lapsed</code>). → <code>cancelled_by_donor</code>: donor withdraws.</td>
+<td><code>centre_registrar</code>, <code>centre_admin</code>, <code>donor</code>, <code>system</code></td>
+<td>Notify donor of the decision with alternatives when declined [personal, T]</td>
+</tr>
+<tr>
+<td>Booked / <code>booked</code></td>
+<td>A slot is reserved for the donor (the brief&#39;s &quot;confirmed&quot; by system or centre); counts against capacity and the relevant pool (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>).</td>
+<td>Self; Centre (day view, planned arrivals); Host (count, and roster for organisation leads under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a> terms, V1); Requester sees only the planned date of a linked pledge</td>
+<td>→ <code>reminded</code>: confirmation request sent. → <code>confirmed</code>: donor confirms early. → <code>checked_in</code>. → <code>cancelled_by_donor</code>. → <code>cancelled_by_centre</code>. → <code>rescheduled</code>. → <code>no_show</code>.</td>
+<td><code>donor</code>, <code>centre_registrar</code> (staff-created booking, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>), <code>system</code></td>
+<td>Notify donor with booking details and calendar export [personal, T]; conflict check with open pledges and intents; &quot;verify at desk&quot; flag when booked on self-declared data (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>); linked pledge visit attached; reminder journey scheduled (section 6.4)</td>
+</tr>
+<tr>
+<td>Reminded / <code>reminded</code></td>
+<td>Awaiting confirmation: the Confirm or Reschedule message was sent and not answered.</td>
+<td>Self; Centre (arrival monitor shows &quot;unconfirmed&quot;)</td>
+<td>→ <code>confirmed</code>: one tap. → <code>rescheduled</code>: Reschedule button. → <code>checked_in</code>: donor comes without answering. → <code>cancelled_by_donor</code>. → <code>cancelled_by_centre</code>. → <code>no_show</code>.</td>
+<td><code>system</code>, <code>donor</code>, <code>centre_registrar</code></td>
+<td>Second nudge at T-24h [personal, T]; an unconfirmed slot may be offered to a waitlisted donor at T-24h while this booking stays valid (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+</tr>
+<tr>
+<td>Confirmed / <code>confirmed</code></td>
+<td>The donor confirmed with one tap, or booked less than <code>appointment.confirm_request_hours_before</code> before the slot (a fresh booking counts as confirmation).</td>
+<td>Self; Centre</td>
+<td>→ <code>checked_in</code>. → <code>cancelled_by_donor</code>. → <code>cancelled_by_centre</code>. → <code>rescheduled</code>. → <code>no_show</code>.</td>
+<td><code>donor</code>, <code>system</code></td>
+<td>Final reminder 2 hours before with address, documents to bring and checklist [personal, T]; questionnaire pass invitation on the day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>, V1)</td>
+</tr>
+<tr>
+<td>Checked in / <code>checked_in</code></td>
+<td>The desk identified the donor and attached the visit to this appointment (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>); an attendance exists (<code>attendance.checked_in</code>).</td>
+<td>Self; Centre; Host (counter only)</td>
+<td>→ <code>completed</code>: the linked attendance reaches an outcome state.</td>
+<td><code>centre_registrar</code>, <code>system</code></td>
+<td>Attendance created; linked pledge visit → <code>pledge.arrived</code>; appointment holders are served before walk-ins (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>)</td>
+</tr>
+<tr>
+<td>Completed / <code>completed</code></td>
+<td>The visit happened and its attendance has an outcome, whatever the medical result.</td>
+<td>Self (history); Centre</td>
+<td>Terminal.</td>
+<td><code>system</code></td>
+<td>&quot;Kept appointment&quot; behaviour credit where <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a> defines it; the post-visit journey (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463">LCY-01</a>) is driven by the attendance outcome, not by this state</td>
+</tr>
+<tr>
+<td>No-show / <code>no_show</code></td>
+<td>The slot passed without check-in; marked by staff after <code>appointment.no_show_after_minutes</code> or automatically at close-out (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>).</td>
+<td>Self (neutral &quot;we missed you&quot; with a rebooking link); Centre; Platform (reliability)</td>
+<td>→ <code>checked_in</code>: staff correction on the same day before close-out (the donor was present but not attached). Terminal after close-out; later corrections follow <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641">DNR-04</a> reversal rules.</td>
+<td><code>centre_registrar</code>, <code>system</code></td>
+<td>Reliability event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1) unless exempt; Notify donor [personal, T]; linked pledge visit → <code>pledge.no_show</code> after its own grace</td>
+</tr>
+<tr>
+<td>Cancelled by donor / <code>cancelled_by_donor</code></td>
+<td>The donor cancelled; marked late when inside the centre&#39;s cancellation notice (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>).</td>
+<td>Self; Centre</td>
+<td>Terminal (a new booking is a new appointment).</td>
+<td><code>donor</code>, <code>support_agent</code> (on request)</td>
+<td>Slot released at once (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754001">APT-03</a>) and offered to the waitlist; late cancellation is a reliability event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1); linked pledge visit → <code>pledge.withdrawn</code> unless the donor keeps the pledge with a new date</td>
+</tr>
+<tr>
+<td>Cancelled by centre / <code>cancelled_by_centre</code></td>
+<td>The centre cancelled the slot or session with a coded reason (staff sickness, equipment, transport, blood-type prioritisation; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>), or declined or lapsed a request, or the system cancelled it because the date became medically ineligible (reason <code>not_eligible_on_date</code>). Short notice when inside <code>appointment.short_notice_hours</code>.</td>
+<td>Self; Centre; Platform (KPI)</td>
+<td>Terminal (rebooking creates a new appointment).</td>
+<td><code>centre_registrar</code>, <code>centre_admin</code>, <code>system</code></td>
+<td>Notify donor with the reason and one-tap alternatives [personal, T]; this notice cannot be switched off (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287">NTF-02</a>); short-notice cancellation KPI (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060">RPT-01</a>); never a reliability event for the donor; a linked pledge visit returns to <code>pledge.pledged</code> without a date link and the donor is asked to choose a new date</td>
+</tr>
+<tr>
+<td>Rescheduled / <code>rescheduled</code></td>
+<td>Replaced by a successor appointment; this record keeps the history and points to the successor.</td>
+<td>Self; Centre</td>
+<td>Terminal; the successor starts in <code>booked</code>, or <code>confirmed</code> when inside the confirmation window.</td>
+<td><code>donor</code>, <code>centre_registrar</code></td>
+<td>Old slot released; reminders re-planned; linked pledge visit and event code move to the successor; <code>initiated_by</code> (donor or centre) recorded so centre-initiated changes count in the cancellation KPI; rescheduling inside the notice period is not a late cancellation</td>
+</tr>
+</tbody></table>
+<h3>6.2 Walk-in intent states</h3>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Declared / <code>declared</code></td>
+<td>The donor said &quot;I plan to come on DATE to SITE for TYPE&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>), optionally with a pledge, case or event code. The intent appears in the site&#39;s planned-arrivals list for that date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>).</td>
+<td>Self; Centre (planned arrivals); Requester (planned date of a linked pledge); Host (count)</td>
+<td>→ <code>expected_today</code>: at 00:00 of the planned date. → <code>arrived</code>: the desk attaches it early, inside <code>walk_in_intent.attach_window_days</code>. → <code>converted</code>: the donor turns it into a booking where the site publishes slots. → <code>cancelled</code>: the donor cancels or the site is closed that day.</td>
+<td><code>donor</code>, <code>centre_registrar</code> (staff-created intent), <code>system</code></td>
+<td>Notify donor with QR, site hours and documents to bring [personal, T]; one-tap confirmation sets the flag <code>donor_confirmed</code>, which orders the planned-arrivals list; &quot;verify at desk&quot; flag on self-declared data</td>
+</tr>
+<tr>
+<td>Expected today / <code>expected_today</code></td>
+<td>The planned date is today.</td>
+<td>Self (home countdown with map, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>); Centre (today&#39;s planned arrivals and arrival monitor)</td>
+<td>→ <code>arrived</code>: check-in attaches it. → <code>lapsed</code>: at the site&#39;s close-out of the planned date, or 23:59 if the site has no close-out that day. → <code>cancelled</code>.</td>
+<td><code>system</code>, <code>centre_registrar</code>, <code>donor</code></td>
+<td>Morning reminder with address and documents [personal, T]; questionnaire pass invitation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>, V1)</td>
+</tr>
+<tr>
+<td>Arrived / <code>arrived</code></td>
+<td>The desk attached the intent at check-in; an attendance exists.</td>
+<td>Self; Centre; Host (count)</td>
+<td>Terminal.</td>
+<td><code>centre_registrar</code></td>
+<td>Attendance created; linked pledge visit → <code>pledge.arrived</code>; event attribution from the intent&#39;s code</td>
+</tr>
+<tr>
+<td>Lapsed / <code>lapsed</code></td>
+<td>The planned date ended without arrival (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a> counts these as no-shows in reports). A soft plan: never a sanction.</td>
+<td>Self; Centre (show-rate KPI)</td>
+<td>→ <code>arrived</code>: the desk attaches it inside <code>walk_in_intent.attach_window_days</code> after the date (the donor came a day late). Otherwise terminal.</td>
+<td><code>system</code>, <code>centre_registrar</code></td>
+<td>Notify donor &quot;plan another day?&quot; [personal, B]; a linked pledge visit follows its own arrival grace (section 4.3)</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>The donor dropped the plan, or the site is closed that day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>), or the date became medically ineligible (reason <code>not_eligible_on_date</code>).</td>
+<td>Self; Centre</td>
+<td>Terminal.</td>
+<td><code>donor</code>, <code>centre_registrar</code>, <code>centre_admin</code>, <code>system</code></td>
+<td>Removed from planned arrivals; centre-side reasons Notify donor with alternatives [personal, T]</td>
+</tr>
+<tr>
+<td>Converted / <code>converted</code></td>
+<td>Replaced by an appointment with the same purpose and codes.</td>
+<td>Self; Centre</td>
+<td>Terminal; the appointment starts in <code>booked</code>.</td>
+<td><code>donor</code>, <code>system</code></td>
+<td>Codes and pledge link move to the appointment</td>
+</tr>
+</tbody></table>
+<h3>6.3 Invariants</h3>
+<ol>
+<li>A donor holds at most one open intent per date and one open appointment per time slot; all future appointments, intents and pledge visits are validated together against <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a> (warning on self-declared data, block on centre-recorded donations and deferrals).</li>
+<li>Booking is never blocked on self-declared data; the slot is flagged &quot;verify at desk&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>). Apheresis types require a valid qualification once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a> exists (V1) and show &quot;checked at the desk&quot; before.</li>
+<li>An appointment or intent carries at most one event code and serves at most one pledge visit.</li>
+<li>Appointment holders are served before walk-ins, within the same-day walk-in cap per site (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>).</li>
+<li>Template or capacity changes never drop bookings silently: affected appointments become <code>cancelled_by_centre</code> or <code>rescheduled</code> through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> with notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>).</li>
+<li>After a site&#39;s close-out no appointment for that day remains <code>booked</code>, <code>reminded</code> or <code>confirmed</code> and no intent remains <code>expected_today</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>).</li>
+<li>A new centre-recorded deferral or donation cancels future appointments and intents whose dates fall inside it, with reason <code>not_eligible_on_date</code>, a confidential neutral notice and an offer of a date after the end; this is centre-side and never a reliability event.</li>
+<li>Lapsed intents never create reliability events; appointment no-shows and late cancellations do, unless exempt (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1).</li>
+<li>Centre cancellations are visible to the donor with a reason; cancelling by blood type without an explanation is not allowed (NHS lesson, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>).</li>
+</ol>
+<h3>6.4 Timers</h3>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Booking confirmation</td>
+<td>immediately on <code>booked</code></td>
+<td>Message with calendar export</td>
+</tr>
+<tr>
+<td>Early reminder (<code>appointment.early_reminder_days_before</code>)</td>
+<td>3 days before the slot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+<td>Preparation tips</td>
+</tr>
+<tr>
+<td>Confirmation request (<code>appointment.confirm_request_hours_before</code>)</td>
+<td>48 hours before the slot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+<td><code>booked → reminded</code></td>
+</tr>
+<tr>
+<td>Second nudge and waitlist offer (<code>appointment.second_nudge_hours_before</code>)</td>
+<td>24 hours before, if unanswered</td>
+<td>Nudge; slot may be offered to a waitlisted donor</td>
+</tr>
+<tr>
+<td>Final reminder (<code>appointment.final_reminder_hours_before</code>)</td>
+<td>2 hours before the slot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+<td>Address, documents, checklist</td>
+</tr>
+<tr>
+<td>Centre response to a requested appointment (<code>appointment.request_response_hours</code>)</td>
+<td>24 hours</td>
+<td>→ <code>cancelled_by_centre</code> (reason <code>request_lapsed</code>)</td>
+</tr>
+<tr>
+<td>No-show marking (<code>appointment.no_show_after_minutes</code>)</td>
+<td>staff may mark 60 minutes after slot start; system marks at close-out</td>
+<td>→ <code>no_show</code></td>
+</tr>
+<tr>
+<td>Donor cancellation notice (<code>appointment.cancellation_notice_hours</code>)</td>
+<td>per centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>); default 24 hours</td>
+<td>Later cancellations are late</td>
+</tr>
+<tr>
+<td>Short-notice centre cancellation (<code>appointment.short_notice_hours</code>)</td>
+<td>inside 48 hours of the slot (NHSBT definition)</td>
+<td>KPI flag</td>
+</tr>
+<tr>
+<td>Intent reminders (<code>walk_in_intent.eve_reminder_time</code>, <code>walk_in_intent.morning_reminder_time</code>)</td>
+<td>18:00 on the day before and 08:00 on the planned date</td>
+<td>Messages</td>
+</tr>
+<tr>
+<td>Intent day start</td>
+<td>00:00 of the planned date</td>
+<td><code>declared → expected_today</code></td>
+</tr>
+<tr>
+<td>Intent lapse</td>
+<td>site close-out of the planned date, or 23:59</td>
+<td>→ <code>lapsed</code></td>
+</tr>
+<tr>
+<td>Intent attach window (<code>walk_in_intent.attach_window_days</code>)</td>
+<td>1 day before or after the planned date</td>
+<td>Desk may attach the intent</td>
+</tr>
+<tr>
+<td>Questionnaire pass validity</td>
+<td>until midnight of the day it was produced (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>)</td>
+<td>Pass expires</td>
+</tr>
+<tr>
+<td>Intent planning horizon (<code>walk_in_intent.planning_horizon_days</code>)</td>
+<td>up to 30 days ahead</td>
+<td>Later dates refused</td>
+</tr>
+</tbody></table>

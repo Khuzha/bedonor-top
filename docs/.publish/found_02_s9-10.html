@@ -1,0 +1,745 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §9]).</em></p>
+<h2>9. Blood centre, site and mobile unit</h2>
+<p>A <strong>centre</strong> is a facility onboarded to the Blood Center Portal (glossary §2.7); its <strong>sites</strong> are the physical places where donors come, and its <strong>mobile units</strong> are the vehicles used for mobile sessions. A mobile session is an event (section 11.2), not a site. Facility type, capability policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>) and system-of-record stance (OD-13) are attributes of a centre, not states.</p>
+<h3>9.1 Blood centre (<code>centre</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>)</h3>
+<p>Every facility in the registry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282">CTR-01</a>) has a centre record: the RBTC, regional and republican stations, departmental stations, private plasma centres and the production enterprise. A registry entry alone is not connected to Bedonor; a centre becomes a connected centre when it reaches <code>active</code>. A facility that applies without a registry entry gets one, in <code>listed</code> with public visibility off, when it submits; an application still being prepared is the applicant&#39;s draft and does not change the centre&#39;s state. Hospital blood departments are onboarded as sites (section 9.2) and mobile units are registered under a centre, although the registry lists both as facility types. Happy path: <code>listed → pending_verification → onboarding → active</code>.</p>
+<h4>9.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Listed / <code>listed</code></td>
+<td>A registry entry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282">CTR-01</a>) with facility type, region, address, hours and contacts that is not connected to Bedonor: no staff, no requests, no donor actions. Includes facilities that never onboard (the production enterprise) and facilities whose application was rejected or lapsed.</td>
+<td>Public when the entry&#39;s public visibility is on (address, hours and phone, marked &quot;not yet connected&quot;; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>); Region (V1); Platform</td>
+<td>→ <code>pending_verification</code>: an application for the facility is submitted with licence, identifiers (INN, SHIF), contacts, sites and the acceptance of the platform terms and data-processing agreement by an authorised person (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>), or the platform admin starts onboarding on its behalf. → <code>archived</code>: the facility no longer exists.</td>
+<td>Applicant (an authorised representative of the facility, who becomes its first <code>centre_admin</code>), <code>platform_admin</code></td>
+<td>Never a serving, crediting or retesting centre; requests from hospitals whose serving centre is only listed are routed by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a> to the fallback centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>)</td>
+</tr>
+<tr>
+<td>Pending verification / <code>pending_verification</code></td>
+<td>A submitted application waits for the platform admin&#39;s review (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>): licence and identifiers checked against the registry, facility type, region, the authorised person and the system-of-record stance (OD-13).</td>
+<td>Applicant; Region (V1); Platform; Public sees the listing unchanged</td>
+<td>→ <code>onboarding</code>: approved; facility type and capability policy set (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>) and the first centre admin invited (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>). → <code>needs_changes</code>: information requested. → <code>listed</code>: rejected with a coded reason (unlicensed facility, duplicate of another registry entry, applicant not authorised, invalid documents, facility type outside the platform&#39;s scope).</td>
+<td><code>platform_admin</code></td>
+<td>Verification SLA starts (section 9.1.3); Task in the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a> queue; Notify applicant of the decision and reason [personal, T]</td>
+</tr>
+<tr>
+<td>Needs changes / <code>needs_changes</code></td>
+<td>The platform admin asked for corrections or documents; the response clock runs.</td>
+<td>Applicant; Platform</td>
+<td>→ <code>pending_verification</code>: the applicant answers (the SLA restarts). → <code>listed</code>: no answer within <code>centre.needs_changes_timeout_days</code> (the application lapses), or the applicant withdraws it.</td>
+<td>Applicant, <code>platform_admin</code>, <code>system</code></td>
+<td>Notify applicant with the request [personal, T]; one reminder at half the timeout [personal, T]</td>
+</tr>
+<tr>
+<td>Onboarding / <code>onboarding</code></td>
+<td>Verified. The centre admin works through the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a> checklist: public profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623090">ONB-02</a>); sites and mobile units (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a>); staff invited with accepted undertakings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>); settings and walk-in policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>); moderation hours and on-call rota when the centre will moderate requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>); stock baseline when it will publish need levels (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>); exclusion import pass 1 when it holds a legacy registry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>). Staff can work in the portal, but nothing reaches donors or the public.</td>
+<td>Centre (its staff); Region (V1); Platform; Public sees the listing unchanged</td>
+<td>→ <code>active</code>: go-live: the checklist is complete and the platform admin confirms (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>). → <code>listed</code>: onboarding abandoned or withdrawn; staff roles end (section 10.3).</td>
+<td><code>centre_admin</code>, <code>platform_admin</code></td>
+<td>Onboarding progress tracked per region (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>); stale onboarding raises a Task (section 9.1.3)</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>A connected centre, live within its capability policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>) and settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>): it may receive and moderate requests, publish need levels, record and verify donations, send appeals and host drives as its policy allows. Private plasma centres by default have a profile only, without request moderation, need indicator, appeals or donor recruitment (OD-04).</td>
+<td>Public (centre and site pages, and the need indicator where allowed, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>); Centre; Region (V1); Platform</td>
+<td>→ <code>suspended</code>: the platform stops its platform operations for a coded reason (licence suspended, agreement not in force, security or data-protection incident, serious misuse). → <code>closed</code>: the facility closed, merged into another centre or left the platform. Changes of capability, facility type or stance are audited edits that keep the state (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>).</td>
+<td><code>platform_admin</code> (incident suspensions also on the compliance officer&#39;s request)</td>
+<td>On go-live: Feed: public pages published and listed in the venue finder and city pages (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>); the centre becomes a possible serving, crediting and retesting centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044">DEF-04</a>) and new requests from its hospitals route to it; staff bot active (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>); Notify the centre admin [personal, T]; Region told (V1)</td>
+</tr>
+<tr>
+<td>Suspended / <code>suspended</code></td>
+<td>Platform operations stopped for a coded reason while the facility itself may keep working. Staff keep read access and can finish the day: record outcomes for donors already checked in, close out and answer donors.</td>
+<td>Public (pages show &quot;not taking bookings through Bedonor at the moment&quot;, with the phone number); Centre (read and close-out access); Region (V1); Platform</td>
+<td>→ <code>active</code>: the reason is resolved and the platform admin reinstates the centre. → <code>closed</code>.</td>
+<td><code>platform_admin</code></td>
+<td>Live requests transferred by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>, keeping their coverage state (section 3.4, invariant 2); no new requests, bookings, intents, pledges, appeals or broadcasts at its sites; future appointments and intents stay valid for <code>centre.suspension_grace_days</code> and are then cancelled with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>, reason <code>centre_unavailable</code>) unless the centre is reinstated; need levels shown as unknown (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>); Notify the centre admin with the reason [personal, T]</td>
+</tr>
+<tr>
+<td>Closed / <code>closed</code></td>
+<td>The centre left the platform or stopped operating (facility closed, merged into another centre, licence revoked, agreement ended), with a coded reason.</td>
+<td>Public (a final page: &quot;closed&quot;, with the nearest connected centres); Region (V1); Platform; former staff lose access (section 10.3)</td>
+<td>→ <code>active</code>: re-opened by the platform admin within <code>centre.reopen_window_days</code> when closed in error. → <code>archived</code>: after <code>centre.archive_after_days</code>.</td>
+<td><code>platform_admin</code>, <code>system</code></td>
+<td>Live requests transferred (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>) and open replacement cases moved to another centre with hospital consent, or closed (section 5); future appointments and intents cancelled with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>); staff roles ended (section 10.3); sites closed and mobile units decommissioned (section 9.2); pending self-reports naming it move to the platform queue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>); Feed: pages set to their final state</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Out of every working list; kept as the reference of the records and documents that name it.</td>
+<td>Platform; the records and documents that name it</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Public pages replaced by a redirect to the region page</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h4>9.1.2 Invariants</h4>
+<ol>
+<li>Only <code>active</code> centres are connected centres: cross-centre crediting, quarantine retests, serving-centre routing, matching scopes and venue booking work only with them (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044">DEF-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>).</li>
+<li>Go-live needs the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a> checklist, including at least one site ready to open (section 9.2), one centre admin, moderation hours and an on-call path for a centre that moderates requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>, OD-06), and exclusion import pass 1 for a centre that holds a legacy registry. Public donor registration opens in a region (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815">CFG-06</a>) only after every active centre there that holds a legacy registry has completed pass 1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>).</li>
+<li>The capability policy of the facility type caps what an active centre&#39;s roles may do (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>); a per-facility override needs a justification and is audited; a private plasma centre follows OD-04 unless it is licensed for more.</li>
+<li>The system-of-record stance (OD-13) is recorded at onboarding and changed only by the platform admin; it decides whether the centre uses the processing chain of section 7.3 and which statutory registers its close-out produces (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>).</li>
+<li>Suspension and closure never delete or move medical or ledger records: the centre remains the recording and issuing centre of everything it recorded, and its documents stay verifiable (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>, rule R-2).</li>
+<li>A centre is never left without an administrator: when the last centre-admin role ends, a Task goes to the platform admin (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>).</li>
+<li>Kill switches and regional enablement (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815">CFG-06</a>) block the features and transitions they cover but never change a centre&#39;s state (rule R-7).</li>
+</ol>
+<h4>9.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Applicant&#39;s draft purge (<code>centre.draft_retention_days</code>)</td>
+<td>30 days after the last edit</td>
+<td>The unsubmitted draft is deleted; the state does not change</td>
+</tr>
+<tr>
+<td>Verification SLA (<code>centre.verification_sla_working_days</code>)</td>
+<td>10 working days in <code>pending_verification</code></td>
+<td>Task escalated in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a></td>
+</tr>
+<tr>
+<td>Needs-changes timeout (<code>centre.needs_changes_timeout_days</code>)</td>
+<td>30 days</td>
+<td>→ <code>listed</code> (the application lapses)</td>
+</tr>
+<tr>
+<td>Stale onboarding (<code>centre.onboarding_stale_days</code>)</td>
+<td>60 days without checklist progress</td>
+<td>Task to the platform admin and the centre admin</td>
+</tr>
+<tr>
+<td>Suspension grace (<code>centre.suspension_grace_days</code>)</td>
+<td>7 days</td>
+<td>Future appointments and intents at its sites cancelled with alternatives</td>
+</tr>
+<tr>
+<td>Re-open window (<code>centre.reopen_window_days</code>)</td>
+<td>30 days after <code>closed</code></td>
+<td>See state row</td>
+</tr>
+<tr>
+<td>Archive (<code>centre.archive_after_days</code>)</td>
+<td>180 days after <code>closed</code></td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>
+<h3>9.2 Site and mobile unit (<code>site</code>, <code>mobile_unit</code>; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a>)</h3>
+<p>A site is a physical place of a centre with its own hours, slots, stock, staff scopes and daily close-out: the main building, a collection point, or a hospital blood department linked to its hospital in the directory (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>). A mobile unit is a vehicle with collection equipment and a capacity, registered under a centre and assigned to mobile sessions. A mobile session is an event (section 11.2, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>, V1) held under the records of the site the centre designates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a>), never a site itself; before V1 mobile sessions are announced as centre notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623090">ONB-02</a>). Happy paths: site <code>draft → active</code>; mobile unit <code>in_service</code>.</p>
+<h4>9.2.1 Site states</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>The centre is setting the site up: address and map pin, hours, donation types, walk-in policy, capacity mode and pools, stock buckets and staff scopes.</td>
+<td>Centre (centre admin and the staff being scoped); Platform</td>
+<td>→ <code>active</code>: the minimum set is complete (address with map pin, hours, donation types, walk-in policy) and the centre is <code>active</code> or goes live at the same time. Discarded without a state when abandoned.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code> (on the centre&#39;s behalf, audited, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a>)</td>
+<td>None outside the centre</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>Open: a public venue when the centre makes it public (hours, donation types and durations, transport, notices; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>), taking walk-ins, intents or bookings under its walk-in policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>), with slots from its templates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>), stock and need levels per site (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>) and one close-out per day with attendances (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>).</td>
+<td>Public (venue page and finder); Centre; Region (V1); Platform</td>
+<td>→ <code>temporarily_closed</code>: a closure of one or more days with a reason and a reopen date (renovation, equipment, staff shortage, utility failure). → <code>closed</code>: closed for good or merged into another site. Changes of hours, policy or capacity are edits that route affected bookings through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>).</td>
+<td><code>centre_admin</code>, <code>platform_admin</code> (on the centre&#39;s behalf, audited)</td>
+<td>On activation: Feed: venue page published; slots generated; the site becomes selectable for requests, intents and bookings under the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a> rule</td>
+</tr>
+<tr>
+<td>Temporarily closed / <code>temporarily_closed</code></td>
+<td>Closed for a dated period beyond the holiday calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a>) and normal hour exceptions; a centre notice explains why (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623090">ONB-02</a>).</td>
+<td>Public (venue page &quot;temporarily closed until DATE&quot;, with alternatives); Centre; Region (V1); Platform</td>
+<td>→ <code>active</code>: at 00:00 of the reopen date, or reopened early by the centre. → <code>closed</code>.</td>
+<td><code>centre_admin</code>, <code>system</code> (reopen date)</td>
+<td>Appointments and intents in the period → <code>appointment.cancelled_by_centre</code> or <code>walk_in_intent.cancelled</code> with the reason and one-tap alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>, section 6); new intents and bookings for the period refused; other donors with plans there (pledge visits without a booking) told with alternatives [personal, T]; the site&#39;s need levels shown as unknown</td>
+</tr>
+<tr>
+<td>Closed / <code>closed</code></td>
+<td>Closed for good, or merged into another site of the centre.</td>
+<td>Public (a final page with the nearest sites); Centre; Platform</td>
+<td>→ <code>active</code>: re-opened within <code>site.reopen_window_days</code> when closed in error. → <code>archived</code>: after <code>site.archive_after_days</code>.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>system</code> (the centre closed)</td>
+<td>Future appointments and intents cancelled with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>); staff scopes moved or ended (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, section 10.3); stock and need levels no longer published; mobile-session records designated to it move to another site (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a>); every past attendance and record keeps the site</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Out of every working list; kept as the reference of historical records.</td>
+<td>Platform; the records that name it</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Venue page redirected to the centre page</td>
+</tr>
+</tbody></table>
+<h4>9.2.2 Mobile unit states</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In service / <code>in_service</code></td>
+<td>A registered vehicle (capacity, for example three donors at a time, equipment and home site) that can be assigned to mobile sessions (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>, V1).</td>
+<td>Centre (centre admin, centre coordinator and the staff of its sessions); Region (V1); Platform; Host sees only the announced capacity of its session, never the vehicle record</td>
+<td>→ <code>out_of_service</code>: breakdown, maintenance, missing crew or equipment, with an expected return date. → <code>decommissioned</code>: retired.</td>
+<td><code>centre_admin</code>, <code>centre_coordinator</code></td>
+<td>Assignable to sessions; a session&#39;s capacity follows the unit&#39;s capacity unless the coordinator sets less</td>
+</tr>
+<tr>
+<td>Out of service / <code>out_of_service</code></td>
+<td>Temporarily unusable; the expected return date is recorded.</td>
+<td>Centre; Region (V1); Platform</td>
+<td>→ <code>in_service</code>: back in service. → <code>decommissioned</code>.</td>
+<td><code>centre_admin</code>, <code>centre_coordinator</code>, <code>system</code> (return-date reminder)</td>
+<td>Every session assigned to it inside the period gets a Task to assign another unit or to cancel through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> (reason <code>equipment</code> or <code>transport</code>), with notices to booked donors and the host (section 11.2); sessions are never dropped silently (section 6.3, invariant 5)</td>
+</tr>
+<tr>
+<td>Decommissioned / <code>decommissioned</code></td>
+<td>Retired from the registry: sold, written off, or transferred to another centre (a transfer is a decommissioning here plus a new registration there).</td>
+<td>Centre; Platform</td>
+<td>Terminal.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code></td>
+<td>Future assignments handled as for <code>out_of_service</code>; past sessions keep the reference</td>
+</tr>
+</tbody></table>
+<h4>9.2.3 Invariants</h4>
+<ol>
+<li>Every site and mobile unit belongs to exactly one centre. A site becomes <code>active</code> only while its centre is <code>active</code>; a centre&#39;s suspension keeps site states but applies the restrictions of section 9.1; closing a centre closes its sites and decommissions its mobile units.</li>
+<li>Staff roles are scoped to sites (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>). Every attendance, appointment, intent and stock figure belongs to exactly one site, and the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a> rule decides which site a public request, intent or booking belongs to.</li>
+<li>A hospital blood department site is linked to exactly one hospital in the directory (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>).</li>
+<li>Closures and changes of hours or capacity never drop plans silently: affected appointments and intents are cancelled or rescheduled through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> with notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>; section 6.3, invariant 5).</li>
+<li>A site with attendances on a day has exactly one close-out for that day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>); a mobile session closes out under its designated site, after the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441">SCH-07</a> sync check when it ran offline.</li>
+<li>A mobile unit is never a venue: donors see sessions and sites, never vehicles; a unit serves at most one session at a time.</li>
+<li>Site and mobile unit states never change ledger, deferral or recognition records; they only decide where future activity can happen.</li>
+</ol>
+<h4>9.2.4 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reopen date</td>
+<td>00:00 of the recorded reopen date</td>
+<td><code>site: temporarily_closed → active</code></td>
+</tr>
+<tr>
+<td>Reopen reminder (<code>site.reopen_reminder_days</code>)</td>
+<td>2 days before the reopen date</td>
+<td>Task to the centre admin to confirm or extend</td>
+</tr>
+<tr>
+<td>Open-ended closure review (<code>site.closure_review_days</code>)</td>
+<td>every 7 days while no reopen date is set</td>
+<td>Task to the centre admin</td>
+</tr>
+<tr>
+<td>Site re-open window (<code>site.reopen_window_days</code>)</td>
+<td>30 days after <code>closed</code></td>
+<td>See state row</td>
+</tr>
+<tr>
+<td>Site archive (<code>site.archive_after_days</code>)</td>
+<td>180 days after <code>closed</code></td>
+<td>→ <code>archived</code></td>
+</tr>
+<tr>
+<td>Mobile unit return (<code>mobile_unit.return_reminder_days</code>)</td>
+<td>0 days: on the expected return date</td>
+<td>Task to confirm <code>in_service</code> or set a new date</td>
+</tr>
+</tbody></table>
+<h2>10. Accounts and staff</h2>
+<p>Section 10 covers the sign-in identity every person uses and the roles granted on top of it. The account (10.1) answers whether the person may sign in and use the platform at all; the phone binding and the Telegram link (10.2) answer whether the platform can reach the person safely and whether the number is still theirs; the identity level (section 8.4) answers how sure the platform is who the person is; a role assignment (10.3) answers what the person may do for a centre, region, organisation or the platform. None of these carries medical meaning: eligibility, deferral and screening live in sections 7 and 8, and no account or role state ever decides whether a person may donate at a centre (R-11). In this section &quot;holder&quot; means the person an account or assignment belongs to, whichever actor code of section 1.3 they act under.</p>
+<h3>10.1 User account (<code>account</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>)</h3>
+<p>An account is the sign-in identity of one person: one verified phone at a time and an optional linked Telegram chat (10.2), an identity level (section 8.4), consents (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>) and any roles granted to the person (10.3). One verified person maps to one account, and one account may hold several scoped roles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281">ACC-07</a>). Donor profiles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290">DPR-01</a>), requests, pledges, appointments, recognition and staff work all hang off it. An account exists only once its holder has verified a phone (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>): records the desk creates for people without an account are centre records that the person can claim later (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>), a guest request attaches to an account only when it is claimed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>), and organisation profiles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335">ACC-09</a>) and dependant profiles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592">DPR-09</a>) are not accounts. Happy path: registration → <code>active</code>, which most accounts never leave. MVP, except <code>deceased</code> (V1) and <code>pre_member</code> (V2).</p>
+<h4>10.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Active / <code>active</code></td>
+<td>Registered with a verified phone (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>), or created when a guest claims a request or an invitee without an account accepts a role invitation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>). The holder signs in by phone code, Telegram (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>) or the mini app (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623122">BOT-04</a>) and may use what the identity level, consents and roles allow; the flags below can narrow this.</td>
+<td>Self; Centre (status and identity level on the staff donor record of a person who visited, booked, declared an intent or pledged there, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>, within <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a> scope); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688402">USR-01</a>, every read audited). The public sees only the public donor profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>), never the account.</td>
+<td>→ <code>locked</code>: failed sign-in attempts reach the limit. → <code>suspended</code>: a suspension comes into force (section 13.2). → <code>banned</code>: a ban comes into force. → <code>pending_deletion</code>: the holder asks for deletion on the web or in the bot, or the compliance officer records a verified deletion request (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>, V1). → <code>deceased</code>: verified death report (V1). → <code>merged</code>: duplicate merge executed at the end of the dispute window (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>).</td>
+<td>holder, <code>guest</code> (claim of a guest request), invitee (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>), <code>system</code>, <code>support_agent</code>, <code>compliance_officer</code>, <code>platform_admin</code></td>
+<td>On creation: ordinary-data consent captured (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>), acquisition source tag recorded (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>), duplicate checks on phone, PINFL, document and device (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>); Notify holder welcome [personal, T]; donor registration refused under 18 by declared date of birth (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>)</td>
+</tr>
+<tr>
+<td>Locked / <code>locked</code></td>
+<td>Sign-in is blocked for a set time after too many failed code or PIN entries (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>). Commitments keep running and messages keep flowing; only signing in and step-up actions are blocked.</td>
+<td>Self (unlock time and support route); Platform (support)</td>
+<td>→ <code>active</code>: the lock period ends, or support unlocks after an identity check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a>). → <code>suspended</code>, <code>banned</code>, <code>pending_deletion</code> (compliance officer only), <code>deceased</code>, <code>merged</code>: as for <code>active</code>.</td>
+<td><code>system</code>, <code>support_agent</code></td>
+<td>Notify holder of the lock with a suspicious-login warning [personal, T] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); repeated locks feed <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a> rate limiting</td>
+</tr>
+<tr>
+<td>Suspended / <code>suspended</code></td>
+<td>A suspension is in force (<code>sanction.active</code> of type suspension, section 13.2). Derived (R-10): staff apply sanctions, never this state. The holder can sign in only to the sanction notice, their own data, documents and inbox, data rights and the appeal route; requests, pledges, bookings, intents, team actions and public visibility are blocked.</td>
+<td>Self (reason text unless internal-only, end date, appeal route); Centre (only &quot;platform account suspended&quot; on the staff donor record, never the reason); Platform</td>
+<td>→ <code>active</code>: no suspension or ban remains in force (expired, lifted or overturned). → <code>banned</code>: a ban comes into force. → <code>pending_deletion</code>: the holder asks for deletion (data rights stay available). → <code>deceased</code>.</td>
+<td><code>system</code> (from sanctions applied by <code>platform_moderator</code> through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>), holder</td>
+<td>Suspension cascade of section 15 on open pledges, live requests, appointments, intents, team memberships and public rows (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>); Notify holder with reason, end date and appeal route [personal, T]; budgeted messages stop; staff assignments of the account → <code>role_assignment.blocked</code> (10.3)</td>
+</tr>
+<tr>
+<td>Banned / <code>banned</code></td>
+<td>A permanent ban is in force (section 13.2), for fraud, scams, impersonation, harassment or ban evasion. Sign-in shows only the ban notice, data rights and the appeal route. While the ban stands, the phone, the PINFL or document and known devices are refused for new registrations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>).</td>
+<td>Self (notice and appeal route); Centre (only &quot;platform account banned&quot;, never the reason); Platform</td>
+<td>→ <code>active</code> (or <code>suspended</code> if a suspension is still in force): the ban is overturned on appeal (section 13.3) or lifted. → <code>pending_deletion</code>: the holder asks for deletion; the ban record and blocklist entries are kept as fraud-prevention data under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>. → <code>deceased</code>.</td>
+<td><code>system</code> (from sanctions), holder</td>
+<td>Ban cascade of section 15 (as for suspension, with no end date); Notify holder [personal, T]; every session ends; staff assignments → <code>role_assignment.blocked</code></td>
+</tr>
+<tr>
+<td>Pending deletion / <code>pending_deletion</code></td>
+<td>The holder asked to delete the account (ZRU-547 Art. 31, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>), or the compliance officer recorded a verified request; the cooling-off period runs and the holder can still cancel. New requests, pledges, bookings and intents are refused; open ones keep running until execution, and the holder is shown which of them will be ended.</td>
+<td>Self (execution date, what is deleted, what survives and why, cancel button); Platform (compliance officer, support)</td>
+<td>→ the state it came from (<code>active</code>, <code>suspended</code> or <code>banned</code>, recomputed): the holder cancels during the cooling-off. → <code>deleted</code>: the cooling-off ended and the deletion is executed, manually at launch and automatically later, within the statutory term tracked in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>; a legal hold (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>) postpones execution and the holder is told why.</td>
+<td>holder, <code>compliance_officer</code> (records verified requests and executes deletions by hand at launch, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>), <code>support_agent</code> (receives and routes requests, 00-glossary-and-roles.md §4.6, note M57), <code>system</code></td>
+<td>Notify holder on entry with the execution date and a cancel link [personal, T], and again before execution [personal, T]; budgeted messages stop; public profile and leaderboard rows hidden at once</td>
+</tr>
+<tr>
+<td>Deleted / <code>deleted</code></td>
+<td>The deletion was executed: the phone and Telegram bindings end, and the profile, preferences and other personal data held for the account are erased or anonymised. Centre-held records that Regulation 2556 Art. 17 requires stay with the centre without an account link, together with pseudonymised audit entries and aggregates; what else survives follows <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>.</td>
+<td>Platform (pseudonymised record: dates, reason category, audit); each centre keeps its own donor record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>), unlinked</td>
+<td>None (terminal). The person may register again as a new account, which may claim centre records by PINFL like an unclaimed record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>) unless a ban blocks registration.</td>
+<td><code>system</code>, <code>compliance_officer</code></td>
+<td>Deletion cascade of section 15: open pledges released, live requests handed to a delegate or the centre or closed with reason <code>requester_account_closed</code> (section 3.3), appointments and intents cancelled, team memberships, leaderboard rows and public profile removed; Faxriy counters and issued documents handled as <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a> specifies; confirmation to the phone before it is erased [personal, T]; <code>phone_verification</code> → <code>detached</code>, <code>telegram_link</code> → <code>not_linked</code></td>
+</tr>
+<tr>
+<td>Deceased / <code>deceased</code></td>
+<td>V1. Marked deceased from a verified report: a relative with a document, a centre, or a registry feed when one exists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>). Every message stops at once on every channel; the donation ledger and awards are kept so the family can obtain certificates.</td>
+<td>Centre (&quot;deceased&quot; flag on the staff donor record, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Platform. No public trace remains.</td>
+<td>→ the state before: reversal when reported in error, with evidence (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>); objects the death cascade ended stay ended (R-6). → <code>archived</code>: after the retention period.</td>
+<td><code>support_agent</code> or <code>platform_admin</code> on a verified report (a relative with a document, or centre staff through the deceased flag of the staff donor record, 00-glossary-and-roles.md §4.6, note M16), <code>system</code> (registry feed)</td>
+<td>Death cascade of section 15: public profile, leaderboard rows, honour lists and feeds removed; open pledges, appointments, intents and requests closed with neutral notices to counterparties (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>); delivery suppressed on every channel (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>); certificates for the family through support or the centre</td>
+</tr>
+<tr>
+<td>Merged / <code>merged</code></td>
+<td>The account was a duplicate of another account of the same person (same PINFL or document; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>) and was merged into the surviving account when the dispute window ended. Signing in with its identifiers leads to the surviving account or to support.</td>
+<td>Self (both accounts are told on all channels); Platform</td>
+<td>→ <code>active</code>: the merge is reversed within the reversal window (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>) and the ledgers are split back. Terminal after the window.</td>
+<td><code>platform_admin</code> after identity review (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>; 00-glossary-and-roles.md §4.6, M43), <code>system</code> (execution)</td>
+<td>Ledger: records move to the surviving account with the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> field precedence (centre-confirmed over self-declared); open pledges, appointments and intents move to the survivor unless they conflict there (then released or cancelled with reason <code>duplicate_merged</code>); tiers, badges, regular status, Faxriy progress and leaderboards recomputed (R-10); Notify both accounts on all channels [personal, T]; bindings of the merged account end (<code>phone_verification.detached</code>, <code>telegram_link.not_linked</code>)</td>
+</tr>
+<tr>
+<td>Pre-member / <code>pre_member</code></td>
+<td>V2. The minimal account of a 16- or 17-year-old created with parental written consent (the parent&#39;s OneID or a signed form; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561">LCY-05</a>): no health data, no requests, no leaderboards or public feeds, a countdown to eligibility.</td>
+<td>Self; the consenting parent (status only); Platform</td>
+<td>→ <code>active</code>: on or after the 18th birthday the holder gives fresh consent and converts to a donor account. → <code>pending_deletion</code>: the parent withdraws consent, the holder asks, or no fresh consent arrives within the conversion window.</td>
+<td>holder, parent, <code>system</code></td>
+<td>Conversion invitation at 18 [personal, T]; countdown, quiz and volunteering content [personal, B]</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state of a <code>deceased</code> account: personal data anonymised and out of every working list; ledger records stay with the centres; aggregates and audit remain (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Platform (anonymised)</td>
+<td>None (terminal). A legal hold delays entry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table>
+<p><strong>Flags on an account.</strong> <code>restricted</code>: a cooling-off sanction is in force (section 13.2); it lists the blocked actions (for example pledging or posting requests) and their end date while the account stays <code>active</code>. <code>merge_proposed</code>: identity review concluded that this account and another belong to one person; both stay usable, both holders are told, and the merge executes at the end of the dispute window unless disputed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>). <code>identity_review</code>: identity data conflict (10.2.3); actions that depend on the conflicting data wait. <code>legal_hold</code>: deletion and archiving are postponed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>).</p>
+<h4>10.1.2 Invariants</h4>
+<ol>
+<li>One person, one account: one active account per phone (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>) and one per PINFL or document number (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>). Duplicates are resolved only through the merge of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>, never by silently deleting one of them.</li>
+<li>Overlapping conditions: the account shows the most restrictive of <code>banned</code>, <code>suspended</code> and <code>locked</code>; <code>pending_deletion</code> shows over all three while it lasts, and a cancelled deletion returns the account to the most restrictive condition still in force.</li>
+<li><code>suspended</code>, <code>banned</code> and the flag <code>restricted</code> are derived from sanctions in force (R-10). <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> apply sanctions (section 13.2); nobody sets these states directly.</li>
+<li>Platform restrictions never bar donation: a suspended or banned person can still donate as an unplanned walk-in, the physician decides as for anyone (R-11), and the donation enters the ledger (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>); recognition stays hidden until the restriction ends.</li>
+<li>Withdrawing health-data consent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>) is not deletion: the account stays <code>active</code> with the effects <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a> defines.</li>
+<li>Messages: nothing is sent to <code>deleted</code>, <code>deceased</code>, <code>merged</code> or <code>archived</code> accounts; <code>suspended</code> and <code>banned</code> accounts receive only transactional notices about the sanction, the appeal and data rights; budgeted messages stop in <code>suspended</code>, <code>banned</code> and <code>pending_deletion</code> (R-9, section 15).</li>
+<li>Entering <code>suspended</code>, <code>banned</code>, <code>deleted</code>, <code>deceased</code> or <code>merged</code> ends every session; suspended and banned holders can sign in again only to the restricted screens.</li>
+<li>Staff accounts always use a second factor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); an account without one keeps its role assignments but cannot use them (<code>role_assignment.blocked</code>, 10.3).</li>
+<li>Donor registration is refused under 18 by declared date of birth (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>); the only accounts designed for minors are pre-member accounts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561">LCY-05</a>, V2).</li>
+<li>Reversing <code>deceased</code> or <code>merged</code> restores the account but never resurrects pledges, requests, appointments or intents that a cascade ended (R-6).</li>
+</ol>
+<h4>10.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Failed sign-in lock (<code>account.max_failed_attempts</code>, <code>account.failed_attempts_window_minutes</code>, <code>account.lockout_minutes</code>)</td>
+<td>5 failed code or PIN entries within 15 minutes; a lock of 30 minutes, doubled for each repeat within 24 hours (proposed)</td>
+<td>→ <code>locked</code>; back to <code>active</code> when the lock ends</td>
+</tr>
+<tr>
+<td>Deletion cooling-off (<code>account.deletion_cooling_off_days</code>)</td>
+<td>7 days (proposed; legal to confirm against the statutory term tracked in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>)</td>
+<td>→ <code>deleted</code> unless cancelled or on legal hold</td>
+</tr>
+<tr>
+<td>Deletion reminder (<code>account.deletion_reminder_hours</code>)</td>
+<td>24 hours before execution</td>
+<td>Notice with a cancel link</td>
+</tr>
+<tr>
+<td>Merge dispute window (<code>account.merge_dispute_days</code>)</td>
+<td>14 days (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+<td>Merge executes; the duplicate → <code>merged</code></td>
+</tr>
+<tr>
+<td>Merge reversal window (<code>account.merge_reversal_days</code>)</td>
+<td>90 days (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+<td>Reversal no longer possible</td>
+</tr>
+<tr>
+<td>Deceased retention (<code>account.deceased_archive_days</code>)</td>
+<td>1 year (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a> schedule)</td>
+<td>→ <code>archived</code></td>
+</tr>
+<tr>
+<td>Pre-member conversion window (<code>account.pre_member_conversion_days</code>)</td>
+<td>90 days after the 18th birthday (V2, proposed)</td>
+<td>→ <code>pending_deletion</code> without fresh consent</td>
+</tr>
+</tbody></table>
+<h3>10.2 Phone, Telegram and identity verification (<code>phone_verification</code>, <code>telegram_link</code>; sub-lifecycles of the account; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>, reading <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>)</h3>
+<p>Three dimensions under the account decide whether the platform can reach the holder safely and how far it trusts who the holder is. The phone binding (<code>phone_verification</code>) and the Telegram link (<code>telegram_link</code>) are sub-lifecycles of the account and share its row in the index (10.1), with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a> owning the phone rules and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a> the Telegram rules; they never change <code>account</code> states. The only identity condition that leads to an account transition is a confirmed duplicate (<code>merge_proposed</code>, then <code>account: active → merged</code>). Identity is the <code>identity_level</code> machine of section 8.4 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>); 10.2.3 says only how its levels and two account flags affect the account. Dormant-number protection exists because Uzbek numbers are reissued after inactivity and households share phones (03-uzbekistan-context §5, U5). MVP; identity level 2 is V1.</p>
+<h4>10.2.1 Phone binding states (<code>phone_verification</code>)</h4>
+<p>The machine applies to each binding of one number to one account. A phone change ends the old binding (<code>detached</code>, reason <code>replaced</code>) and starts a new one at <code>verified</code>, so an account has at most one binding that is not <code>detached</code>; with none, it has no reachable number.</p>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Verified / <code>verified</code></td>
+<td>The holder proved possession of the number: a Telegram Gateway or SMS code, the last digits of a missed call, or Telegram-linked verification for numbers outside +998 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>). Messages of every class may be delivered (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>).</td>
+<td>Self (security settings); Platform (support, number masked); Centre sees only that a contact route exists and calls through the in-app dialler or the bot relay (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>)</td>
+<td>→ <code>dormant</code>: no activity for the dormancy period, the Telegram link breaks (<code>telegram_link.broken</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>), or support records a suspected reissue. → <code>marked_foreign</code>: a &quot;wrong person&quot; reply, a person who passed a code on this number declares at registration or recovery that it is now theirs, or support records the holder&#39;s report that the number is no longer theirs. → <code>detached</code>: the holder replaces the number (phone change with step-up and a code to the new number, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>), or the account ends (<code>deleted</code>, <code>merged</code>).</td>
+<td>holder, new holder of the number, <code>system</code>, <code>support_agent</code></td>
+<td>On a phone change: Notify the linked Telegram chat and the old number [personal, T] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); masked relay threads keep working because numbers are never shown (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>)</td>
+</tr>
+<tr>
+<td>Dormant / <code>dormant</code></td>
+<td>No activity (sign-in, bot or mini-app action, or a successful code on this number) for the dormancy period, or a reissue is suspected. Because the number may belong to someone else now, only public-class messages and the re-verification challenge are sent on any channel; personal and health messages wait in the in-app inbox (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249">NTF-04</a>) until the holder re-verifies (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>).</td>
+<td>Self (challenge at the next sign-in or bot use); Centre (call lists and the staff donor record show &quot;number not recently confirmed&quot; so staff do not call a reissued number, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>); Platform</td>
+<td>→ <code>verified</code>: the holder passes the re-verification challenge (a code to the number or the PINFL or date-of-birth check, as <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a> defines it). → <code>marked_foreign</code>: a &quot;wrong person&quot; or STOP reply to the challenge, or the knowledge check fails the maximum number of times. → <code>detached</code>: phone change or end of the account.</td>
+<td><code>system</code>, holder, <code>support_agent</code></td>
+<td>Non-public content for the account suppressed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>); budgeted messages stop; one challenge message [public, T]</td>
+</tr>
+<tr>
+<td>Marked foreign / <code>marked_foreign</code></td>
+<td>The number is reported or shown not to belong to the holder any more (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>). Delivery to it is suspended and a grace period runs before the number is detached.</td>
+<td>Self (through the linked Telegram chat, the inbox and at sign-in: &quot;confirm or add a new number&quot;); Centre (as for <code>dormant</code>); Platform (support; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617">OPS-02</a> lists numbers marked foreign)</td>
+<td>→ <code>verified</code>: within the grace period the holder proves possession and passes the challenge (a mistaken report). → <code>detached</code>: the grace period ends, or the holder adds a new number.</td>
+<td><code>system</code>, holder, new holder of the number, <code>support_agent</code></td>
+<td>SMS and voice delivery to the number suspended (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>); Notify the holder through any other verified channel with a link to confirm or replace the number [personal, T]; a new holder who declared the number is told when it becomes free</td>
+</tr>
+<tr>
+<td>Detached / <code>detached</code></td>
+<td>The binding ended: the number was replaced, the grace period ran out, or the account ended. The number becomes free under the one-active-account-per-phone rule (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>). An account whose last binding is detached keeps its state but cannot sign in by phone until a new number is verified; Telegram sign-in still works if linked, otherwise recovery runs through support (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a>).</td>
+<td>Self; Platform</td>
+<td>None (terminal for this binding; a new number starts a new binding at <code>verified</code>).</td>
+<td><code>system</code>, holder, <code>support_agent</code></td>
+<td>Prompt to add a number in the app and the bot [personal, T]; staff call lists drop the number</td>
+</tr>
+</tbody></table>
+<h4>10.2.2 Telegram link states (<code>telegram_link</code>)</h4>
+<p>One Telegram chat may be linked to an account at a time, and one account to a chat (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074">BOT-01</a>). Telegram is the primary channel and SMS the fallback (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>).</p>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Not linked / <code>not_linked</code></td>
+<td>No chat is linked: never linked, unlinked by the holder or support, or cleared after a long break. Messages go by SMS and to the in-app inbox.</td>
+<td>Self; Platform</td>
+<td>→ <code>linked</code>: Login Widget, bot share-contact or a web deep link (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074">BOT-01</a>) where the Telegram phone matches the verified number, or the holder links while signed in. → <code>pending_confirmation</code>: the shared Telegram contact differs from the verified number.</td>
+<td>holder, <code>system</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Pending confirmation / <code>pending_confirmation</code></td>
+<td>The chat&#39;s shared contact differs from the account&#39;s verified number (a second or shared phone, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>). The link waits until the holder confirms with a code sent to the verified number, or replaces the verified number with the Telegram one through a phone change.</td>
+<td>Self</td>
+<td>→ <code>linked</code>: code confirmed, or the phone change completes. → <code>not_linked</code>: not confirmed within the confirmation window, or the holder cancels.</td>
+<td>holder, <code>system</code></td>
+<td>Code to the verified number [public, T]</td>
+</tr>
+<tr>
+<td>Linked / <code>linked</code></td>
+<td>The chat is linked: the bot is the default channel, every message carries the official-handle footer (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074">BOT-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>) and the holder can sign in from Telegram (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623122">BOT-04</a>).</td>
+<td>Self; Platform (link status only)</td>
+<td>→ <code>broken</code>: Telegram reports the bot blocked or the chat or Telegram account deleted, or delivery fails permanently. → <code>not_linked</code>: the holder unlinks (bot or web), support unlinks (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a>), the chat is linked to another account that proves its own number, or the account ends (<code>deleted</code>, <code>merged</code>, <code>deceased</code>).</td>
+<td>holder, <code>support_agent</code>, <code>system</code></td>
+<td>When support unlinks or the chat moves to another account: Notify this account by SMS [personal, T]</td>
+</tr>
+<tr>
+<td>Broken / <code>broken</code></td>
+<td>Telegram delivery stopped without an unlink. Messages fall back to SMS (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>). Because a broken link can mean the person lost the number, it starts the dormancy challenge (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>).</td>
+<td>Self; Platform</td>
+<td>→ <code>linked</code>: the holder presses Start again or re-links the same chat. → <code>not_linked</code>: no recovery within the clean-up period, or the holder links a different chat.</td>
+<td><code>system</code>, holder</td>
+<td><code>phone_verification: verified → dormant</code> (reason <code>telegram_link_broken</code>)</td>
+</tr>
+</tbody></table>
+<h4>10.2.3 Identity conditions on the account</h4>
+<p>Identity levels and their transitions are defined in section 8.4: level 0 phone only, level 1 self-declared PINFL plus document, level 2 state-verified through OneID or MyID (V1) (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>). The account reads the level and carries two flags. Which level unlocks which action is set by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, which names posting a named request, responding to requests, receiving certificates, counting toward honorary status and what centres may match against; the gates fixed by their own features are level 1 for accepting a request delegation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>, section 3.4) and for publishing a patient&#39;s name or photo (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>), and section 8.4 applies level 1 to pledging, platform documents and Faxriy counting as the proposed reading of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> (00-glossary-and-roles.md §6.2, PR-1).</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Effect on the account</th>
+<th>Who or what sets and clears it</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identity level 0, 1 or 2 (section 8.4)</td>
+<td>How sure the platform is who the holder is</td>
+<td>Self; Centre (staff donor record, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Platform</td>
+<td>Gates actions per <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> and never changes the <code>account</code> state. A raise unlocks gated actions; a fall (document change, mismatch) refuses new gated actions while open commitments continue and the desk checks identity on the day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>).</td>
+<td>Transitions of section 8.4</td>
+<td>Recognition recomputed where <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> makes counting depend on the level (R-10)</td>
+</tr>
+<tr>
+<td><code>identity_review</code> flag</td>
+<td>Identity data conflict: name or date of birth differs from the document or from OneID or MyID data, a PINFL fails its check, or a PINFL or document is already bound to another account (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>)</td>
+<td>Self (a neutral &quot;we need to check your details&quot;); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> queue)</td>
+<td>Actions that depend on the conflicting data wait (for example a level raise or a certificate); everything else continues</td>
+<td>Set by <code>system</code>; cleared by <code>platform_admin</code> after manual verification from documents (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+<td>Task in the identity review queue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+</tr>
+<tr>
+<td><code>merge_proposed</code> flag</td>
+<td>Review concluded that two accounts belong to one person</td>
+<td>Self (both accounts); Platform</td>
+<td>Both accounts stay <code>active</code> through the dispute window; at its end the duplicate becomes <code>account.merged</code> unless the holder disputes, which returns the case to review</td>
+<td>Set by <code>platform_admin</code>; executed by <code>system</code>; disputed by the holder</td>
+<td>Notify both accounts on all channels [personal, T] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>)</td>
+</tr>
+<tr>
+<td>Claim of an unclaimed record or a dependant profile</td>
+<td>An account at level 1 or above whose PINFL matches a centre&#39;s unclaimed record claims it with consent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>); a dependant claims the profile a proxy created for them (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592">DPR-09</a>, V1)</td>
+<td>Self; Centre (the importing or recording centre); Platform</td>
+<td>Ledger: the claimed history joins the account; after a dependant&#39;s claim the proxy keeps no access</td>
+<td>holder, <code>system</code></td>
+<td>Recognition recomputed (R-10)</td>
+</tr>
+</tbody></table>
+<h4>10.2.4 Invariants</h4>
+<ol>
+<li>Content never reaches a number the platform is not sure of: only public-class content goes to an account whose binding is <code>dormant</code>, and nothing goes to a number <code>marked_foreign</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>). Health-class content always waits behind sign-in or PIN (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>).</li>
+<li>A number with a binding in <code>verified</code>, <code>dormant</code> or <code>marked_foreign</code> cannot register a second account; the new holder of a reissued number waits for <code>detached</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>).</li>
+<li>Phone change, deletion, health results, pledging and contact reveal require a fresh code or PIN (step-up, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); a phone change always ends with the old binding <code>detached</code>.</li>
+<li>A linked chat is a delivery channel, not proof of the number: a Telegram phone that differs from the verified number replaces it only through a phone change (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>).</li>
+<li>A chat linked to one account moves to another only after that account proves its own number, and the first account is told by SMS.</li>
+<li>Phone and Telegram states and identity levels never change the <code>account</code> state; the only account transition that starts here is the merge of a confirmed duplicate. A detached number leaves the account usable through Telegram or recoverable through support.</li>
+<li>Identity level changes never cancel open commitments; they gate new actions only (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>).</li>
+<li>Every change in these dimensions is audited (R-2) and visible to support in the delivery log (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617">OPS-02</a>).</li>
+</ol>
+<h4>10.2.5 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dormancy (<code>phone_verification.dormancy_months</code>)</td>
+<td>6 months without activity (proposed)</td>
+<td><code>verified → dormant</code></td>
+</tr>
+<tr>
+<td>Challenge failures (<code>phone_verification.max_challenge_failures</code>)</td>
+<td>3 failed knowledge checks (proposed)</td>
+<td><code>dormant → marked_foreign</code></td>
+</tr>
+<tr>
+<td>Foreign-number grace (<code>phone_verification.detach_grace_days</code>)</td>
+<td>30 days (proposed)</td>
+<td><code>marked_foreign → detached</code></td>
+</tr>
+<tr>
+<td>Telegram confirmation (<code>telegram_link.confirm_window_minutes</code>)</td>
+<td>30 minutes (proposed)</td>
+<td><code>pending_confirmation → not_linked</code></td>
+</tr>
+<tr>
+<td>Broken-link clean-up (<code>telegram_link.broken_clear_days</code>)</td>
+<td>30 days (proposed)</td>
+<td><code>broken → not_linked</code></td>
+</tr>
+</tbody></table>
+<h3>10.3 Staff role assignment (<code>role_assignment</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>)</h3>
+<p>A role assignment grants one role of the permission matrix (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281">ACC-07</a>) to one account within one scope: a centre (optionally some of its sites), a region, an organisation or the platform. It covers every role that another person grants: centre roles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>), the regional coordinator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>, V1), hospital department users (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194">HOS-02</a>, V1), organisation leads invited by an existing lead and event volunteers with roster access (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335">ACC-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a>, V1) and platform roles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>). Donor and requester capabilities come with the account and are not assignments; a team champion is whoever creates the team (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>). Designations such as on-call moderator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>) and physician in charge (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>) are attributes of an active assignment, not roles. Grants come from the roles that the role catalogue and the permission matrix name (00-glossary-and-roles.md §4.3; §4.6, M38 and M49): centre admins for roles in their own centre and for hospital department users of the departments their centre serves (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194">HOS-02</a>); platform admins for the regional coordinator, the first admin of each centre, hospital department users of hospitals without a serving centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194">HOS-02</a>) and the platform roles other than <code>platform_admin</code>, <code>compliance_officer</code> and <code>super_admin</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>); super administrators for <code>platform_admin</code>, <code>compliance_officer</code> and further super administrators (two existing ones, proposed) and for break-glass access; and organisation leads or centre coordinators for event volunteers with roster access (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a>). Happy path: <code>invited → active → revoked</code> (or <code>expired</code>). MVP; quarterly recertification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>) V1.</p>
+<h4>10.3.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invited / <code>invited</code></td>
+<td>An admin invited a phone number to a role and scope (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>). The invitee accepts by signing in or registering with that number, enrolling a second factor (always for staff, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>) and accepting the role&#39;s current undertaking version (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>).</td>
+<td>Self (once the invitee opens the invitation); Centre (admins of the scope); Platform</td>
+<td>→ <code>active</code>: every acceptance step done. → <code>expired</code>: not accepted within the validity. → <code>cancelled</code>: the admin withdraws the invitation or the invitee declines.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>super_admin</code>, <code>org_lead</code> or <code>centre_coordinator</code> (event volunteers), invitee, <code>system</code></td>
+<td>Notify invitee with role, scope, inviter and link [personal, T]; the invitation works only for the invited number</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>The role is in force within its scope, with an optional end date: the holder acts in the portal and the staff bot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>) as the permission matrix allows, capped by the facility-type capability policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>).</td>
+<td>Self; Centre (admins of the scope, staff lists); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>)</td>
+<td>→ <code>blocked</code>: a precondition lapses. → <code>suspended</code>: an admin suspends it. → <code>expired</code>: the end date is reached, or no sign-in for the dormancy period. → <code>revoked</code>: deactivated.</td>
+<td><code>system</code>, <code>centre_admin</code>, <code>platform_admin</code>, <code>super_admin</code> (on their own decision or at the request of <code>compliance_officer</code> after an access review, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>)</td>
+<td>Onboarding checklist Task for the role (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>); designations (on-call rota, physician in charge) can be set; Notify holder [personal, T]</td>
+</tr>
+<tr>
+<td>Blocked / <code>blocked</code></td>
+<td>Access through this assignment is blocked until a precondition is restored: a new undertaking version is in effect and not yet accepted (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>), the second factor was reset or never enrolled, the quarterly recertification is overdue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, V1), or the account is <code>suspended</code>, <code>banned</code> or <code>pending_deletion</code>. Also the start state of a direct grant to an existing account until its undertaking is accepted.</td>
+<td>Self (what to do); Centre; Platform</td>
+<td>→ <code>active</code>: the precondition is restored. → <code>suspended</code>, <code>expired</code>, <code>revoked</code>: as for <code>active</code>.</td>
+<td><code>system</code>, holder, <code>centre_admin</code>, <code>platform_admin</code></td>
+<td>Notify holder with the action needed [personal, T]; open work items of the holder (moderation items, outreach approvals, on-call slots) return to their queues, with a Task to the centre admin when an on-call slot is left empty (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>)</td>
+</tr>
+<tr>
+<td>Suspended / <code>suspended</code></td>
+<td>An admin suspended the assignment for a time, with a reason: an access anomaly under investigation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>), a staff matter, or the centre left its working state (section 9.1).</td>
+<td>Self (reason category); Centre; Platform</td>
+<td>→ <code>active</code> (or <code>blocked</code> if a precondition also lapsed): restored by the suspending authority. → <code>revoked</code>.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>super_admin</code> (also at the request of <code>compliance_officer</code>), <code>system</code> (centre state)</td>
+<td>Sessions in the scope end; work items returned as for <code>blocked</code>; Notify holder [personal, T]</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Ended by time: the end date passed, or the holder did not sign in for the dormancy period (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>).</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal); a new invitation or grant creates a new assignment.</td>
+<td><code>system</code></td>
+<td>As for <code>revoked</code>; Notify holder and the granting admin [personal, T]</td>
+</tr>
+<tr>
+<td>Revoked / <code>revoked</code></td>
+<td>Taken back: the holder left, the role changed (the new role is a new assignment), the undertaking was breached, a segregation-of-duties conflict arose, the centre was offboarded, or the account ended (<code>deleted</code>, <code>merged</code>, <code>deceased</code>).</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal).</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>super_admin</code> (also at the request of <code>compliance_officer</code>), <code>system</code></td>
+<td>Every session in the scope ends at once and the staff bot stops serving it (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>); work items returned and on-call slots freed with a Task; Notify holder [personal, T]</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>An invitation that never became active: withdrawn by the admin or declined by the invitee.</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal).</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>super_admin</code>, <code>org_lead</code>, <code>centre_coordinator</code>, invitee</td>
+<td>The invitation link stops working</td>
+</tr>
+</tbody></table>
+<p><strong>Assignment types.</strong> A direct grant to an existing staff account needs no invitation: it starts in <code>blocked</code> until the holder accepts that role&#39;s undertaking, or in <code>active</code> when the current version for the same role is already accepted. A break-glass assignment (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>) is a time-boxed platform elevation that only <code>super_admin</code> grants (00-glossary-and-roles.md §4.7, SG-10), created directly in <code>active</code> with a mandatory justification; it expires on its own and creates a review Task for the compliance officer.</p>
+<h4>10.3.2 Invariants</h4>
+<ol>
+<li>No access without acceptance: a role works only in <code>active</code>; the accepted undertaking version is recorded in the acceptance register (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>), and a new effective version blocks access until accepted.</li>
+<li>Every staff account has a second factor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); without one, every staff assignment of the account is <code>blocked</code>.</li>
+<li>One assignment, one role, one scope; a person may hold several assignments (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281">ACC-07</a>). No assignment exceeds the capability policy of its centre&#39;s facility type (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>).</li>
+<li>Nobody grants a role to themselves. Centre admins grant roles, including further centre admins, only within their own centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>); the regional coordinator, the first admin of a centre and the platform roles are granted as the introduction of this section says (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>; 00-glossary-and-roles.md §4.3).</li>
+<li>Grants that break the segregation-of-duties rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>) are refused, and the checks used in donation recording read active assignments at action time.</li>
+<li>Revocation, suspension and blocking take effect at once; actions already committed stand (R-4).</li>
+<li>A centre always keeps at least one active centre admin: revoking the last one needs a platform admin, and an on-call rota slot left empty creates a Task (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>).</li>
+<li>A physician&#39;s authority on the platform comes only from an active physician assignment at the site (R-11); assignments carry no other medical meaning.</li>
+<li>Every grant, change, block, suspension and revocation is audited (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a>) and listed for the quarterly recertification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, V1).</li>
+</ol>
+<h4>10.3.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invitation validity (<code>role_assignment.invitation_valid_days</code>)</td>
+<td>7 days (proposed)</td>
+<td><code>invited → expired</code></td>
+</tr>
+<tr>
+<td>End-date reminder (<code>role_assignment.end_reminder_days</code>)</td>
+<td>7 days before an optional end date</td>
+<td>Notify holder and granting admin</td>
+</tr>
+<tr>
+<td>Undertaking re-acceptance</td>
+<td>from the effective date of a new version (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786721">PRA-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>)</td>
+<td><code>active → blocked</code> until accepted</td>
+</tr>
+<tr>
+<td>Staff dormancy (<code>role_assignment.dormant_days</code>)</td>
+<td>90 days without sign-in (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>)</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Recertification (<code>role_assignment.recertification_days</code>)</td>
+<td>each quarter, with 14 days to confirm (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, V1)</td>
+<td>Unconfirmed assignments → <code>blocked</code></td>
+</tr>
+<tr>
+<td>Break-glass (<code>role_assignment.break_glass_hours</code>, <code>role_assignment.break_glass_review_working_days</code>)</td>
+<td>4 hours (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>)</td>
+<td>→ <code>expired</code>; review Task due within 2 working days</td>
+</tr>
+</tbody></table>

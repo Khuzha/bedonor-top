@@ -1,0 +1,79 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §4.7]).</em></p>
+<h2>4. Part C — Roles and permissions</h2>
+<p>This part is the role model that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> turns into a PRD and that every portal enforces. Role keys, the identity level each role needs and the permission matrix are written here once; PRDs cite them (<code>[00 role centre_moderator]</code>, <code>[00 §4.6 M29]</code>) and do not restate them. Role keys and splits marked (proposed) are not in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> as written and need its confirmation.</p>
+<h3>4.7 Segregation of duties and access safeguards</h3>
+<p>These rules hold for every role and every portal. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> enforces them; the PRD that owns the action describes the user-facing behaviour. Cite them as <code>[00 §4.7 SG-3]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Safeguard</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SG-1</td>
+<td>Medical decisions (accept, defer, refer, override a rule, reinstate) are recorded by <code>centre_physician</code> only; <code>centre_nurse</code>, the rules engine and the donor&#39;s self-assessment never decide.</td>
+<td>[02 R-11], <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996"><code>DNR-02</code></a></td>
+</tr>
+<tr>
+<td>SG-2</td>
+<td>No self-dealing: staff never check in, screen, record, correct, credit or verify their own donations, never moderate or credit a request they authored or in which they are the patient&#39;s relative, and never change their own role assignments (proposed).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td>SG-3</td>
+<td>Four eyes: a second approver who is not the author for reversals after the close-out (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>); two-person approval for national or above-threshold broadcasts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a>) and for disclosures (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721393"><code>PRA-04</code></a>); approval before rule-profile and catalogue changes take effect (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623314"><code>CFG-02</code></a>, maker and checker proposed); two super administrators to create a third (proposed).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721393"><code>PRA-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623314"><code>CFG-02</code></a></td>
+</tr>
+<tr>
+<td>SG-4</td>
+<td>A second factor for every centre, regional, hospital and platform role, and step-up confirmation for sensitive actions for everyone (results, deletion, phone change, pledging, contact reveal).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a></td>
+</tr>
+<tr>
+<td>SG-5</td>
+<td>No staff, hospital, organisation-roster or volunteer-roster access before the role&#39;s current undertaking is accepted; a new undertaking version blocks access until it is accepted again.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a></td>
+</tr>
+<tr>
+<td>SG-6</td>
+<td>Scope is checked at the moment of every action; assignments may expire; dormant staff accounts expire and staff lists are recertified each quarter from V1.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425"><code>PRA-06</code></a></td>
+</tr>
+<tr>
+<td>SG-7</td>
+<td>The capability policy and the kill switches override every role grant.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735"><code>CTR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>, [02 R-7]</td>
+</tr>
+<tr>
+<td>SG-8</td>
+<td>Minimum disclosure: registry searches show a purpose prompt and are logged, contact data is never exported, calls go through the in-app dialler or the bot relay, record views are rate-limited and unavoidable printouts are watermarked.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447"><code>PRV-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028"><code>OUT-02</code></a></td>
+</tr>
+<tr>
+<td>SG-9</td>
+<td>Acting on behalf (support, <code>platform_admin</code> under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553"><code>CTR-03</code></a>, <code>org_lead</code> bookings under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703"><code>DRV-04</code></a>) is always recorded as such with a reason; nobody records a consent, a medical decision or a new pledge on another person&#39;s account. Withdrawing a pledge or cancelling an appointment at the person&#39;s request is allowed ([02 §4.1], [02 §6.1]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705"><code>USR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289"><code>USR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553"><code>CTR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703"><code>DRV-04</code></a></td>
+</tr>
+<tr>
+<td>SG-10</td>
+<td>Break-glass access is granted only by <code>super_admin</code>, with a written justification and a time limit, and every session is reviewed in the next access review.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418"><code>USR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425"><code>PRA-06</code></a></td>
+</tr>
+<tr>
+<td>SG-11</td>
+<td><code>platform_analyst</code> works on aggregates with cell-size suppression only and never on record-level personal data.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436"><code>ANA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172"><code>GMA-03</code></a></td>
+</tr>
+<tr>
+<td>SG-12</td>
+<td>The logged emergency override of the contact budget is invoked by <code>platform_admin</code> for national scope or by <code>centre_admin</code> for the centre&#39;s own budget, and <code>super_admin</code> is notified (proposed).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a></td>
+</tr>
+<tr>
+<td>SG-13</td>
+<td>Every grant of access to personal data writes an audit entry with the actor&#39;s role and scope.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479"><code>PRV-03</code></a>, [02 R-2]</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>

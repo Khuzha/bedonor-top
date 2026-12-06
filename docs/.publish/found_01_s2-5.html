@@ -1,0 +1,1998 @@
+<p><em>Part of <strong>01 Domain rules (Uzbekistan default rule profile)</strong>. Section numbers are those of the full document 01-domain-rules.md; cite them as before (for example [01 §2]).</em></p>
+<h2>2. Donation types, volumes and session durations</h2>
+<h3>2.1 Donation-type catalogue</h3>
+<p>UZ-REG Art. 11 groups donors by type into whole-blood donors, plasma (immune, isoimmune) donors and blood-cell donors; Art. 21 makes the examining physician decide the donation type and volume. The catalogue below is what <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463">SHD-03</a> seeds. Slot lengths are planning defaults for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>, not clinical limits.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Type</th>
+<th>Volume per donation (UZ default)</th>
+<th>Needle or procedure time</th>
+<th>Slot default</th>
+<th>Prerequisites</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WB</td>
+<td>Whole blood (yaxlit qon; цельная кровь)</td>
+<td>450 mL standard; maximum 500 mL excluding anticoagulant plus at most 40 mL for laboratory samples</td>
+<td>10–15 min (UK 5–10 min)</td>
+<td>60 min</td>
+<td>§4 thresholds; weight and height or the physician&#39;s written conclusion (§4.2)</td>
+<td>UZ-LAW Art. 19, UZ-REG Arts. 43–45 (V); 450 mL and times UZ-PRAC (R); slot P</td>
+<td>RBTC (CNF-01, CNF-02)</td>
+</tr>
+<tr>
+<td>PL</td>
+<td>Plasma apheresis (plazmaferez; плазмаферез), including the immune-plasma programme</td>
+<td>Maximum 600 mL per procedure and 12 L per year</td>
+<td>About 30 min (UK 35–45, UA about 40)</td>
+<td>75 min; 90 min for a first plasma donation</td>
+<td>Initial checks and periodic clearances of §4.3; immune donors also an antibody titre (Art. 34)</td>
+<td>UZ-REG Arts. 30–34, 46–48 (V); times R; slot P</td>
+<td>RBTC (CNF-02, CNF-03)</td>
+</tr>
+<tr>
+<td>PLT</td>
+<td>Platelet apheresis (trombotsitoferez; тромбоцитаферез)</td>
+<td>Device-determined dose; donor platelet count at the end of the procedure at least 100×10⁹/L</td>
+<td>About 90 min (UK up to 90 min; US 2.5–3 h visit)</td>
+<td>120 min</td>
+<td>Coagulation time at the first cytapheresis, ECG every 12 months, no aspirin for 3 days (§4.3)</td>
+<td>UZ-REG Arts. 35–37 (V); end count RU-1166n App. 5 (R); slot P</td>
+<td>RBTC (CNF-02, CNF-03)</td>
+</tr>
+<tr>
+<td>RC1</td>
+<td>Red cells, one unit by apheresis (eritrotsitaferez)</td>
+<td>Maximum 200 mL excluding anticoagulant</td>
+<td>Not published</td>
+<td>60 min</td>
+<td>As whole blood plus cytapheresis checks</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03, CNF-04)</td>
+</tr>
+<tr>
+<td>RC2</td>
+<td>Double red cells by apheresis</td>
+<td>Maximum 400 mL excluding anticoagulant</td>
+<td>About 1.5 h visit (US)</td>
+<td>90 min</td>
+<td>Men only, at least 20 years, 70 kg and Hb 140 g/L (§4.2)</td>
+<td>RU-1166n Apps. 2, 5 (R); US (R)</td>
+<td>RBTC (CNF-04, CNF-23)</td>
+</tr>
+<tr>
+<td>GRN</td>
+<td>Granulocyte apheresis</td>
+<td>Yield at least 10×10⁹ cells; transfused within 24 h</td>
+<td>1–2 h (UA)</td>
+<td>120 min</td>
+<td>Donor stimulation before collection where the centre practises it (UA)</td>
+<td>RU-1166n App. 5 (R); UA (R)</td>
+<td>RBTC (CNF-03, CNF-04)</td>
+</tr>
+<tr>
+<td>MCA</td>
+<td>Multicomponent apheresis (two or more components in one procedure)</td>
+<td>Total at most 750 mL excluding anticoagulant, of which at most 400 mL red cells and 700 mL plasma</td>
+<td>Not published</td>
+<td>120 min</td>
+<td>Each component&#39;s prerequisites</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td>AUT</td>
+<td>Autologous donation (autodonorlik)</td>
+<td>Per the hospital&#39;s surgical plan</td>
+<td>Not applicable</td>
+<td>Not bookable</td>
+<td>The donor&#39;s own planned surgery; regulated by a separate MoH procedure</td>
+<td>UZ-LAW Art. 8 (V); 2026 procedure (R)</td>
+<td>None for this document</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h3>2.2 Volume parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>donation_type.whole_blood.standard_volume_ml</code></td>
+<td>450</td>
+<td>UZ-PRAC (R); RU-1166n 450 ± 50 mL</td>
+<td>RBTC (CNF-01)</td>
+</tr>
+<tr>
+<td><code>donation_type.whole_blood.max_volume_ml</code></td>
+<td>500, excluding anticoagulant</td>
+<td>UZ-LAW Art. 19; UZ-REG Art. 43 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>donation_type.whole_blood.max_sample_volume_ml</code></td>
+<td>40</td>
+<td>UZ-LAW Art. 19; UZ-REG Art. 43 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>donation_type.whole_blood.standard_volume_min_weight_kg</code></td>
+<td>50: below it the standard volume is not applied</td>
+<td>UZ-REG Art. 44 (V)</td>
+<td>MoH (CNF-06)</td>
+</tr>
+<tr>
+<td><code>donation_type.whole_blood.standard_volume_min_height_cm</code></td>
+<td>150: below it the standard volume is not applied</td>
+<td>UZ-REG Art. 44 (V)</td>
+<td>MoH (CNF-06)</td>
+</tr>
+<tr>
+<td><code>donation_type.plasma.max_volume_ml</code></td>
+<td>600</td>
+<td>UZ-REG Art. 46 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>donation_type.plasma.max_volume_ml_per_kg</code></td>
+<td>10; the lower of this and 600 mL applies</td>
+<td>RU-1166n App. 5 (R); P for Uzbekistan</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.red_cells_single.max_volume_ml</code></td>
+<td>200</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.red_cells_double.max_volume_ml</code></td>
+<td>400</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.multicomponent.max_total_volume_ml</code></td>
+<td>750</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.multicomponent.max_red_cells_ml</code></td>
+<td>400</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.multicomponent.max_plasma_ml</code></td>
+<td>700</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.platelets.end_of_procedure_min_platelets_x10e9_per_l</code></td>
+<td>100</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.granulocytes.min_yield_x10e9_cells</code></td>
+<td>10</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-03)</td>
+</tr>
+<tr>
+<td><code>donation_type.whole_blood.slot_minutes</code></td>
+<td>60</td>
+<td>P (UK and US about 1 h)</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.plasma.slot_minutes</code></td>
+<td>75</td>
+<td>P (UK just over 1 h, up to 90 min)</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.plasma.first_donation_slot_minutes</code></td>
+<td>90</td>
+<td>P</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.platelets.slot_minutes</code></td>
+<td>120</td>
+<td>P (UK about 2 h)</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.red_cells_single.slot_minutes</code></td>
+<td>60</td>
+<td>P</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.red_cells_double.slot_minutes</code></td>
+<td>90</td>
+<td>P (US 1.5 h)</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.granulocytes.slot_minutes</code></td>
+<td>120</td>
+<td>P (UA 1–2 h)</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+<tr>
+<td><code>donation_type.multicomponent.slot_minutes</code></td>
+<td>120</td>
+<td>P</td>
+<td>RBTC (CNF-02)</td>
+</tr>
+</tbody></table>
+<p>R-VOL-01: The examining physician sets the volume of each donation (UZ-REG Arts. 21, 43); the platform validates the recorded volume against these maxima (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641">DNR-04</a>) and never proposes a volume to the donor.
+R-VOL-02: The plasma volume recorded excludes anticoagulant; the annual plasma volume of §3.4 is the sum of recorded plasma volumes.</p>
+<h3>2.3 Donor categories and basis of donation</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Definition</th>
+<th>Source (status)</th>
+<th>How Bedonor records it</th>
+<th>Recognition effect (§12.4)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Free (beg&#39;araz)</td>
+<td>Donation without payment; the free meal or meal compensation and paid days off are statutory guarantees, not payment</td>
+<td>UZ-LAW Arts. 8, 17, 20; UZ-REG Arts. 2, 22 (V)</td>
+<td>Ledger basis = free (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>)</td>
+<td>Counts</td>
+</tr>
+<tr>
+<td>Paid (pullik, &quot;faol&quot; = active)</td>
+<td>Person who donates blood or components for a fee</td>
+<td>UZ-LAW Art. 8; UZ-REG Art. 1 (V)</td>
+<td>Ledger basis = paid; statutory paid-donor medical card at the centre (UZ-REG Art. 15)</td>
+<td>Excluded from Faxriy counters by law; excluded from leaderboards and tiers per OD-03</td>
+</tr>
+<tr>
+<td>Immune and isoimmune plasma donor</td>
+<td>Plasma donor immunised with Rh antigens (men 18–50; women sensitised by pregnancy or in menopause) or staphylococcal toxoid (men 20–50 only; women prohibited)</td>
+<td>UZ-REG Arts. 11, 34, 38, 39 (V)</td>
+<td>Programme flag on plasma donations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197124">DEF-10</a>); pay indexed to the minimum wage (UZ-PP348 item 4(д))</td>
+<td>Normally paid, so excluded from Faxriy counters; a donation recorded as free counts as a component</td>
+</tr>
+<tr>
+<td>Whole-blood, plasma and blood-cell donor</td>
+<td>Grouping by donation type</td>
+<td>UZ-REG Art. 11 (V)</td>
+<td>Donation type on each ledger record</td>
+<td>Type decides which Faxriy counter applies</td>
+</tr>
+<tr>
+<td>Autologous donor</td>
+<td>Gives blood for his or her own later use</td>
+<td>UZ-LAW Art. 8 (V)</td>
+<td>Donation type = autologous</td>
+<td>Never counts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463">SHD-03</a>)</td>
+</tr>
+<tr>
+<td>Replacement (relative) donor</td>
+<td>Not a category in the current UZ-REG text; in practice a person donating for a named patient</td>
+<td>Practice (R)</td>
+<td>Link from the ledger record to a replacement case (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>), basis normally free</td>
+<td>Counts as free (OD-02 default)</td>
+</tr>
+<tr>
+<td>Reserve donor</td>
+<td>Mentioned in research; not in the current UZ-REG text</td>
+<td>(R)</td>
+<td>Optional practice tag only</td>
+<td>None until MoH confirms (CNF-05)</td>
+</tr>
+</tbody></table>
+<p>R-CAT-01: Every ledger record carries exactly one basis (free or paid) and one donation type; replacement is a link, not a basis.
+R-CAT-02: Meal compensation never turns a free donation into a paid one.</p>
+<h2>3. Minimum intervals and annual limits</h2>
+<h3>3.1 Calculation rules</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Definition</th>
+<th>Source (status)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R-INT-01 Next eligible date</td>
+<td>For each donation type T, the next eligible date is the latest of: every prior donation&#39;s date plus the interval from its type to T (§3.3); the date the annual caps of §3.4 allow; the end of a plasma break; the end of every active deferral (§5, §6); the expiry of a required clearance (§4.3).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>; UZ-REG Arts. 36–37, 45–48 (V)</td>
+</tr>
+<tr>
+<td>R-INT-02 Start of the interval</td>
+<td>Intervals run from the collection date of the previous donation, using R-DATE-02..05.</td>
+<td>RU-1166n App. 7 (R)</td>
+</tr>
+<tr>
+<td>R-INT-03 Multicomponent procedures</td>
+<td>When one apheresis procedure collects two or more components, the interval after it is the longest interval of any component collected.</td>
+<td>RU-1166n App. 7 note (R); P for Uzbekistan; confirm RBTC (CNF-11)</td>
+</tr>
+<tr>
+<td>R-INT-04 Under-collection</td>
+<td>A donation the centre records as under-collected or interrupted after venepuncture counts as a donation of that type for intervals and caps.</td>
+<td>P; confirm RBTC (CNF-12)</td>
+</tr>
+<tr>
+<td>R-INT-05 Samples only</td>
+<td>A visit with samples only, or a deferral at screening, starts no interval.</td>
+<td>P (NHSBT outcome codes)</td>
+</tr>
+<tr>
+<td>R-INT-06 Autologous</td>
+<td>An autologous whole-blood donation starts the whole-blood interval unless the physician records another date.</td>
+<td>P; confirm RBTC (CNF-13)</td>
+</tr>
+<tr>
+<td>R-INT-07 Self-reported donations</td>
+<td>Unverified donations move donor-facing dates and matching later (L4) and never block a centre.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a></td>
+</tr>
+<tr>
+<td>R-INT-08 Sex</td>
+<td>The interval and cap for the donor&#39;s sex on the verified identity record apply; while sex is unverified, donor-facing dates use the stricter (female) values.</td>
+<td>P</td>
+</tr>
+<tr>
+<td>R-INT-09 Plasma break</td>
+<td>After every 10 plasmapheresis procedures the donor takes a one-month break before the next plasmapheresis; the counter resets after a gap of at least one month between plasmaphereses.</td>
+<td>Break: UZ-REG Art. 48 (V); counter reset P, confirm RBTC (CNF-14)</td>
+</tr>
+<tr>
+<td>R-INT-10 Remaining plasma volume</td>
+<td>A plasma donation is allowed only if the planned volume does not exceed the remaining annual volume of §3.4.</td>
+<td>UZ-REG Art. 46 (V)</td>
+</tr>
+<tr>
+<td>R-INT-11 Legal floor</td>
+<td>Defaults may be stricter than the legal floor; centres may tighten; nobody may go below the floor shown in §3.3.</td>
+<td>R-OVR-01</td>
+</tr>
+</tbody></table>
+<h3>3.2 Interval matrix (summary, Uzbekistan defaults)</h3>
+<p>Read the row as the previous donation and the column as the next one. &quot;mo&quot; = calendar months (R-DATE-03), &quot;d&quot; = days. Status in brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Previous ↓ / Next →</th>
+<th>Whole blood</th>
+<th>Plasma</th>
+<th>Platelets</th>
+<th>Red cells, 1 unit</th>
+<th>Red cells, 2 units</th>
+<th>Granulocytes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Whole blood</td>
+<td>men 2 mo; women 3 mo (V)</td>
+<td>1 mo (V)</td>
+<td>1 mo (V)</td>
+<td>men 2 mo; women 3 mo (P)</td>
+<td>90 d (R)</td>
+<td>1 mo (V)</td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td>1 mo (V, reading to confirm)</td>
+<td>14 d; legal floor 7 d (V)</td>
+<td>1 mo (V, reading to confirm)</td>
+<td>1 mo (V, reading to confirm)</td>
+<td>1 mo (V, reading to confirm)</td>
+<td>1 mo (V, reading to confirm)</td>
+</tr>
+<tr>
+<td>Platelets</td>
+<td>1 mo (V)</td>
+<td>1 mo (V)</td>
+<td>14 d (V)</td>
+<td>14 d (R)</td>
+<td>14 d (R)</td>
+<td>14 d (R)</td>
+</tr>
+<tr>
+<td>Red cells, 1 unit</td>
+<td>men 2 mo; women 3 mo (P)</td>
+<td>1 mo (V)</td>
+<td>30 d (R)</td>
+<td>men 2 mo; women 3 mo (P)</td>
+<td>90 d (R)</td>
+<td>30 d (R)</td>
+</tr>
+<tr>
+<td>Red cells, 2 units</td>
+<td>120 d (R)</td>
+<td>60 d (R)</td>
+<td>60 d (R)</td>
+<td>90 d (R)</td>
+<td>120 d (R)</td>
+<td>60 d (R)</td>
+</tr>
+<tr>
+<td>Granulocytes</td>
+<td>1 mo (V)</td>
+<td>1 mo (V)</td>
+<td>30 d (R)</td>
+<td>30 d (R)</td>
+<td>30 d (R)</td>
+<td>60 d (R)</td>
+</tr>
+</tbody></table>
+<p>How the Uzbek articles were applied: Art. 45 sets whole blood to whole blood; Art. 36 sets platelets to platelets; Art. 37 sets one month &quot;between a whole-blood donation and a cytapheresis procedure&quot;, read in both directions for platelets, red-cell and granulocyte apheresis; Art. 47 sets 7–14 days between plasmaphereses; Art. 48 sets one month for plasmapheresis &quot;when different donation types are performed&quot;. Bedonor reads Art. 48 in both directions (plasma to any other type also one month), which is stricter than the Russian 14 days (CNF-07). Red-cell apheresis follows the whole-blood interval because Art. 45 justifies that interval by iron replacement; Art. 37&#39;s one month remains the legal floor (CNF-09). Cells marked R take the Russian value where Uzbek law is silent (CNF-10).</p>
+<h3>3.3 Interval parameters (every type pair)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Uzbek legal floor</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>interval.whole_blood_to_whole_blood.male_months</code></td>
+<td>2</td>
+<td>2 months</td>
+<td>UZ-REG Art. 45 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_whole_blood.female_months</code></td>
+<td>3</td>
+<td>3 months</td>
+<td>UZ-REG Art. 45 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_plasma_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_platelets_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 37 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_red_cells_single.male_months</code></td>
+<td>2</td>
+<td>1 month</td>
+<td>P (Art. 45 rationale; RU 60 d)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_red_cells_single.female_months</code></td>
+<td>3</td>
+<td>1 month</td>
+<td>P</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_red_cells_double_days</code></td>
+<td>90</td>
+<td>1 month</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.whole_blood_to_granulocytes_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 37 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_whole_blood_months</code></td>
+<td>1</td>
+<td>Not explicit</td>
+<td>UZ-REG Art. 48 read both ways (V; RU 14 d)</td>
+<td>RBTC + MoH (CNF-07)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_plasma_days</code></td>
+<td>14</td>
+<td>7 days</td>
+<td>UZ-REG Art. 47 range 7–14 days (V); default at the top of the range (P)</td>
+<td>RBTC (CNF-08)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_plasma.floor_days</code></td>
+<td>7</td>
+<td>7 days</td>
+<td>UZ-REG Art. 47 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_platelets_months</code></td>
+<td>1</td>
+<td>Not explicit</td>
+<td>UZ-REG Art. 48 read both ways (V; RU 14 d)</td>
+<td>RBTC + MoH (CNF-07)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_red_cells_single_months</code></td>
+<td>1</td>
+<td>Not explicit</td>
+<td>UZ-REG Art. 48 read both ways (V; RU 14 d)</td>
+<td>RBTC + MoH (CNF-07)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_red_cells_double_months</code></td>
+<td>1</td>
+<td>Not explicit</td>
+<td>UZ-REG Art. 48 read both ways (V; RU 14 d)</td>
+<td>RBTC + MoH (CNF-07)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_to_granulocytes_months</code></td>
+<td>1</td>
+<td>Not explicit</td>
+<td>UZ-REG Art. 48 read both ways (V; RU 14 d)</td>
+<td>RBTC + MoH (CNF-07)</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_whole_blood_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 37 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_plasma_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_platelets_days</code></td>
+<td>14</td>
+<td>14 days</td>
+<td>UZ-REG Art. 36 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_red_cells_single_days</code></td>
+<td>14</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_red_cells_double_days</code></td>
+<td>14</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.platelets_to_granulocytes_days</code></td>
+<td>14</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_whole_blood.male_months</code></td>
+<td>2</td>
+<td>1 month</td>
+<td>P (RU 60 d)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_whole_blood.female_months</code></td>
+<td>3</td>
+<td>1 month</td>
+<td>P</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_plasma_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_platelets_days</code></td>
+<td>30</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_red_cells_single.male_months</code></td>
+<td>2</td>
+<td>None</td>
+<td>P (RU 60 d)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_red_cells_single.female_months</code></td>
+<td>3</td>
+<td>None</td>
+<td>P</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_red_cells_double_days</code></td>
+<td>90</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_single_to_granulocytes_days</code></td>
+<td>30</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_whole_blood_days</code></td>
+<td>120</td>
+<td>1 month</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_plasma_days</code></td>
+<td>60</td>
+<td>1 month</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_platelets_days</code></td>
+<td>60</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_red_cells_single_days</code></td>
+<td>90</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_red_cells_double_days</code></td>
+<td>120</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-09)</td>
+</tr>
+<tr>
+<td><code>interval.red_cells_double_to_granulocytes_days</code></td>
+<td>60</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_whole_blood_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 37 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_plasma_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_platelets_days</code></td>
+<td>30</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_red_cells_single_days</code></td>
+<td>30</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_red_cells_double_days</code></td>
+<td>30</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.granulocytes_to_granulocytes_days</code></td>
+<td>60</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-10)</td>
+</tr>
+<tr>
+<td><code>interval.plasma_break.after_procedures_count</code></td>
+<td>10</td>
+<td>10</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.plasma_break_months</code></td>
+<td>1</td>
+<td>1 month</td>
+<td>UZ-REG Art. 48 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>interval.multicomponent_rule</code></td>
+<td>longest component interval</td>
+<td>None</td>
+<td>RU-1166n App. 7 (R)</td>
+<td>RBTC (CNF-11)</td>
+</tr>
+<tr>
+<td><code>interval.undercollected_counts_as_donation</code></td>
+<td>true</td>
+<td>None</td>
+<td>P</td>
+<td>RBTC (CNF-12)</td>
+</tr>
+<tr>
+<td><code>interval.autologous_counts_as</code></td>
+<td>whole_blood</td>
+<td>None</td>
+<td>P</td>
+<td>RBTC (CNF-13)</td>
+</tr>
+</tbody></table>
+<h3>3.4 Annual maximums and procedure counters</h3>
+<p>All counts use the rolling window of R-DATE-06 (<code>cap.counting_window</code> = rolling 365 days; P; CNF-14).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Men</th>
+<th>Women</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cap.whole_blood_per_year.male_count</code> / <code>cap.whole_blood_per_year.female_count</code></td>
+<td>5</td>
+<td>4</td>
+<td>UZ-REG Art. 45 (V); UZ-LAW Art. 19 caps blood donation at 5 a year, at most 500 mL plus 40 mL each (V)</td>
+<td>No; RBTC practice is 4 for both sexes (CNF-16)</td>
+</tr>
+<tr>
+<td><code>cap.plasma_procedures_per_year_count</code></td>
+<td>20</td>
+<td>20</td>
+<td>UZ-REG Art. 47 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>cap.plasma_volume_per_year_l</code></td>
+<td>12</td>
+<td>12</td>
+<td>UZ-REG Art. 46 (V)</td>
+<td>Whether anticoagulant and samples are excluded: RBTC (CNF-17)</td>
+</tr>
+<tr>
+<td><code>cap.platelets_per_year_count</code></td>
+<td>24</td>
+<td>24</td>
+<td>P from UK (24, or 26 plasma plus platelets) and US (24); Russia has no numeric cap</td>
+<td>RBTC (CNF-15)</td>
+</tr>
+<tr>
+<td><code>cap.red_cells_double_per_year_count</code></td>
+<td>2</td>
+<td>Not eligible</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-15)</td>
+</tr>
+<tr>
+<td><code>cap.granulocytes_per_year_count</code></td>
+<td>3</td>
+<td>3</td>
+<td>RU-1166n App. 5 (R)</td>
+<td>RBTC (CNF-15)</td>
+</tr>
+<tr>
+<td><code>cap.red_cell_equivalents</code></td>
+<td>whole blood 1; red cells single 1; red cells double 2, all counted toward the whole-blood cap</td>
+<td>Same</td>
+<td>P (US red-cell-loss practice)</td>
+<td>RBTC (CNF-15)</td>
+</tr>
+<tr>
+<td><code>cap.counting_window</code></td>
+<td>rolling_365_days</td>
+<td>Same</td>
+<td>P; RU counts whole blood over the year from the first donation and plasma volume per calendar year</td>
+<td>MoH + RBTC (CNF-14)</td>
+</tr>
+</tbody></table>
+<h3>3.5 Reference values from other jurisdictions</h3>
+<p>For the reference profiles of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a> and for explaining differences to staff. None of these is an Uzbek default.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Uzbekistan default</th>
+<th>Russia (RU-1166n)</th>
+<th>UK (JPAC, Red Book)</th>
+<th>US (FDA, Red Cross)</th>
+<th>EU, Ukraine</th>
+<th>Belarus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Whole blood → whole blood</td>
+<td>men 2 mo; women 3 mo</td>
+<td>60 d</td>
+<td>men 12 weeks; women 16 weeks</td>
+<td>56 d</td>
+<td>UA 60 d</td>
+<td>60 d; 90 d after every 5th</td>
+</tr>
+<tr>
+<td>Whole blood per year</td>
+<td>men 5; women 4</td>
+<td>men 5; women 4</td>
+<td>men 4; women 3</td>
+<td>up to 6</td>
+<td>UA 6</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>Plasma → plasma</td>
+<td>14 d (floor 7 d)</td>
+<td>14 d</td>
+<td>2 weeks</td>
+<td>28 d (AB Elite)</td>
+<td>UA 14 d</td>
+<td>14 d</td>
+</tr>
+<tr>
+<td>Plasma per year</td>
+<td>20 procedures; 12 L; break after 10</td>
+<td>16 L per calendar year</td>
+<td>26 plasma plus platelets</td>
+<td>13 (AB Elite)</td>
+<td>UA 26; 12 L</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>Platelets → platelets</td>
+<td>14 d</td>
+<td>14 d</td>
+<td>2 weeks</td>
+<td>7 d; 24 a year</td>
+<td>UA 14 d</td>
+<td>14 d</td>
+</tr>
+<tr>
+<td>Whole blood → apheresis</td>
+<td>1 mo</td>
+<td>30 d</td>
+<td>4 weeks</td>
+<td>Not stated</td>
+<td>Not stated</td>
+<td>30 d</td>
+</tr>
+<tr>
+<td>Apheresis → whole blood</td>
+<td>1 mo</td>
+<td>14 d</td>
+<td>4 weeks and 12 weeks since last whole blood</td>
+<td>Not stated</td>
+<td>Not stated</td>
+<td>30 d</td>
+</tr>
+<tr>
+<td>Double red cells</td>
+<td>120 d; 2 a year; men</td>
+<td>120 d; 2 a year; men only</td>
+<td>26 weeks</td>
+<td>112 d; 3 a year</td>
+<td>Not stated</td>
+<td>Not stated</td>
+</tr>
+</tbody></table>
+<p>Sources: RU-1166n Apps. 5 and 7 (V for Russia); all other columns from the medical-rules research report (R).</p>
+<h2>4. Eligibility thresholds</h2>
+<p>Levels L1–L4 are defined in §1.5. &quot;Reference&quot; gives other jurisdictions for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a> reference profiles only.</p>
+<h3>4.1 Age</h3>
+<table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Default</th>
+<th>Parameter</th>
+<th>Level</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Minimum age</td>
+<td>18 years</td>
+<td><code>eligibility.age.min_years</code> = 18</td>
+<td>L1</td>
+<td>UZ-LAW Art. 9; UZ-REG Art. 6 (V)</td>
+<td>No</td>
+<td>RU 18; UK 17; US 17 (16 with consent); EU 18</td>
+</tr>
+<tr>
+<td>Routine upper age</td>
+<td>Through age 60; from the 61st birthday physician approval is needed</td>
+<td><code>eligibility.age.routine_max_years</code> = 60</td>
+<td>L2</td>
+<td>No statutory upper limit (UZ-LAW, UZ-REG, V); 60 is RBTC practice (R)</td>
+<td>MoH + RBTC (CNF-18)</td>
+<td>RU none; US none; EU 65; BY 65</td>
+</tr>
+<tr>
+<td>Upper age with physician approval</td>
+<td>Through age 65; no donation from the 66th birthday</td>
+<td><code>eligibility.age.physician_approval_max_years</code> = 65</td>
+<td>L2</td>
+<td>nchpl.uz guidance (R)</td>
+<td>MoH + RBTC (CNF-18)</td>
+<td>EU above 65 with annual approval; UK returning donors to the 72nd birthday</td>
+</tr>
+<tr>
+<td>Validity of the physician&#39;s age approval</td>
+<td>12 months</td>
+<td><code>eligibility.age.physician_approval_validity_months</code> = 12</td>
+<td>L2</td>
+<td>P (EU annual approval)</td>
+<td>MoH + RBTC (CNF-18)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>First-time donor upper age</td>
+<td>Through age 60; first-time donors aged 61 or more only with physician approval and only at fixed sites</td>
+<td><code>eligibility.age.first_time_max_years</code> = 60; <code>eligibility.age.first_time_over_max_fixed_site_only</code> = true</td>
+<td>L2</td>
+<td>P (EU physician discretion above 60; Israel fixed sites; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622994">RUL-04</a>)</td>
+<td>RBTC (CNF-19)</td>
+<td>UK first donation before the 66th birthday</td>
+</tr>
+<tr>
+<td>Lapsed donor treated as first-time</td>
+<td>No donation recorded for 24 months</td>
+<td><code>eligibility.lapsed_after_months</code> = 24</td>
+<td>L4 for questionnaire choice</td>
+<td>P (NHSBT &quot;new or inactive 2+ years&quot;)</td>
+<td>RBTC (CNF-19)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rh-antigen immunisation (immune plasma)</td>
+<td>Men 18–50; women only if sensitised by pregnancy or in menopause</td>
+<td><code>eligibility.immune.rh_male_min_years</code> = 18; <code>eligibility.immune.rh_male_max_years</code> = 50</td>
+<td>L1</td>
+<td>UZ-REG Art. 38 (V)</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Staphylococcal toxoid immunisation</td>
+<td>Men 20–50; women prohibited</td>
+<td><code>eligibility.immune.staph_male_min_years</code> = 20; <code>eligibility.immune.staph_male_max_years</code> = 50</td>
+<td>L1</td>
+<td>UZ-REG Art. 39 (V)</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Double red cells</td>
+<td>At least 20 years</td>
+<td><code>eligibility.red_cells_double.min_age_years</code> = 20</td>
+<td>L1</td>
+<td>RU-1166n App. 2 (R)</td>
+<td>RBTC (CNF-23)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>4.2 Body measurements and vital signs</h3>
+<table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Default</th>
+<th>Parameter</th>
+<th>Level</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weight</td>
+<td>At least 50 kg; a donor weighing 50 kg or less is admitted only on the physician&#39;s written conclusion, and the standard volume is not used below 50 kg</td>
+<td><code>eligibility.weight.min_kg</code> = 50</td>
+<td>L2</td>
+<td>UZ-REG Arts. 24, 44 (V)</td>
+<td>MoH (CNF-06): Art. 24 says &quot;50 kg or less&quot;, Art. 44 &quot;less than 50 kg&quot;; Bedonor applies Art. 24</td>
+<td>RU 50 kg and BMI 18.5–40; UK 50–158 kg; US 50 kg; BY 55 kg</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>At least 150 cm, with the same written-conclusion exception</td>
+<td><code>eligibility.height.min_cm</code> = 150</td>
+<td>L2</td>
+<td>UZ-REG Arts. 24, 44 (V)</td>
+<td>MoH (CNF-06): whether either condition alone triggers the exception; Bedonor treats either as triggering</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Haemoglobin</td>
+<td>Men at least 128 g/L; women at least 120 g/L</td>
+<td><code>eligibility.hb.male_min_g_per_l</code> = 128; <code>eligibility.hb.female_min_g_per_l</code> = 120</td>
+<td>L1</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>No</td>
+<td>RU 130/120; UK 135/125; US 130/125; EU 135/125</td>
+</tr>
+<tr>
+<td>Haematocrit (when measured)</td>
+<td>Men at least 40 %; women at least 38 %</td>
+<td><code>eligibility.hct.male_min_percent</code> = 40; <code>eligibility.hct.female_min_percent</code> = 38</td>
+<td>L1</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>No</td>
+<td>RU 0.40/0.38</td>
+</tr>
+<tr>
+<td>High haemoglobin</td>
+<td>No Uzbek upper limit; values above 180 g/L (men) or 165 g/L (women) prompt physician review</td>
+<td><code>eligibility.hb.review_above_male_g_per_l</code> = 180; <code>eligibility.hb.review_above_female_g_per_l</code> = 165</td>
+<td>L3 warning</td>
+<td>P from UK upper limits (R)</td>
+<td>RBTC (CNF-21)</td>
+<td>US maximum 200 g/L</td>
+</tr>
+<tr>
+<td>Borderline haemoglobin</td>
+<td>A capillary value up to 5 g/L below the threshold may be retested on a venous sample in the same visit; the venous value decides</td>
+<td><code>eligibility.hb.venous_retest_band_g_per_l</code> = 5</td>
+<td>L3</td>
+<td>P (NHSBT venous retest, R)</td>
+<td>RBTC (CNF-21)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Double red cells</td>
+<td>Men only, at least 70 kg, Hb at least 140 g/L</td>
+<td><code>eligibility.red_cells_double.male_only</code> = true; <code>eligibility.red_cells_double.min_weight_kg</code> = 70; <code>eligibility.red_cells_double.min_hb_g_per_l</code> = 140</td>
+<td>L1</td>
+<td>RU-1166n App. 2 (R); UK same Hb and weight (R)</td>
+<td>RBTC (CNF-23)</td>
+<td>US women 19–74 by height and weight chart</td>
+</tr>
+<tr>
+<td>Systolic blood pressure</td>
+<td>90–170 mmHg</td>
+<td><code>eligibility.bp.systolic_min_mmhg</code> = 90; <code>eligibility.bp.systolic_max_mmhg</code> = 170</td>
+<td>L1 for the visit</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>Re-measurement and override: RBTC (CNF-20)</td>
+<td>RU 90–149; US 90–180; UA 100–180</td>
+</tr>
+<tr>
+<td>Diastolic blood pressure</td>
+<td>60–90 mmHg</td>
+<td><code>eligibility.bp.diastolic_min_mmhg</code> = 60; <code>eligibility.bp.diastolic_max_mmhg</code> = 90</td>
+<td>L1 for the visit</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>RBTC (CNF-20)</td>
+<td>RU 60–89; US 50–100; UA 60–100</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>60–80 beats per minute, regular rhythm</td>
+<td><code>eligibility.pulse.min_bpm</code> = 60; <code>eligibility.pulse.max_bpm</code> = 80; <code>eligibility.pulse.regular_rhythm_required</code> = true</td>
+<td>L1 for the visit</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>RBTC (CNF-20)</td>
+<td>RU 55–95; US 50–100; UA 50–100</td>
+</tr>
+<tr>
+<td>Body temperature</td>
+<td>36.0–37.0 °C</td>
+<td><code>eligibility.temperature.min_c</code> = 36.0; <code>eligibility.temperature.max_c</code> = 37.0</td>
+<td>L1 for the visit</td>
+<td>UZ-REG Art. 23 (V)</td>
+<td>No</td>
+<td>RU up to 37.0; US up to 37.5</td>
+</tr>
+<tr>
+<td>Re-measurement of vital signs</td>
+<td>One repeat after 10 minutes of rest; the repeat decides</td>
+<td><code>eligibility.vitals.remeasure_after_rest_minutes</code> = 10</td>
+<td>L3</td>
+<td>P</td>
+<td>RBTC (CNF-20)</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>4.3 Apheresis laboratory thresholds and periodic clearances</h3>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Applies to</th>
+<th>Default</th>
+<th>Parameter</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial panel: total serum protein, platelet and reticulocyte counts, serum protein fractions</td>
+<td>Plasma</td>
+<td>Before the first plasmapheresis</td>
+<td><code>clearance.plasma.initial_panel_required</code> = true</td>
+<td>UZ-REG Art. 30 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Repeat panel: Hb or Hct, ESR, total protein, leukocytes</td>
+<td>Plasma</td>
+<td>At every repeat plasmapheresis</td>
+<td><code>clearance.plasma.repeat_panel_each_procedure</code> = true</td>
+<td>UZ-REG Art. 31 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Serum protein fractions</td>
+<td>Plasma</td>
+<td>After every 5 plasmaphereses</td>
+<td><code>clearance.plasma.protein_fractions_every_procedures_count</code> = 5</td>
+<td>UZ-REG Art. 32 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Clinical blood and urine analysis</td>
+<td>Plasma</td>
+<td>Every 12 months</td>
+<td><code>clearance.plasma.blood_urine_analysis_validity_months</code> = 12</td>
+<td>UZ-REG Art. 32 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Certificate of no link to hepatitis A, B or C from the territorial sanitary-epidemiological service</td>
+<td>Plasma</td>
+<td>Every 6 months</td>
+<td><code>clearance.plasma.hepatitis_certificate_validity_months</code> = 6</td>
+<td>UZ-REG Art. 33, as amended 06.05.2026 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Chest X-ray and ECG</td>
+<td>Plasma</td>
+<td>Every 12 months</td>
+<td><code>clearance.plasma.chest_xray_validity_months</code> = 12; <code>clearance.plasma.ecg_validity_months</code> = 12</td>
+<td>UZ-REG Art. 33 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Gynaecologist&#39;s certificate</td>
+<td>Plasma, women</td>
+<td>Every 12 months</td>
+<td><code>clearance.plasma.female_gynaecology_validity_months</code> = 12</td>
+<td>UZ-REG Art. 33 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Specific immune antibody titre</td>
+<td>Immune plasma</td>
+<td>Per programme</td>
+<td><code>clearance.immune.antibody_titre_required</code> = true</td>
+<td>UZ-REG Art. 34 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Coagulation time at the first cytapheresis; ECG</td>
+<td>Platelets, red-cell and granulocyte apheresis</td>
+<td>First cytapheresis; ECG every 12 months</td>
+<td><code>clearance.cell_donor.coagulation_time_at_first</code> = true; <code>clearance.cell_donor.ecg_validity_months</code> = 12</td>
+<td>UZ-REG Art. 35 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>No aspirin, aspirin-containing or platelet-function drugs</td>
+<td>Platelets</td>
+<td>3 days before donation</td>
+<td><code>eligibility.platelets.antiplatelet_free_days</code> = 3</td>
+<td>UZ-REG Art. 35 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Platelet count before plateletpheresis</td>
+<td>Platelets</td>
+<td>At least 180×10⁹/L</td>
+<td><code>eligibility.platelets.min_platelets_x10e9_per_l</code> = 180</td>
+<td>RU-1166n App. 6 (R); EU and UA 150</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>Total serum protein</td>
+<td>Plasma</td>
+<td>65–85 g/L</td>
+<td><code>eligibility.plasma.total_protein_min_g_per_l</code> = 65; <code>eligibility.plasma.total_protein_max_g_per_l</code> = 85</td>
+<td>RU-1166n App. 6 (R); UK at least 60</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>Leukocytes</td>
+<td>All apheresis</td>
+<td>4–9×10⁹/L</td>
+<td><code>eligibility.apheresis.wbc_min_x10e9_per_l</code> = 4; <code>eligibility.apheresis.wbc_max_x10e9_per_l</code> = 9</td>
+<td>RU-1166n App. 6 (R)</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>Red-cell count</td>
+<td>All apheresis</td>
+<td>Men at least 4.0, women at least 3.8 ×10¹²/L</td>
+<td><code>eligibility.apheresis.rbc_male_min_x10e12_per_l</code> = 4.0; <code>eligibility.apheresis.rbc_female_min_x10e12_per_l</code> = 3.8</td>
+<td>RU-1166n App. 6 (R)</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>Programme entry for platelets</td>
+<td>Platelets</td>
+<td>Prior whole-blood donation, vein assessment, HLA or HNA antibody screen for donors with past pregnancies</td>
+<td><code>clearance.platelets.entry_steps</code></td>
+<td>UK (R); P for Uzbekistan</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>ALT</td>
+<td>All donations</td>
+<td>Within the laboratory&#39;s reference range</td>
+<td><code>eligibility.alt.upper_limit</code> = laboratory reference range</td>
+<td>Test required by UZ-REG Art. 25 (V); limit and action P</td>
+<td>RBTC (CNF-24)</td>
+</tr>
+<tr>
+<td>Clearance reminder</td>
+<td>All programmes</td>
+<td>30 days before a clearance expires</td>
+<td><code>clearance.reminder_before_expiry_days</code> = 30</td>
+<td>P</td>
+<td>No</td>
+</tr>
+</tbody></table>
+<p>R-CLR-01: A missing or expired clearance hides that donation type in booking and is a hard stop for that type at the desk (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>, deferral TS-06); it never affects whole-blood eligibility.
+R-CLR-02: Validity runs from the date on the document or test.</p>
+<h3>4.4 Screening rules</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Definition</th>
+<th>Source (status)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R-SCR-01 Unified Donor Centre check</td>
+<td>Before the questionnaire, staff check the Unified Donor Centre information base; a person not yet in it is registered with an identification number. The questionnaire is given only if the base holds no contraindication. Until an integration exists, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a> records that the check was made.</td>
+<td>UZ-REG Arts. 13–14 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-02 Pre-donation tests</td>
+<td>Haemoglobin and blood group are determined before every donation.</td>
+<td>UZ-REG Art. 25(a) (V)</td>
+</tr>
+<tr>
+<td>R-SCR-03 Physician decides</td>
+<td>The examining physician decides suitability, donation type and volume and may refer the donor for further tests; no platform rule replaces this decision.</td>
+<td>UZ-REG Art. 21 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-04 Infection-screening validity</td>
+<td>Results of screening for transfusion-transmissible infections are valid for 7 days from sampling (<code>eligibility.tti_screening_validity_days</code> = 7).</td>
+<td>UZ-REG Art. 27 (V); operational use RBTC (CNF-25)</td>
+</tr>
+<tr>
+<td>R-SCR-05 Information duty</td>
+<td>Staff explain the procedure, apheresis methods, examination and why blood is tested, and warn that blood found to carry HIV, hepatitis B or C or other transfusion-transmissible markers is destroyed and the donor removed from donation.</td>
+<td>UZ-REG Arts. 8, 10 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-06 Disclosure duty</td>
+<td>The donor must report known past and current diseases.</td>
+<td>UZ-LAW Art. 18; UZ-REG Art. 8 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-07 Consent to testing</td>
+<td>Written consent to testing for viral hepatitis, brucellosis, syphilis, tuberculosis, malaria and HIV is taken; question Q-20.</td>
+<td>UZ-REG Art. 19 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-08 Heavy or harmful work</td>
+<td>A donor working in heavy or harmful conditions has at least 12 hours between the donation and return to work (<code>eligibility.heavy_work.min_rest_hours</code> = 12); see also §13.</td>
+<td>UZ-REG Art. 49 (V)</td>
+</tr>
+<tr>
+<td>R-SCR-09 Free examination</td>
+<td>The examination and health documents are free of charge.</td>
+<td>UZ-LAW Art. 9 (V)</td>
+</tr>
+</tbody></table>
+<h2>5. Temporary deferrals</h2>
+<h3>5.1 Duration semantics</h3>
+<table>
+<thead>
+<tr>
+<th>Duration type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed</td>
+<td>A duration counted from a start event</td>
+<td>Tattoo: 6 months from the procedure</td>
+</tr>
+<tr>
+<td>Until normalised</td>
+<td>Until the value is in range again, never earlier than a minimum</td>
+<td>Low haemoglobin: at least 30 days</td>
+</tr>
+<tr>
+<td>Until confirmed</td>
+<td>Until a repeat or confirmatory result is available</td>
+<td>Blood-group discrepancy</td>
+</tr>
+<tr>
+<td>Pending review</td>
+<td>Until the physician reviews the case</td>
+<td>Condition not on any list</td>
+</tr>
+<tr>
+<td>Event-based</td>
+<td>Until a named event happens</td>
+<td>Release from prison: after examination and pre-donation infection testing</td>
+</tr>
+<tr>
+<td>Indefinite</td>
+<td>No end date; reviewed case by case</td>
+<td>Chronic complications of rheumatic fever</td>
+</tr>
+<tr>
+<td>Permanent</td>
+<td>Lifetime (§6)</td>
+<td>HIV</td>
+</tr>
+</tbody></table>
+<p>Start events used below: procedure date, last contact, full (clinical and, where stated, laboratory) recovery, last dose of a medicine, delivery, end of breastfeeding, end of menstruation, completion of vaccination, return to Uzbekistan, last stay in a malaria focus, end of an attack.</p>
+<p>R-DEF-01: With several active deferrals the latest end date applies; a permanent deferral overrides all others.
+R-DEF-02: A deferral applies to every donation type unless its row names types.
+R-DEF-03: The physician may lengthen any deferral and may shorten one only where the act provides an exception (TD-09); P.
+R-DEF-04: For a condition on no list, the physician decides, consulting a specialist where necessary (UZ-REG Appendix 2 note, V); code TS-13.
+R-DEF-05: The donor self-check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>) uses the same codes at level L4.</p>
+<h3>5.2 Statutory temporary deferrals</h3>
+<p>Source for every row: UZ-REG Appendix 2 Section II, items 1–25, as amended 12.12.2022 (V). Class is the confidentiality class of §5.4 (P, CNF-33).</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Reason (item)</th>
+<th>Default duration and start</th>
+<th>Parameter</th>
+<th>Class</th>
+<th>Confirm</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TD-01a</td>
+<td>Endoscopy or biopsy (1)</td>
+<td>6 months from the procedure</td>
+<td><code>deferral.endoscopy_biopsy_months</code> = 6</td>
+<td>B</td>
+<td>No</td>
+<td>RU 120 d; UK flexible endoscope 4 months</td>
+</tr>
+<tr>
+<td>TD-01b</td>
+<td>Tattoo, piercing, needle puncture including acupuncture (1)</td>
+<td>6 months from the procedure</td>
+<td><code>deferral.tattoo_piercing_needle_months</code> = 6</td>
+<td>A</td>
+<td>Whether licensed acupuncture is included: RBTC (CNF-26)</td>
+<td>RU 120 d; UK 4 months; US 3 months if unregulated</td>
+</tr>
+<tr>
+<td>TD-01c</td>
+<td>Tooth extraction (1)</td>
+<td>6 months</td>
+<td><code>deferral.tooth_extraction_months</code> = 6</td>
+<td>A</td>
+<td>No</td>
+<td>UK 7 days</td>
+</tr>
+<tr>
+<td>TD-01d</td>
+<td>Abortion (1)</td>
+<td>6 months</td>
+<td><code>deferral.abortion_months</code> = 6</td>
+<td>B</td>
+<td>Miscarriage mapping: RBTC (CNF-28)</td>
+<td>RU 120 d; UK 6 months</td>
+</tr>
+<tr>
+<td>TD-01e</td>
+<td>Outpatient surgery (1)</td>
+<td>6 months</td>
+<td><code>deferral.outpatient_surgery_months</code> = 6</td>
+<td>B</td>
+<td>Inpatient surgery is not listed: RBTC (CNF-28)</td>
+<td>RU 120 d; UK major 4 months, minor 7 days</td>
+</tr>
+<tr>
+<td>TD-01f</td>
+<td>Tissue injury during vaccination (1, literal translation)</td>
+<td>6 months</td>
+<td><code>deferral.vaccination_tissue_injury_months</code> = 6</td>
+<td>A</td>
+<td>Meaning: RBTC (CNF-26)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-01g</td>
+<td>Administration of allogeneic stem cells (1)</td>
+<td>6 months</td>
+<td><code>deferral.allogeneic_stem_cells_months</code> = 6</td>
+<td>B</td>
+<td>MoH (CNF-27)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-01h</td>
+<td>Corneal transplant (1)</td>
+<td>6 months</td>
+<td><code>deferral.cornea_transplant_months</code> = 6</td>
+<td>B</td>
+<td>MoH (CNF-27)</td>
+<td>Permanent in the EU for prion risk (recalled, verify)</td>
+</tr>
+<tr>
+<td>TD-01i</td>
+<td>Dura mater transplant (1)</td>
+<td>6 months</td>
+<td><code>deferral.dura_mater_transplant_months</code> = 6</td>
+<td>B</td>
+<td>MoH (CNF-27)</td>
+<td>US permanent (R); EU permanent (recalled)</td>
+</tr>
+<tr>
+<td>TD-02</td>
+<td>Transfusion of blood components (2)</td>
+<td>6 months from the transfusion</td>
+<td><code>deferral.transfusion_months</code> = 6</td>
+<td>B</td>
+<td>No</td>
+<td>RU 120 d; UK permanent if since 1980; US 3 months</td>
+</tr>
+<tr>
+<td>TD-03</td>
+<td>Acute respiratory infection: tonsillitis, influenza, ARVI (3)</td>
+<td>1 month from recovery</td>
+<td><code>deferral.acute_respiratory_infection_months</code> = 1</td>
+<td>A</td>
+<td>No</td>
+<td>RU 30 d; UK 14 days</td>
+</tr>
+<tr>
+<td>TD-04a</td>
+<td>Antibiotics (4)</td>
+<td>14 days after the last dose</td>
+<td><code>deferral.antibiotics_days</code> = 14</td>
+<td>A</td>
+<td>No</td>
+<td>RU 14 d; UK 7 days</td>
+</tr>
+<tr>
+<td>TD-04b</td>
+<td>Analgesics, salicylates (4)</td>
+<td>72 hours after the last dose</td>
+<td><code>deferral.analgesics_salicylates_hours</code> = 72</td>
+<td>A</td>
+<td>No</td>
+<td>RU 3 d, also anticoagulants and antiplatelets</td>
+</tr>
+<tr>
+<td>TD-05</td>
+<td>Menstruation (5)</td>
+<td>5 days after it ends</td>
+<td><code>deferral.menstruation_days_after_end</code> = 5</td>
+<td>A</td>
+<td>No</td>
+<td>RU not listed; UK may donate</td>
+</tr>
+<tr>
+<td>TD-06a</td>
+<td>Pregnancy and delivery (6)</td>
+<td>During pregnancy and 12 months after delivery</td>
+<td><code>deferral.after_delivery_months</code> = 12</td>
+<td>B</td>
+<td>No</td>
+<td>RU 1 year; UK 6 months; US 6 weeks</td>
+</tr>
+<tr>
+<td>TD-06b</td>
+<td>Breastfeeding (6)</td>
+<td>3 months after breastfeeding ends, and not before TD-06a ends</td>
+<td><code>deferral.after_lactation_months</code> = 3</td>
+<td>B</td>
+<td>No</td>
+<td>RU 90 d</td>
+</tr>
+<tr>
+<td>TD-07</td>
+<td>Alcohol (7)</td>
+<td>48 hours</td>
+<td><code>deferral.alcohol_hours</code> = 48</td>
+<td>A</td>
+<td>No</td>
+<td>RU 48 h</td>
+</tr>
+<tr>
+<td>TD-08</td>
+<td>Acute rheumatic fever (8)</td>
+<td>2 years after the attack; chronic complications give PL-05</td>
+<td><code>deferral.acute_rheumatic_fever_years</code> = 2</td>
+<td>B</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-09</td>
+<td>Brucellosis (9)</td>
+<td>2 years after full recovery; the physician may accept the donor if the plasma goes to fractionation</td>
+<td><code>deferral.brucellosis_years</code> = 2; <code>deferral.brucellosis_fractionation_exception</code> = true</td>
+<td>B</td>
+<td>RBTC (CNF-34)</td>
+<td>RU permanent</td>
+</tr>
+<tr>
+<td>TD-10</td>
+<td>Contact with a person infected with HIV (10)</td>
+<td>12 months after the last contact</td>
+<td><code>deferral.hiv_contact_months</code> = 12</td>
+<td>C</td>
+<td>No</td>
+<td>RU 120 d; UK 3 months</td>
+</tr>
+<tr>
+<td>TD-11a</td>
+<td>Past malaria (11)</td>
+<td>3 years after full clinical and laboratory recovery</td>
+<td><code>deferral.malaria_history_years</code> = 3</td>
+<td>A</td>
+<td>No</td>
+<td>RU 3 years; UK 3 years plus test</td>
+</tr>
+<tr>
+<td>TD-11b</td>
+<td>Stay in a malaria-endemic area (11)</td>
+<td>6 months after the last stay in the focus; legal range 4–6 months</td>
+<td><code>deferral.malaria_area_months</code> = 6; <code>deferral.malaria_area.floor_months</code> = 4</td>
+<td>A</td>
+<td>Default and list of areas: RBTC (CNF-29)</td>
+<td>UK 4 months with test; US 3 months</td>
+</tr>
+<tr>
+<td>TD-12</td>
+<td>Contact with hepatitis B or C patients (12)</td>
+<td>6 months after the last contact</td>
+<td><code>deferral.hepatitis_bc_contact_months</code> = 6</td>
+<td>C</td>
+<td>No</td>
+<td>RU 120 d</td>
+</tr>
+<tr>
+<td>TD-13</td>
+<td>Contact with a hepatitis A patient (13)</td>
+<td>3 months after the last contact</td>
+<td><code>deferral.hepatitis_a_contact_months</code> = 3</td>
+<td>B</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-14</td>
+<td>Typhoid fever (14)</td>
+<td>12 months after full clinical and laboratory recovery, without marked functional disorders</td>
+<td><code>deferral.typhoid_months</code> = 12</td>
+<td>B</td>
+<td>No</td>
+<td>RU 1 year</td>
+</tr>
+<tr>
+<td>TD-15</td>
+<td>Live vaccines: BCG, yellow fever, rubella, measles, polio, mumps, cholera, typhoid, brucellosis, plague, tularaemia (15)</td>
+<td>1 month after vaccination</td>
+<td><code>deferral.live_vaccine_months</code> = 1</td>
+<td>A</td>
+<td>No</td>
+<td>RU 30 d; UK 4 weeks</td>
+</tr>
+<tr>
+<td>TD-16</td>
+<td>Killed vaccines: cholera, typhoid, hepatitis B, pertussis, paratyphoid, influenza (16)</td>
+<td>1 month</td>
+<td><code>deferral.killed_vaccine_months</code> = 1</td>
+<td>A</td>
+<td>No</td>
+<td>RU 10 d inactivated, 30 d recombinant</td>
+</tr>
+<tr>
+<td>TD-17</td>
+<td>Toxoids: diphtheria, tetanus (17)</td>
+<td>1 month</td>
+<td><code>deferral.toxoid_months</code> = 1</td>
+<td>A</td>
+<td>No</td>
+<td>RU 10 d</td>
+</tr>
+<tr>
+<td>TD-18</td>
+<td>Rabies vaccination (18)</td>
+<td>12 months</td>
+<td><code>deferral.rabies_vaccine_months</code> = 12</td>
+<td>A</td>
+<td>No</td>
+<td>RU 1 year; UK 12 months after exposure</td>
+</tr>
+<tr>
+<td>TD-19</td>
+<td>Mantoux (tuberculin) test (19)</td>
+<td>14 days</td>
+<td><code>deferral.mantoux_days</code> = 14</td>
+<td>A</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-20</td>
+<td>Infectious disease not on the permanent list (20)</td>
+<td>6 months after recovery</td>
+<td><code>deferral.other_infection_months</code> = 6</td>
+<td>B</td>
+<td>No</td>
+<td>RU 120 d</td>
+</tr>
+<tr>
+<td>TD-21</td>
+<td>Allergic disease in exacerbation (21)</td>
+<td>2 months after the attack subsides</td>
+<td><code>deferral.allergy_exacerbation_months</code> = 2</td>
+<td>A</td>
+<td>No</td>
+<td>RU 60 d</td>
+</tr>
+<tr>
+<td>TD-22</td>
+<td>Release from a penitentiary institution (22)</td>
+<td>Until medical examination and pre-donation infection testing are done</td>
+<td><code>deferral.prison_release_rule</code> = examination_and_pretest</td>
+<td>C</td>
+<td>Operational rule: RBTC (CNF-32)</td>
+<td>US 12 months after more than 72 h detention</td>
+</tr>
+<tr>
+<td>TD-23</td>
+<td>Stay abroad longer than 2 months (23)</td>
+<td>6 months from return</td>
+<td><code>deferral.stay_abroad_months</code> = 6; <code>deferral.stay_abroad.trigger_months</code> = 2</td>
+<td>A</td>
+<td>Continuous or cumulative stay: MoH (CNF-30)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TD-24</td>
+<td>COVID-19 vaccination (24)</td>
+<td>1 month after the course is complete</td>
+<td><code>deferral.covid_vaccine_months</code> = 1</td>
+<td>A</td>
+<td>No</td>
+<td>RU 30 d; UK none</td>
+</tr>
+<tr>
+<td>TD-25</td>
+<td>COVID-19 illness, uncomplicated (25)</td>
+<td>2 months after full recovery</td>
+<td><code>deferral.covid_illness_months</code> = 2</td>
+<td>B</td>
+<td>No</td>
+<td>UK 7 days; BY 1 month; UA 28 days</td>
+</tr>
+</tbody></table>
+<h3>5.3 Screening, laboratory and process deferrals</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Reason</th>
+<th>Default</th>
+<th>Parameter</th>
+<th>Applies to</th>
+<th>Class</th>
+<th>Source (status)</th>
+<th>Confirm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TS-01</td>
+<td>Haemoglobin or haematocrit below threshold</td>
+<td>Until normalised, at least 30 days, with a retest date</td>
+<td><code>deferral.low_hb_min_days</code> = 30</td>
+<td>All</td>
+<td>A</td>
+<td>RU-1166n App. 2 item 26 (R); UK at least 3 months</td>
+<td>RBTC (CNF-21)</td>
+</tr>
+<tr>
+<td>TS-02</td>
+<td>Blood pressure, pulse or temperature out of range after re-measurement</td>
+<td>The visit; may return the next day</td>
+<td><code>deferral.vitals_out_of_range_days</code> = 1</td>
+<td>All</td>
+<td>A</td>
+<td>P (RU &quot;until normalised&quot;)</td>
+<td>RBTC (CNF-20)</td>
+</tr>
+<tr>
+<td>TS-03</td>
+<td>Weight or height at or below the limit without the physician&#39;s written conclusion</td>
+<td>Until the conclusion is recorded</td>
+<td><code>deferral.low_weight_height_rule</code> = written_conclusion</td>
+<td>Whole blood at standard volume</td>
+<td>A</td>
+<td>UZ-REG Arts. 24, 44 (V)</td>
+<td>MoH (CNF-06)</td>
+</tr>
+<tr>
+<td>TS-04</td>
+<td>Age above the routine limit without valid physician approval</td>
+<td>Until approval is recorded</td>
+<td>—</td>
+<td>All</td>
+<td>A</td>
+<td>§4.1 (R, P)</td>
+<td>MoH + RBTC (CNF-18)</td>
+</tr>
+<tr>
+<td>TS-05</td>
+<td>Apheresis laboratory values out of range (§4.3)</td>
+<td>Until normalised, at least 30 days</td>
+<td><code>deferral.apheresis_labs_min_days</code> = 30</td>
+<td>Apheresis types</td>
+<td>A</td>
+<td>RU-1166n App. 2 item 26 (R)</td>
+<td>RBTC (CNF-22)</td>
+</tr>
+<tr>
+<td>TS-06</td>
+<td>Plasma-donor clearance missing or expired</td>
+<td>Until provided</td>
+<td>—</td>
+<td>Plasma</td>
+<td>A</td>
+<td>UZ-REG Arts. 32–33 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>TS-07</td>
+<td>Aspirin or platelet-function drugs in the last 3 days</td>
+<td>3 days after the last dose</td>
+<td><code>eligibility.platelets.antiplatelet_free_days</code> = 3</td>
+<td>Platelets</td>
+<td>A</td>
+<td>UZ-REG Art. 35 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>TS-08</td>
+<td>ALT above the laboratory limit</td>
+<td>Until normalised, retest after at least 30 days; units not released</td>
+<td><code>deferral.alt_min_days</code> = 30</td>
+<td>All</td>
+<td>B</td>
+<td>P (RU general rule for abnormal values)</td>
+<td>RBTC (CNF-24)</td>
+</tr>
+<tr>
+<td>TS-09</td>
+<td>Reactive infection screen awaiting confirmation</td>
+<td>Until confirmed</td>
+<td>—</td>
+<td>All</td>
+<td>C</td>
+<td>RU-1166n App. 4 ¶15–16 (R)</td>
+<td>RBTC (CNF-42)</td>
+</tr>
+<tr>
+<td>TS-10</td>
+<td>Indeterminate result after repeat testing</td>
+<td>120 days, then retest</td>
+<td><code>result.indeterminate_retest_after_days</code> = 120</td>
+<td>All</td>
+<td>C</td>
+<td>RU-1166n App. 4 ¶16–20 (R)</td>
+<td>RBTC (CNF-43)</td>
+</tr>
+<tr>
+<td>TS-11</td>
+<td>Blood group or phenotype differs from an earlier result</td>
+<td>Until confirmatory typing</td>
+<td>—</td>
+<td>All</td>
+<td>B</td>
+<td>RU-1166n App. 2 item 9 (R); <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a></td>
+<td>RBTC (CNF-45)</td>
+</tr>
+<tr>
+<td>TS-12</td>
+<td>Alloantibodies detected for the first time</td>
+<td>Retest after at least 180 days; units from that donation discarded</td>
+<td><code>result.alloantibody_retest_after_days</code> = 180</td>
+<td>All except plasma for fractionation</td>
+<td>B</td>
+<td>RU-1166n App. 4 ¶10 (R)</td>
+<td>RBTC (CNF-43)</td>
+</tr>
+<tr>
+<td>TS-13</td>
+<td>Pending physician review (questionnaire flag, unlisted condition)</td>
+<td>Until reviewed</td>
+<td>—</td>
+<td>All</td>
+<td>B</td>
+<td>UZ-REG Appendix 2 note (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>TS-14</td>
+<td>Post-donation information case open (illness reported within 14 days, look-back)</td>
+<td>Until the case is closed</td>
+<td>—</td>
+<td>All</td>
+<td>C</td>
+<td>P (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819505">DEF-07</a>)</td>
+<td>RBTC (CNF-65)</td>
+</tr>
+<tr>
+<td>TS-15</td>
+<td>Adverse-reaction follow-up</td>
+<td>Until physician review (§14.4)</td>
+<td>—</td>
+<td>All</td>
+<td>B</td>
+<td>P (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202">DNR-05</a>)</td>
+<td>RBTC (CNF-63)</td>
+</tr>
+<tr>
+<td>TS-16</td>
+<td>Self-deferral declared by the donor</td>
+<td>Advisory only; extends donor-facing dates (L4)</td>
+<td>—</td>
+<td>All</td>
+<td>A</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a> (P)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>TS-17</td>
+<td>Positive brucellosis serology</td>
+<td>Pending physician review; TD-09 if disease is confirmed</td>
+<td>—</td>
+<td>All</td>
+<td>B</td>
+<td>Test: UZ-REG Art. 25 (V); action P</td>
+<td>RBTC (CNF-34)</td>
+</tr>
+<tr>
+<td>TS-18</td>
+<td>Positive malaria test</td>
+<td>3 years after full recovery (as TD-11a)</td>
+<td>—</td>
+<td>All</td>
+<td>B</td>
+<td>UZ-REG Art. 25; Appendix 2 item 11 (V)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>TS-19</td>
+<td>Sexual-risk exposure: casual unprotected sex (Q-12), or treatment for a sexually transmitted infection other than syphilis (Q-16)</td>
+<td>6 months from the last contact or from recovery</td>
+<td><code>deferral.sexual_risk_months</code> = 6; <code>deferral.other_sti_months</code> = 6</td>
+<td>All</td>
+<td>C</td>
+<td>P (look-back of UZ-REG Appendix 1; TD-20 for other infections)</td>
+<td>MoH + RBTC (CNF-31)</td>
+</tr>
+<tr>
+<td>TS-20</td>
+<td>Shared needles, syringes or scarifiers (Q-17)</td>
+<td>6 months from the last use; physician review for possible drug use (PD-04)</td>
+<td><code>deferral.shared_needles_months</code> = 6</td>
+<td>All</td>
+<td>C</td>
+<td>P (as TD-01b)</td>
+<td>MoH + RBTC (CNF-31)</td>
+</tr>
+</tbody></table>
+<h3>5.4 Confidentiality classes</h3>
+<p>The class decides the notification policy of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a> and the template sensitivity of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>. Source: P built on UZ-REG Art. 9, UZ-HL Art. 45 and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>; confirm RBTC and legal (CNF-33).</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Notification policy</th>
+<th>Donor&#39;s in-app view (second factor)</th>
+<th>SMS or Telegram text</th>
+<th>Example codes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A Routine</td>
+<td>Automated notice allowed</td>
+<td>Reason in plain words and end date</td>
+<td>Neutral &quot;new message&quot; with a deep link (health class)</td>
+<td>TD-03, TD-04a, TD-05, TD-07, TD-15..19, TD-23, TS-01</td>
+</tr>
+<tr>
+<td>B Confidential</td>
+<td>Automated notice without the reason</td>
+<td>&quot;Deferred until DATE; your centre can explain&quot;</td>
+<td>Same neutral text</td>
+<td>TD-01d, TD-02, TD-06a, TD-08, TD-20, TS-08, TS-11</td>
+</tr>
+<tr>
+<td>C Restricted</td>
+<td>No automated notice; staff contact task only</td>
+<td>&quot;Please contact your centre&quot;, shown only after staff contact</td>
+<td>Nothing until staff decide</td>
+<td>TD-10, TD-12, TD-22, TS-09, TS-10, TS-14, TS-19, TS-20, every PD and PL code</td>
+</tr>
+</tbody></table>

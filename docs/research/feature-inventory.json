@@ -1,0 +1,3764 @@
+{
+  "file_path": "/Users/st/projects/bedonor/docs/research/00-feature-inventory.md",
+  "total_features": 226,
+  "portals": [
+    {
+      "code": "PLT",
+      "name": "Platform (cross-cutting)",
+      "areas": [
+        {
+          "code": "ACC",
+          "name": "Accounts, Identity and Access",
+          "description": "Phone-first accounts for every user type, Telegram linking, identity trust levels keyed on PINFL with optional OneID/MyID verification, account security.",
+          "features": [
+            {
+              "id": "ACC-01",
+              "name": "Phone-first registration and OTP login",
+              "summary": "Users register and sign in with a phone number verified by a one-time code sent through Telegram Gateway with SMS fallback and a missed-call.",
+              "priority": "MVP",
+              "depends_on": [],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch",
+                "matching-platforms",
+                "national-services"
+              ]
+            },
+            {
+              "id": "ACC-02",
+              "name": "Telegram account linking and login",
+              "summary": "Links a Telegram chat to the account through the Login Widget or the bot's share-contact flow so users can sign in from Telegram and receive bot.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "ACC-03",
+              "name": "Identity levels and PINFL binding",
+              "summary": "Defines trust levels: 0 = phone only, 1 = self-declared PINFL plus document.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "ACC-04",
+              "name": "OneID and MyID verified identity",
+              "summary": "A one-time OneID OAuth login or MyID face verification raises the account to level 2 and imports PINFL, passport data, full name, DOB and address.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "national-services"
+              ]
+            },
+            {
+              "id": "ACC-05",
+              "name": "Account security, recovery and dormant-number protection",
+              "summary": "Recovery by phone code, phone change with re-verification and a notice to the previous Telegram chat, device and session list with remote sign-out.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "national-services",
+                "nhs-give-blood",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ACC-06",
+              "name": "Account deletion, correction and consent withdrawal",
+              "summary": "Self-service deletion with a cooling-off period and a correction request route on web and in the bot, processed manually at launch and automated.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "uzbekistan-context",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "ACC-07",
+              "name": "Role model and permission matrix",
+              "summary": "Defines roles (donor, requester, organisation coordinator, event volunteer, centre registrar, screener/physician, lab, inventory manager, request).",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "matching-platforms",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "ACC-08",
+              "name": "Staff invitation, onboarding and undertakings",
+              "summary": "Centre and platform admins invite staff by phone; the invitee accepts with an existing or new account, signs the role's confidentiality.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-07",
+                "ACC-05",
+                "PRA-03"
+              ],
+              "research_refs": [
+                "center-operations",
+                "drives-and-organizations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ACC-09",
+              "name": "Organisation accounts and membership",
+              "summary": "Organisations (company, university, college, mahalla committee, NGO, Red Crescent branch, military unit, sports club) have a profile, verified status.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-07"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "drives-and-organizations",
+                "matching-platforms"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "SHD",
+          "name": "Shared Domain Objects and Reference Data",
+          "description": "The objects three or four portals act on, defined once so that portal PRDs reference a state machine instead of restating it: geography, maps, the medical.",
+          "features": [
+            {
+              "id": "SHD-01",
+              "name": "Administrative geography model",
+              "summary": "Karakalpakstan, the 12 viloyats and Tashkent city, then tuman/shahar, then mahalla, as hierarchical reference data with codes and names in four.",
+              "priority": "MVP",
+              "depends_on": [],
+              "research_refs": [
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SHD-02",
+              "name": "Maps, geocoding and distance search",
+              "summary": "Map rendering, geocoding of venues, radius presets of 5 to 25 km, nearest-venue queries and direction links, with one map provider chosen at MVP.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "nhs-give-blood",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "SHD-03",
+              "name": "Blood group, donation-type and product catalogue",
+              "summary": "Two linked catalogues: donation types the donor gives (whole blood, plasma, platelet, erythrocyte and granulocyte apheresis, autologous) with volume.",
+              "priority": "MVP",
+              "depends_on": [],
+              "research_refs": [
+                "medical-rules",
+                "donorsearch",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SHD-04",
+              "name": "Blood request lifecycle",
+              "summary": "The request state machine every portal reads: submitted, on moderation, approved/active, donors found, fulfilled, partially fulfilled, closed.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "SHD-05",
+              "name": "Verified donation ledger",
+              "summary": "The single ledger every mechanic, document and report reads.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-03",
+                "ACC-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SHD-06",
+              "name": "Replacement case",
+              "summary": "The patient-case object that links hospital, family, centre and donors: anonymised patient ID, hospital and department from the directory, component.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "SHD-05",
+                "HOS-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules",
+                "center-operations",
+                "donorsearch",
+                "national-services"
+              ]
+            },
+            {
+              "id": "SHD-07",
+              "name": "Event object and attribution codes",
+              "summary": "One 'Event' object replaces six overlapping group-donation constructs: types mobile session, drive at a centre, awareness or typing event, virtual.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-01",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "american-red-cross",
+                "national-services",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "SHD-08",
+              "name": "Contact budget and fatigue rule",
+              "summary": "The single per-donor contact budget shared by request alerts (RSP-05), outreach and appeals (OUT-01..04), the broadcast engine (NTF-05) and national.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "american-red-cross",
+                "nhs-give-blood",
+                "gamification"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "HOS",
+          "name": "Hospitals and Clinical Departments",
+          "description": "Hospitals are a fourth actor: they name the need, state the replacement quota, verify requests by phone and later hold accounts.",
+          "features": [
+            {
+              "id": "HOS-01",
+              "name": "Hospital and clinic directory with serving-centre routing",
+              "summary": "Admin-maintained reference catalogue of hospitals, specialised centres, clinics and their departments: names in four languages, region and district.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-01",
+                "CTR-01",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "HOS-02",
+              "name": "Hospital and department accounts and verification",
+              "summary": "Hospitals and their departments upgrade from directory entries to verified counterparties with accounts, department contacts and treating-physician.",
+              "priority": "V1",
+              "depends_on": [
+                "HOS-01",
+                "ACC-09",
+                "ACC-07"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "HOS-03",
+              "name": "Department-authored requests and templates",
+              "summary": "Verified departments post requests directly with lighter moderation or configurable auto-approval (open decision OD-07), weekly batch posting.",
+              "priority": "V1",
+              "depends_on": [
+                "HOS-02",
+                "REQ-01",
+                "MOD-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "HOS-04",
+              "name": "Department case view and centre liaison",
+              "summary": "Departments see their replacement cases, credited units and remaining quota, confirm that a patient case exists, receive fulfilment updates and agree.",
+              "priority": "V1",
+              "depends_on": [
+                "HOS-02",
+                "SHD-06",
+                "MOD-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "HOS-05",
+              "name": "Hospital ordering and inter-centre stock visibility",
+              "summary": "Hospitals place routine or emergency orders, centres see neighbouring centres' stock to redistribute and order statuses are tracked, scoped.",
+              "priority": "V2",
+              "depends_on": [
+                "STK-05",
+                "HOS-02",
+                "OPS-03"
+              ],
+              "research_refs": [
+                "center-operations",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "NTF",
+          "name": "Notifications and Messaging",
+          "description": "Telegram-first, SMS-fallback messaging with preferences, multilingual templates carrying a sensitivity class, one audience engine with sender-side governance.",
+          "features": [
+            {
+              "id": "NTF-01",
+              "name": "Notification core and delivery channels",
+              "summary": "Event-driven notification service with Telegram (primary), SMS (registered sender, approved templates), optional email and in-app delivery, each.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "american-red-cross",
+                "nhs-give-blood",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "NTF-02",
+              "name": "Preference centre and messaging consent",
+              "summary": "Per-purpose and per-channel preferences (reminders, request alerts, shortage appeals, results, recognition, news) with a language choice.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-01",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "nhs-give-blood",
+                "national-services"
+              ]
+            },
+            {
+              "id": "NTF-03",
+              "name": "Template management, sensitivity classes and multilingual rendering",
+              "summary": "Templates in Uzbek Latin, Uzbek Cyrillic, Russian and English with variables, per-channel variants, versioning, preview and approval for SMS sender.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-01",
+                "LOC-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "gamification",
+                "uzbekistan-context",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "NTF-04",
+              "name": "In-app inbox and notification centre",
+              "summary": "A 90-day inbox on web and in the mini app with read state, grouping and deep links to the related appointment, request or badge, where users can.",
+              "priority": "V1",
+              "depends_on": [
+                "NTF-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "NTF-05",
+              "name": "Audience segmentation and broadcast engine",
+              "summary": "The only audience builder on the platform: segments from blood group/Rh, phenotype, region or district, eligibility date, last donation, donation.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-01",
+                "NTF-02",
+                "SHD-01",
+                "SHD-08"
+              ],
+              "research_refs": [
+                "center-operations",
+                "matching-platforms",
+                "nhs-give-blood",
+                "national-services"
+              ]
+            },
+            {
+              "id": "NTF-06",
+              "name": "Regional Telegram channel auto-publishing",
+              "summary": "The platform runs public regional and city Telegram channels and auto-posts approved anonymised requests, shortage banners, mobile-session schedules.",
+              "priority": "V1",
+              "depends_on": [
+                "NTF-05",
+                "SHD-04",
+                "BOT-01",
+                "CNT-02"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "NTF-07",
+              "name": "Voice (IVR) channel",
+              "summary": "Automated voice calls in the user's language for urgent appeals, appointment confirmation ('press 1'), eligible-again notices for donors who never.",
+              "priority": "V2",
+              "depends_on": [
+                "NTF-01",
+                "SHD-08"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "gamification"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LOC",
+          "name": "Localization and Multiscript Data",
+          "description": "Uzbek in both scripts and Russian for donors from launch, English for staff and admin portals, Karakalpak and donor-facing English later, plus tolerant.",
+          "features": [
+            {
+              "id": "LOC-01",
+              "name": "Multilingual interface and language switching",
+              "summary": "Full UI in Uzbek Latin (2026 alphabet with legacy spellings accepted), Uzbek Cyrillic and Russian for donor and requester surfaces, and English.",
+              "priority": "MVP",
+              "depends_on": [],
+              "research_refs": [
+                "uzbekistan-context",
+                "national-services",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "LOC-02",
+              "name": "Transliteration, dual-script personal data and content script conversion",
+              "summary": "Stores names, addresses and organisation names in Latin and Cyrillic, auto-transliterates between them and searches or matches across scripts.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "LOC-03",
+              "name": "Multilingual content model",
+              "summary": "Translatable entities (centre notices, badge names, deferral copy, reason codes, articles, request templates, event descriptions, legal texts) carry.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-01"
+              ],
+              "research_refs": [
+                "national-services",
+                "gamification",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "LOC-04",
+              "name": "Karakalpak locale and donor-facing English",
+              "summary": "Adds Karakalpak (Latin and Cyrillic variants, co-official in Karakalpakstan with its own station in Nukus) and English for donor surfaces.",
+              "priority": "V1",
+              "depends_on": [
+                "LOC-01",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "PRV",
+          "name": "Privacy, Consent and Audit",
+          "description": "Health data is special-category data under the Personal Data Law (ZRU-547) and medical confidentiality follows Health Law Article 45.",
+          "features": [
+            {
+              "id": "PRV-01",
+              "name": "Consent management for personal and health data",
+              "summary": "Consent tiers aligned with identity levels: pre-visit processing is minimised to ordinary data.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01",
+                "PRA-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "PRV-02",
+              "name": "Medical confidentiality and data visibility rules",
+              "summary": "Codifies who may see what: deferral reasons and lab results only for the donor and the treating centre, diagnosis never required on requests, patient.",
+              "priority": "MVP",
+              "depends_on": [
+                "PRV-01",
+                "ACC-07"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "nhs-give-blood",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "PRV-03",
+              "name": "Audit trail",
+              "summary": "Immutable log of sensitive reads and writes (viewing a donor record, cross-centre deferral reads, approving or rejecting a request, confirming or).",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-07"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "PRV-04",
+              "name": "Data retention, anonymisation and legal-basis register",
+              "summary": "Retention schedule per entity (closed requests anonymised after a set period, deferral and consent records kept, requisition uploads deleted 30 days).",
+              "priority": "V1",
+              "depends_on": [
+                "PRV-01",
+                "PRV-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "nhs-give-blood",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "PRV-05",
+              "name": "Patient consent and representation rules for requests",
+              "summary": "When a request is posted for someone else, captures the requester's relationship and legal basis.",
+              "priority": "MVP",
+              "depends_on": [
+                "PRV-01",
+                "ACC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "center-operations"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "SAF",
+          "name": "Trust, Safety and Abuse Prevention",
+          "description": "Request marketplaces attract travel-money scams, fake requests, impersonation and donor harassment; these controls run across public, donor and centre surfaces.",
+          "features": [
+            {
+              "id": "SAF-01",
+              "name": "Anti-scam safeguards and contact masking",
+              "summary": "No user-to-user money and no in-product cash: reimbursement or 'transport money' wording in requests and messages is auto-held, scam warnings sit.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SAF-02",
+              "name": "Report and block",
+              "summary": "One-tap reporting of requests, donors, organisations, channels and messages with reason codes (CFG-07) and evidence, personal block lists that stop.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "SAF-03",
+              "name": "Rate limiting, bot protection and duplicate accounts",
+              "summary": "Throttles OTP requests, request creation and pledges per phone, PINFL and device; honeypots and light CAPTCHA on guest forms; detection of duplicate.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01",
+                "ACC-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "gamification"
+              ]
+            },
+            {
+              "id": "SAF-04",
+              "name": "Reliability scoring and sanction ladder",
+              "summary": "Tracks pledge no-shows, late cancellations and stale requests per user and defines the single sanction model used everywhere: graduated consequences.",
+              "priority": "V1",
+              "depends_on": [
+                "RSP-03",
+                "APT-02",
+                "USR-04"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "nhs-give-blood",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "SAF-05",
+              "name": "User-generated content auto-hold and review",
+              "summary": "Launch slice of content safety: automatic holds on request stories, donor instructions, team names, profile text and messages that contain phone.",
+              "priority": "MVP",
+              "depends_on": [
+                "SAF-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "PUB",
+          "name": "Public Pages and Search",
+          "description": "Everything a visitor sees without logging in (landing, knowledge base, centre pages, the anonymised request board), search, accessibility and the public.",
+          "features": [
+            {
+              "id": "PUB-01",
+              "name": "Public landing and information architecture",
+              "summary": "Home page showing current needs and open requests for the visitor's region, how the service works for donors and recipients, a replacement-donation.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-01",
+                "SHD-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "nhs-give-blood",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "PUB-02",
+              "name": "Eligibility and donation knowledge base",
+              "summary": "Deep-linkable A-Z articles in four languages: who can donate, the deferral table rendered in 'must not donate if / accept if' form from the rule.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-03",
+                "RUL-03"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "medical-rules",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "PUB-03",
+              "name": "Public centre and city pages",
+              "summary": "A public page per centre, site and (from V1) mobile session with hours, address and map, donation types, flags, notices, the per-group need indicator.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-02",
+                "STK-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "nhs-give-blood",
+                "national-services"
+              ]
+            },
+            {
+              "id": "PUB-04",
+              "name": "Public request board",
+              "summary": "Anonymised list of approved open requests by region, group and component with progress counters and share cards; visitors can read but must register.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "SAF-01",
+                "PRV-05"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "PUB-05",
+              "name": "Global search",
+              "summary": "Search across centres, hospitals, articles, events, badges and open requests with script-tolerant matching and language-aware ranking, available.",
+              "priority": "V1",
+              "depends_on": [
+                "PUB-02",
+                "PUB-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "PUB-06",
+              "name": "Accessibility and low-bandwidth mode",
+              "summary": "WCAG 2.1 AA conformance (contrast, keyboard, screen readers, 200% text), a published accessibility statement, a reduced-data mode for regional users.",
+              "priority": "V1",
+              "depends_on": [
+                "LOC-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "PUB-09",
+              "name": "Public statistics and feature voting",
+              "summary": "Public counters (donations, donors, requests fulfilled, lives), regional honour lists under the leaderboard privacy rules, minimum cell-size.",
+              "priority": "V2",
+              "depends_on": [
+                "ANA-01",
+                "GMA-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "PUB-10",
+              "name": "Document authenticity verification",
+              "summary": "Every platform-issued document (replacement-donation certificate, donation confirmation, blood-group certificate, employer certificate, regular-donor).",
+              "priority": "MVP",
+              "depends_on": [
+                "PRV-03",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "national-services",
+                "matching-platforms"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "RUL",
+          "name": "Eligibility Rules Engine",
+          "description": "Executable, versioned medical rules with Uzbekistan's Regulation 2556 as the seeded default profile.",
+          "features": [
+            {
+              "id": "RUL-01",
+              "name": "Jurisdiction rule profiles",
+              "summary": "The Uzbekistan profile seeded from versioned configuration with effective dates, where every rule carries its source.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-03"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "RUL-02",
+              "name": "Next-eligible-date calculator",
+              "summary": "Computes the next eligible date per donation type from an asymmetric previous-to-next interval matrix, sex-specific whole-blood intervals, annual.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-01"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "donorsearch",
+                "american-red-cross",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "RUL-03",
+              "name": "Deferral catalogue",
+              "summary": "Coded deferral reasons with durations (tattoo 6 months, ARVI 1 month, delivery 1 year, vaccines 1 month, stay abroad, and so on), the permanent list.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-01"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "nhs-give-blood",
+                "uzbekistan-context",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "RUL-04",
+              "name": "Screening thresholds, vitals and age rules",
+              "summary": "Haemoglobin, blood pressure, pulse, temperature, weight and height thresholds per sex and donation type.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-01"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "uzbekistan-context",
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "RUL-05",
+              "name": "Questionnaire definitions and answer mapping",
+              "summary": "Versioned questionnaire forms (first-time or lapsed versus regular 'since your last donation') with look-back windows, per-question codes that map.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-03"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "medical-rules",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "RUL-06",
+              "name": "Volume, apheresis and clearance rules",
+              "summary": "Maximum collection volume as a function of weight, height and sex (Uzbekistan up to 500 mL whole blood and 600 mL plasma, with reference formulas).",
+              "priority": "V1",
+              "depends_on": [
+                "RUL-04",
+                "SHD-03"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "uzbekistan-context",
+                "center-operations"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DON",
+      "name": "Donor and Recipient Portal",
+      "areas": [
+        {
+          "code": "DPR",
+          "name": "Donor Profile and Home",
+          "description": "The donor's identity, medical attributes with three confirmation levels, status-driven home screen, QR card, history, the confirmed blood-group reveal, health.",
+          "features": [
+            {
+              "id": "DPR-01",
+              "name": "Donor profile and medical attributes",
+              "summary": "Profile with names in both scripts, DOB, sex, region/district/mahalla, blood group and Rh at one of three confirmation levels.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-03",
+                "LOC-02",
+                "SHD-01",
+                "SHD-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "uzbekistan-context",
+                "nhs-give-blood",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DPR-02",
+              "name": "Status-driven home dashboard",
+              "summary": "The home screen adapts to the donor's state: never donated, eligible now, waiting period with a per-type countdown, deferred until a date, walk-in.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-01",
+                "RUL-02"
+              ],
+              "research_refs": [
+                "national-services",
+                "nhs-give-blood",
+                "american-red-cross",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "DPR-03",
+              "name": "Digital donor card with QR",
+              "summary": "Donor number and a QR encoding donor ID, verification level, blood group/Rh/Kell with its confirmation level and a signature so centres can read it.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-01",
+                "ACC-03"
+              ],
+              "research_refs": [
+                "national-services",
+                "american-red-cross",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "DPR-04",
+              "name": "Donation history and confirmation documents",
+              "summary": "Chronological list of ledger records with type, date, centre or session, category, free or paid flag, replacement-case tag, event code.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "DPR-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "national-services",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "DPR-05",
+              "name": "Confirmed blood group reveal and certificate",
+              "summary": "After the first centre typing the donor is told their group and Rh with a 'confirmed by centre' label.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-04",
+                "DNR-03",
+                "PUB-10"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "national-services",
+                "american-red-cross",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DPR-06",
+              "name": "Benefits and legal documents",
+              "summary": "After a confirmed donation the donor downloads the centre-signed employer certificate for the paid examination and donation days plus the extra rest.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-06",
+                "CFG-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DPR-07",
+              "name": "Health results and vitals trends",
+              "summary": "Shows per-visit vitals (Hb, blood pressure, pulse, temperature) as trends and the non-sensitive lab panel released by the centre, behind a second.",
+              "priority": "V1",
+              "depends_on": [
+                "DPR-04",
+                "DEF-02",
+                "ACC-05"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "national-services",
+                "nhs-give-blood",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DPR-08",
+              "name": "Public donor profile and visibility settings",
+              "summary": "Defines the public profile rendered by leaderboards, team pages, badge feeds and requesters' pledge lists: display name or alias, photo and frame.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-01",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DPR-09",
+              "name": "Proxy-managed family donor profiles",
+              "summary": "A verified account creates and manages dependant profiles (elderly parent, spouse or relative without a smartphone) keyed on the dependant's own.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-03",
+                "DPR-01",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "REQ",
+          "name": "Blood Requests (Recipient Side)",
+          "description": "Patients, relatives, hospitals and NGOs post requests for a person who needs blood with all the data a centre needs to approve them, manage them through.",
+          "features": [
+            {
+              "id": "REQ-01",
+              "name": "Blood request creation",
+              "summary": "Guided form for a patient or relative: patient reference (anonymised by default, named only with consent and identity level 1), age band, optional.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01",
+                "SHD-04",
+                "HOS-01",
+                "SAF-01",
+                "PRV-05",
+                "SAF-05"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "REQ-03",
+              "name": "Requester dashboard and request management",
+              "summary": "The requester sees pledges versus needed, masked pledge details with chosen dates, credited donations reported by the centre, moderation status.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "REQ-01",
+                "MOD-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "american-red-cross",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "REQ-04",
+              "name": "Public request page and sharing",
+              "summary": "Anonymised public card with progress, centre details and hours, a 'how replacement donation works' explainer, the regular-donor family entitlement.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "SAF-01",
+                "PRV-05",
+                "SAF-05"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "american-red-cross",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "REQ-05",
+              "name": "Replacement donation linkage and family invitations",
+              "summary": "A request is tied to a replacement case (SHD-06) so the family's recruited donors are recorded 'for patient X' and the family sees a credited counter.",
+              "priority": "MVP",
+              "depends_on": [
+                "REQ-01",
+                "SHD-06",
+                "MOD-02"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch",
+                "medical-rules",
+                "national-services"
+              ]
+            },
+            {
+              "id": "REQ-07",
+              "name": "Standing requests for chronic patients",
+              "summary": "Recurring needs (thalassemia, oncology) become a standing request with a schedule, a 'my patient' donor subscription, phenotype-matched donors.",
+              "priority": "V2",
+              "depends_on": [
+                "REQ-05",
+                "RSP-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "REQ-08",
+              "name": "Post-closure requester conversion journey",
+              "summary": "After a request closes, the requester and their invitees receive a timed journey: thank-you, invitation to register as donors, the regular-donor.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-04",
+                "REQ-05",
+                "GRW-02",
+                "GAM-07"
+              ],
+              "research_refs": [
+                "gamification",
+                "national-services",
+                "matching-platforms"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "RSP",
+          "name": "Donor Response to Requests",
+          "description": "How approved requests reach the right donors and how a pledge turns into a credited donation: matching with affinity and confirmation-aware group rules, alerts.",
+          "features": [
+            {
+              "id": "RSP-01",
+              "name": "Donor matching engine",
+              "summary": "Filter chain per approved request: the moderator-set accepted groups and components (any group for replacement requests), ABO/Rh compatibility.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-01",
+                "RUL-02",
+                "SHD-02",
+                "RSP-06",
+                "SHD-04"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch",
+                "medical-rules",
+                "gamification"
+              ]
+            },
+            {
+              "id": "RSP-02",
+              "name": "Needs feed for donors",
+              "summary": "A 'requests for your group near you' feed with urgency sorting, filters by component and centre, request detail, save for later and subscriptions.",
+              "priority": "MVP",
+              "depends_on": [
+                "RSP-01",
+                "PUB-04"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "RSP-03",
+              "name": "Pledge, acceptance and masked contact exchange",
+              "summary": "The donor pledges with a chosen date or slot, or with N planned visits for platelet and plasma needs, each credited separately.",
+              "priority": "MVP",
+              "depends_on": [
+                "RSP-01",
+                "SAF-01",
+                "NTF-01",
+                "RUL-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "RSP-04",
+              "name": "Pledge fulfilment and crediting",
+              "summary": "A pledge becomes an appointment, a walk-in intent or an expected arrival; centre check-in marks arrival and the recorded donation is credited.",
+              "priority": "MVP",
+              "depends_on": [
+                "RSP-03",
+                "MOD-03",
+                "DNR-04",
+                "SHD-06"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "nhs-give-blood",
+                "gamification"
+              ]
+            },
+            {
+              "id": "RSP-05",
+              "name": "Request alerts and fatigue controls",
+              "summary": "On approval, a targeted fan-out to matched donors through Telegram with SMS fallback, staged widening of the radius if no pledges arrive within a set.",
+              "priority": "MVP",
+              "depends_on": [
+                "RSP-01",
+                "NTF-05",
+                "SHD-08"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "american-red-cross",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "RSP-06",
+              "name": "Donor availability, locations and request preferences",
+              "summary": "Availability on or off, 'unavailable until' date, a home location plus a second study or work location and a temporary 'I am currently in <region>.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-01",
+                "NTF-02",
+                "SHD-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch",
+                "national-services"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "APT",
+          "name": "Appointments, Walk-in Intent and Preparation",
+          "description": "Finding a venue, telling the centre 'I am coming' in a walk-in country, booking a slot where a centre publishes them, reminders with one-tap confirmation.",
+          "features": [
+            {
+              "id": "APT-01",
+              "name": "Venue finder and venue pages",
+              "summary": "Search by region, city or current location with list and map, filters (open Saturday, evening hours, no local registration needed, component offered).",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-02",
+                "SHD-02",
+                "STK-02"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "donorsearch",
+                "national-services",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "APT-02",
+              "name": "Appointment booking",
+              "summary": "Choose venue, donation type, date and slot from real-time availability for centres that publish templates; types the donor is not yet eligible.",
+              "priority": "MVP",
+              "depends_on": [
+                "APT-01",
+                "SCH-01",
+                "RUL-02",
+                "DPR-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "national-services",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "APT-03",
+              "name": "Change, cancel and service-side cancellation",
+              "summary": "The donor reschedules or cancels within the centre's notice rules and the slot is released at once; when the centre cancels, the donor receives.",
+              "priority": "MVP",
+              "depends_on": [
+                "APT-02",
+                "SCH-04"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "APT-04",
+              "name": "Reminder journey and one-tap confirmation",
+              "summary": "Multi-touch reminders for bookings and walk-in intents (confirmation, three days before, 48 hours before with Confirm and Reschedule buttons, two).",
+              "priority": "MVP",
+              "depends_on": [
+                "APT-02",
+                "APT-07",
+                "NTF-03",
+                "BOT-02"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "national-services",
+                "gamification"
+              ]
+            },
+            {
+              "id": "APT-05",
+              "name": "Home questionnaire and QR pass",
+              "summary": "Same-day pre-donation questionnaire with an acknowledgement gate (donating today, private setting, decision made on site), explanations next to each.",
+              "priority": "V1",
+              "depends_on": [
+                "RUL-05",
+                "APT-02",
+                "DPR-03"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "national-services",
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "APT-07",
+              "name": "Walk-in intent and donation planning",
+              "summary": "For walk-in centres the donor declares 'I plan to come on <date> to <centre> for <type>', producing an intent record with a QR that the desk attaches.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-02",
+                "DPR-02",
+                "ONB-05",
+                "SCH-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "uzbekistan-context",
+                "national-services"
+              ]
+            },
+            {
+              "id": "APT-08",
+              "name": "Walk-in queue ticket and wait estimate",
+              "summary": "Donors take a same-day queue ticket through QR or the bot, see the estimated waiting time per centre and their position, with appointment holders.",
+              "priority": "V1",
+              "depends_on": [
+                "SCH-06",
+                "DPR-03"
+              ],
+              "research_refs": [
+                "national-services",
+                "center-operations"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "ELG",
+          "name": "Eligibility and Donor Safety",
+          "description": "Self-service eligibility checks with the rule that produced them, travel and medication lookups, illness and reaction self-reporting and the plasma-quarantine.",
+          "features": [
+            {
+              "id": "ELG-01",
+              "name": "Eligibility self-check wizard",
+              "summary": "Short questionnaire for guests and logged-in users that returns eligible, temporarily deferred until a date, or see a physician, together.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-03",
+                "RUL-04",
+                "PUB-02"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "national-services",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "ELG-03",
+              "name": "Travel, medication and vaccine check",
+              "summary": "Country list with deferral durations (malaria areas, stay abroad over two months), medication and vaccine lookup with wait times, and a chat-style.",
+              "priority": "V1",
+              "depends_on": [
+                "RUL-03"
+              ],
+              "research_refs": [
+                "national-services",
+                "nhs-give-blood",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "ELG-04",
+              "name": "Post-donation illness and adverse-event self-report",
+              "summary": "The donor reports an illness within 14 days (post-donation information that opens a withdrawal and look-back case at the centre, DEF-07) or a delayed.",
+              "priority": "V1",
+              "depends_on": [
+                "DPR-04",
+                "DNR-05",
+                "DEF-07"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "national-services",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "ELG-05",
+              "name": "Plasma quarantine recall for donors",
+              "summary": "A 'your plasma from this date is waiting for your return after that date' status with reminders at the days the rule profile sets, one-tap booking.",
+              "priority": "V1",
+              "depends_on": [
+                "DEF-04",
+                "APT-02"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LCY",
+          "name": "Donor Lifecycle and Retention",
+          "description": "The retention loop the evidence supports, in one place: what happens right after a visit, when a deferral or interval ends, how a first-timer becomes.",
+          "features": [
+            {
+              "id": "LCY-01",
+              "name": "Post-visit thank-you, aftercare and reaction check",
+              "summary": "Same-day thank-you with aftercare advice and 'what happens to your blood next', a day-3 check-in asking about reactions (routed to the centre).",
+              "priority": "MVP",
+              "depends_on": [
+                "DNR-04",
+                "NTF-03"
+              ],
+              "research_refs": [
+                "gamification",
+                "nhs-give-blood",
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "LCY-02",
+              "name": "Deferral status, re-eligibility and interval-end notices",
+              "summary": "Shows the active deferral (category, until date, what to do next) in confidential wording through the health sensitivity class, suppresses.",
+              "priority": "MVP",
+              "depends_on": [
+                "DEF-01",
+                "RUL-02",
+                "NTF-03"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "gamification",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "LCY-03",
+              "name": "First-donation to regular-donor conversion journey",
+              "summary": "Automated lifecycle journey for first-timers and lapsed donors: 'advice from donors' content, a second-donation invitation timed to the interval end.",
+              "priority": "V1",
+              "depends_on": [
+                "LCY-01",
+                "LCY-02",
+                "APT-07"
+              ],
+              "research_refs": [
+                "gamification",
+                "national-services",
+                "nhs-give-blood",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "LCY-04",
+              "name": "Impact feedback",
+              "summary": "'Your donation was sent to this hospital or city on this date' within five days of issue (PP-348), driven at V1 by a batch-level issue event entered.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-05",
+                "STK-05",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "gamification",
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "LCY-05",
+              "name": "Pre-member accounts for under-18s",
+              "summary": "Accounts for 16-17-year-olds with parental written consent (parent's OneID or a signed form at a centre or school), minimal data and no health data.",
+              "priority": "V2",
+              "depends_on": [
+                "ACC-01",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "national-services",
+                "gamification",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GAM",
+          "name": "Recognition and Gamification",
+          "description": "Everything keys off the verified ledger (SHD-05): self-reported donations enter only after verification, then tiers, badges with claim and pin mechanics.",
+          "features": [
+            {
+              "id": "GAM-01",
+              "name": "Self-reported outside and historical donations",
+              "summary": "Donors add donations made before joining or at centres not on the platform with a certificate or photo, claimed type, date and centre, or in bulk.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "DPR-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "GAM-02",
+              "name": "Donor status tiers",
+              "summary": "A named ladder by confirmed donations (for example potential, first, responsible at 3, regular at 5, experienced at 10, veteran at 20, then 40, 60).",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "GMA-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "GAM-03",
+              "name": "Badges and achievements",
+              "summary": "Catalogue with progress bars, a claim button, pinned badges on the public profile, a daily feed and badge families: donor path, first donation.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "NTF-01",
+                "GMA-01",
+                "DPR-08"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "GAM-04",
+              "name": "Milestone awards and physical recognition",
+              "summary": "Count-based ladder with items (certificate PDF, pin, tiered card, medal) and delivery states earned, to collect at the centre, mailed, presented.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-05",
+                "GMA-02",
+                "RPT-03"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "national-services",
+                "gamification",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "GAM-05",
+              "name": "Leaderboards (top lists)",
+              "summary": "Top donors by period (12 months, calendar year, all time) and scope (centre, city, district, mahalla, region, country, organisation).",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "DPR-08",
+                "SHD-01",
+                "GMA-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "GAM-06",
+              "name": "Faxriy donor progress tracker",
+              "summary": "Separate counters for free whole-blood (target 40) and free component (target 60) donations exactly as Resolution 202 defines them, a separate paid.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "CFG-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "gamification",
+                "medical-rules",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "GAM-07",
+              "name": "Regular donor status and family entitlement",
+              "summary": "Three or more free donations in a rolling 12 months grant 'regular donor' status with an expiry countdown, the PP-348 entitlement explainer.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "CFG-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "gamification",
+                "national-services"
+              ]
+            },
+            {
+              "id": "GAM-09",
+              "name": "Seasonal campaigns and need-based achievements",
+              "summary": "Time-boxed badges or bonus credit for low-supply windows (summer, New Year, Navruz, Ramadan), the monthly Donor Week and shortage declarations, each.",
+              "priority": "V1",
+              "depends_on": [
+                "GAM-03",
+                "GMA-06",
+                "CNT-03"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GRW",
+          "name": "Growth and Community",
+          "description": "Mechanics that bring new donors and keep groups donating together: referrals, teams (the only standing group), leagues, host-created campaigns, the donor view.",
+          "features": [
+            {
+              "id": "GRW-01",
+              "name": "Referral programme",
+              "summary": "Personal referral link, code and QR; a referral counts only after the invitee's second confirmed donation; progress view, contest periods.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-05",
+                "ACC-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "GRW-02",
+              "name": "Teams",
+              "summary": "Team types family, mahalla, workplace, university, community and 'for a patient'; a champion creates the team, members join by link, tallies are.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-09",
+                "SHD-05",
+                "GAM-05"
+              ],
+              "research_refs": [
+                "national-services",
+                "drives-and-organizations",
+                "gamification",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "GRW-03",
+              "name": "Leagues and challenges",
+              "summary": "University, corporate and football-club leagues with seasons and standings by donation count, MatchUp challenges between two teams with a shared.",
+              "priority": "V2",
+              "depends_on": [
+                "GRW-02"
+              ],
+              "research_refs": [
+                "national-services",
+                "drives-and-organizations",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "GRW-04",
+              "name": "Host-created virtual campaigns",
+              "summary": "Anyone creates an 'in honour of' or occasion campaign as an Event of type virtual campaign with goal, countdown, pledges, updates and share link.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-07",
+                "REQ-04",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "GRW-05",
+              "name": "Events calendar, event pages and registration",
+              "summary": "The donor view of every Event type: listing of mobile sessions, drives, typing and awareness events, virtual campaigns and joint donations.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-07",
+                "APT-02",
+                "DRV-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "drives-and-organizations",
+                "matching-platforms",
+                "national-services"
+              ]
+            },
+            {
+              "id": "GRW-06",
+              "name": "Partner offers catalogue",
+              "summary": "A catalogue of non-cash partner offers (theatre and cinema tickets, cafe cards, sport passes, telecom packs) gated by a confirmed donation.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-05",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "gamification",
+                "national-services",
+                "donorsearch",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "GRW-07",
+              "name": "Ambassador programme",
+              "summary": "Tracks (lectures, meetups, mentoring first-timers, content, sport), initiative submission and reporting (participants, photos), 'people brought'.",
+              "priority": "V2",
+              "depends_on": [
+                "GRW-01",
+                "ACC-09"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "GRW-08",
+              "name": "Social sharing and shareable cards",
+              "summary": "Server-rendered images for badges, milestones, blood-group reveal, team tallies and requests in Telegram post, Telegram story, Instagram story.",
+              "priority": "V1",
+              "depends_on": [
+                "GAM-03",
+                "LOC-01",
+                "DPR-08"
+              ],
+              "research_refs": [
+                "gamification",
+                "american-red-cross",
+                "nhs-give-blood",
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "GRW-10",
+              "name": "Partner-funded transport for donors",
+              "summary": "Ride promo codes (for example Yandex Go) or group transport funded by partners or the centre, issued only against a confirmed booking, intent.",
+              "priority": "V2",
+              "depends_on": [
+                "APT-02",
+                "RSP-03",
+                "GMA-05",
+                "SAF-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "matching-platforms",
+                "national-services",
+                "gamification"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "BOT",
+          "name": "Telegram Bot and Low-tech Channels",
+          "description": "Telegram reaches three quarters of Uzbekistan's internet audience, so the bot and the mini app are the primary donor surface from day one, with SMS and USSD.",
+          "features": [
+            {
+              "id": "BOT-01",
+              "name": "Telegram bot onboarding and linking",
+              "summary": "/start with language choice, contact sharing to create or link the account, deep links from web, QR posters and printed request codes, and unlink.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-02",
+                "LOC-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "BOT-02",
+              "name": "Bot notifications with quick actions",
+              "summary": "Inline buttons on messages: confirm or reschedule an appointment or intent, accept or decline a request alert, claim a badge, answer 'still needed?'.",
+              "priority": "MVP",
+              "depends_on": [
+                "BOT-01",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "BOT-03",
+              "name": "Conversational flows: status, self-check, needs and booking",
+              "summary": "Commands and menus for 'my status and next date', the eligibility self-check, needs near me, walk-in intent, book or cancel an appointment and show.",
+              "priority": "V1",
+              "depends_on": [
+                "BOT-01",
+                "ELG-01",
+                "APT-02",
+                "RSP-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "national-services"
+              ]
+            },
+            {
+              "id": "BOT-04",
+              "name": "Telegram mini app",
+              "summary": "The donor portal inside Telegram: at MVP the responsive web portal opens from bot deep links with initData authentication so a Telegram user never.",
+              "priority": "MVP",
+              "depends_on": [
+                "BOT-01",
+                "DPR-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "BOT-05",
+              "name": "Request creation and response in chat",
+              "summary": "Guided dialog to post a request from Telegram (through normal moderation), respond to broadcast requests, exchange masked contacts through the bot.",
+              "priority": "V1",
+              "depends_on": [
+                "BOT-02",
+                "REQ-01",
+                "RSP-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "BOT-06",
+              "name": "SMS and USSD low-tech access",
+              "summary": "SMS keywords (status, next date, STOP) and a USSD menu for feature-phone users in the regions, covering registration confirmation, alerts and simple.",
+              "priority": "V2",
+              "depends_on": [
+                "NTF-01",
+                "ACC-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BCP",
+      "name": "Blood Center Portal",
+      "areas": [
+        {
+          "code": "ONB",
+          "name": "Centre Onboarding, Profile and Staff Channels",
+          "description": "How a transfusion centre, station, hospital blood department or private plasma centre joins the platform, describes itself publicly, structures its sites.",
+          "features": [
+            {
+              "id": "ONB-01",
+              "name": "Blood centre onboarding and verification",
+              "summary": "A centre applies or is created by the admin, submits licence and identifiers (INN, SHIF), contacts and sites, accepts the platform terms.",
+              "priority": "MVP",
+              "depends_on": [
+                "CTR-02",
+                "ACC-08",
+                "PRA-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ONB-02",
+              "name": "Centre profile and public page management",
+              "summary": "Names in four languages, address and map pin, weekday and Saturday hours, phones, Telegram and email, flags.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-01",
+                "LOC-03",
+                "SHD-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "nhs-give-blood",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ONB-03",
+              "name": "Sites, branches and mobile units",
+              "summary": "Multi-site centres with collection points and hospital blood departments (linked to their HOS-01 hospital), a registry of mobile units with capacity.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-01",
+                "HOS-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context",
+                "national-services"
+              ]
+            },
+            {
+              "id": "ONB-04",
+              "name": "Centre staff and roles",
+              "summary": "The centre admin invites staff and assigns roles (registrar, screener/physician, lab, inventory, moderator, coordinator, admin) scoped to sites.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-08",
+                "ONB-01"
+              ],
+              "research_refs": [
+                "center-operations"
+              ]
+            },
+            {
+              "id": "ONB-05",
+              "name": "Centre settings and operational policies",
+              "summary": "Booking window, cancellation notice, walk-in policy (walk-in only, intent plus walk-in, slots) that decides which mode donors see, appointment lead.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-01",
+                "RUL-01",
+                "CTR-05"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ONB-06",
+              "name": "Staff Telegram bot (lite centre mode)",
+              "summary": "A staff-side bot for invited centre staff: moderation items arrive with Approve, Reject (coded reason) and Ask-for-info buttons; staff confirm.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-04",
+                "BOT-01",
+                "MOD-01",
+                "DNR-04",
+                "STK-02",
+                "ACC-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "center-operations",
+                "donorsearch"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "SCH",
+          "name": "Scheduling and Capacity",
+          "description": "Capacity in a simple donors-per-hour mode or chair-level templates, pools for walk-ins, replacement donors, pledges and drives, appointment and planned-arrival.",
+          "features": [
+            {
+              "id": "SCH-01",
+              "name": "Slot templates, capacity modes and pools",
+              "summary": "A simple mode (donors per hour per site and donation type) alongside weekly chair-level templates with slot lengths per donation type, capacity pools.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-03",
+                "SHD-03",
+                "CFG-03"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "national-services",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SCH-02",
+              "name": "Demand-based capacity controls by blood group",
+              "summary": "Caps or priority per group and sex derived from stock and demand, extra visibility and 'request an appointment' for needed groups, 'please wait until.",
+              "priority": "V1",
+              "depends_on": [
+                "SCH-01",
+                "STK-02"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "SCH-03",
+              "name": "Appointment management, planned arrivals and arrival monitor",
+              "summary": "Day view of bookings and walk-in intents with search, staff-created bookings for phone and walk-in donors, check-in status, an arrival monitor.",
+              "priority": "MVP",
+              "depends_on": [
+                "SCH-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "american-red-cross",
+                "national-services"
+              ]
+            },
+            {
+              "id": "SCH-04",
+              "name": "Centre-initiated cancellation and rebooking",
+              "summary": "Cancel a session or individual slots with a coded reason (staff sickness, equipment, transport, blood-type prioritisation), automatic notification.",
+              "priority": "MVP",
+              "depends_on": [
+                "SCH-03",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "SCH-05",
+              "name": "Mobile session and community venue planning",
+              "summary": "Create sessions at workplaces, universities, mahallas, markets and military units as Events of type mobile session with venue, date, hours, assigned.",
+              "priority": "V1",
+              "depends_on": [
+                "ONB-03",
+                "SCH-01",
+                "SHD-02",
+                "SHD-07"
+              ],
+              "research_refs": [
+                "national-services",
+                "center-operations",
+                "drives-and-organizations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "SCH-06",
+              "name": "Walk-in queue and wait-time management",
+              "summary": "Issue same-day queue tickets, display a queue board, estimate waits from live throughput and prioritise appointment holders over walk-ins, opening.",
+              "priority": "V1",
+              "depends_on": [
+                "SCH-03"
+              ],
+              "research_refs": [
+                "national-services",
+                "center-operations",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "SCH-07",
+              "name": "Offline mode for mobile sessions",
+              "summary": "Behaviour of a mobile session without connectivity: pre-downloaded roster, intents, pledges, QR payloads and each expected donor's deferral status.",
+              "priority": "V1",
+              "depends_on": [
+                "SCH-05",
+                "DNR-01",
+                "DNR-04",
+                "DEF-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "national-services",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "MOD",
+          "name": "Request Moderation and Replacement Cases",
+          "description": "The centre is the gate: no request reaches donors until a centre approves it, replacement donations are credited to a patient case by the centre, requests can.",
+          "features": [
+            {
+              "id": "MOD-01",
+              "name": "Request moderation: approve, reject, transfer",
+              "summary": "Inbox of requests addressed to the centre with SLA timers, expected-time-to-decision shown to the requester, likely duplicates highlighted.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "REQ-01",
+                "ONB-04",
+                "NTF-01",
+                "STK-02",
+                "HOS-01",
+                "CFG-07"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "MOD-02",
+              "name": "Replacement case desk operations",
+              "summary": "The staff side of SHD-06: open a case from an approved request or at the desk, record the hospital-stated quota, record donors who attend 'for.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-06",
+                "DNR-01",
+                "DNR-04",
+                "PUB-10"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules",
+                "center-operations",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "MOD-03",
+              "name": "Pledge tracking and crediting",
+              "summary": "Per request, the list of pledged donors with expected dates and planned visits, matching at check-in by QR, PINFL or intent code, marking credited.",
+              "priority": "MVP",
+              "depends_on": [
+                "MOD-01",
+                "RSP-03",
+                "DNR-01",
+                "SHD-06"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "MOD-06",
+              "name": "Desk-originated requests and replacement cases",
+              "summary": "A registrar or moderator creates a request plus replacement case at the reception desk or by phone for a family standing in front of them.",
+              "priority": "MVP",
+              "depends_on": [
+                "MOD-01",
+                "SHD-06",
+                "REQ-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "MOD-07",
+              "name": "After-hours moderation rota and urgent escalation",
+              "summary": "Per-centre moderation hours and an on-call rota; urgent requests submitted outside hours escalate after N minutes to the on-call moderator, then.",
+              "priority": "MVP",
+              "depends_on": [
+                "MOD-01",
+                "ONB-05",
+                "TRS-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "DNR",
+          "name": "Donor Record, Intake and Donation Recording",
+          "description": "The donor file staff open a hundred times a day and the on-the-day flow at the desk, screening room and chair: identify the donor, review the questionnaire.",
+          "features": [
+            {
+              "id": "DNR-01",
+              "name": "Donor lookup and check-in",
+              "summary": "Scan the donor card QR or search by PINFL, document number, phone, intent or request code, or name in either script; create a record for unregistered.",
+              "priority": "MVP",
+              "depends_on": [
+                "DPR-03",
+                "ACC-03",
+                "LOC-02",
+                "SCH-03",
+                "DNR-09"
+              ],
+              "research_refs": [
+                "national-services",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DNR-02",
+              "name": "Questionnaire review and screener decision",
+              "summary": "Displays the home-filled or on-site questionnaire with flagged answers and suggested rules, the physician's decision block.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-05",
+                "DNR-01",
+                "PRV-02"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "medical-rules",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "DNR-03",
+              "name": "Vitals and screening capture",
+              "summary": "Records Hb/Hct, blood pressure, pulse, temperature, weight and height with automatic threshold checks and warnings, low-Hb deferral with a retest.",
+              "priority": "MVP",
+              "depends_on": [
+                "DNR-02",
+                "RUL-04"
+              ],
+              "research_refs": [
+                "center-operations",
+                "medical-rules",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "DNR-04",
+              "name": "Attendance outcome and donation recording",
+              "summary": "Outcome codes (donated, low Hb, samples only, no-donation variants), donation type, volume validated against the rules, start and end time, category.",
+              "priority": "MVP",
+              "depends_on": [
+                "DNR-01",
+                "SHD-03",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "gamification",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DNR-05",
+              "name": "Adverse reaction recording",
+              "summary": "Records donor reactions by ISBT/IHN category (local, vasovagal, apheresis, allergic, cardiovascular, other), grade, immediate or delayed.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-04",
+                "RUL-03"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "DNR-06",
+              "name": "Certificates and document issuance",
+              "summary": "Generates the employer certificate for paid days with the no-hazardous-work clause, the deferred-attendance document for donors rejected at screening.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-04",
+                "CFG-03",
+                "PUB-10"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "national-services",
+                "donorsearch",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DNR-07",
+              "name": "Legacy donor registry import",
+              "summary": "Upload the centre's legacy records in two passes: first permanent exclusions and active temporary deferrals keyed by PINFL or document, required.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-03",
+                "LOC-02",
+                "DEF-01",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "uzbekistan-context",
+                "center-operations",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DNR-08",
+              "name": "Self-reported donation verification queue",
+              "summary": "Queue where the centre reviews certificate or photo uploads claimed at its sites (GAM-01): SLA timer, side-by-side name matching tolerant of script.",
+              "priority": "MVP",
+              "depends_on": [
+                "GAM-01",
+                "DNR-07",
+                "LOC-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "DNR-09",
+              "name": "Staff donor record (360 view), flags and contact log",
+              "summary": "One role-scoped staff screen per donor: identity and verification level, category, group/Rh/Kell/phenotype with confirmation source, per-type.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-03",
+                "PRV-02",
+                "PRV-03",
+                "SHD-05",
+                "DPR-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "medical-rules",
+                "national-services",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "DEF",
+          "name": "Deferrals, Laboratory and Haemovigilance",
+          "description": "Deferrals with automatic end dates, reinstatement and minimised cross-centre visibility, lab results imported in batches and released safely.",
+          "features": [
+            {
+              "id": "DEF-01",
+              "name": "Deferral management",
+              "summary": "Apply temporary, indefinite (suspended pending review or confirmatory result) or permanent deferrals with a coded reason, automatic end date.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-03",
+                "DNR-02",
+                "NTF-03",
+                "PRV-02"
+              ],
+              "research_refs": [
+                "center-operations",
+                "medical-rules",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DEF-02",
+              "name": "Lab results recording, batch import and release",
+              "summary": "Per-donation results (ABO/Rh confirmation, extended phenotype, ALT, two-stage ELISA then PCR status, other panels) entered in batches or imported.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-04",
+                "PRV-02"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "national-services",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "DEF-03",
+              "name": "Positive and indeterminate result workflow",
+              "summary": "A reactive result leads to a confirmatory test and a clinician contact task; a confirmed positive sets permanent deferral, withdraws the donor's.",
+              "priority": "V1",
+              "depends_on": [
+                "DEF-02",
+                "DEF-01",
+                "DEF-07"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "nhs-give-blood",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "DEF-04",
+              "name": "Plasma quarantine tracking and release",
+              "summary": "Quarantine clock per plasma donation with the duration and recall schedule taken from the rule profile.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-04",
+                "DEF-02",
+                "RUL-01"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "DEF-06",
+              "name": "Apheresis and component-donor qualification and clearances",
+              "summary": "Per-donor programme membership (plasma, platelets, double red cells, granulocytes, immune plasma) with qualification steps and time-limited.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-09",
+                "RUL-06",
+                "DEF-02",
+                "APT-02"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "uzbekistan-context",
+                "center-operations",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "DEF-07",
+              "name": "Post-donation information, component withdrawal and look-back",
+              "summary": "Centre-side case opened by a donor illness report within 14 days, a later positive or indeterminate result, a retrospective deferral or a staff-found.",
+              "priority": "V1",
+              "depends_on": [
+                "STK-05",
+                "DEF-01",
+                "DNR-04"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "DEF-08",
+              "name": "Rare phenotype donor registry and emergency call list",
+              "summary": "National registry of phenotyped donors (Rh-negative, Kell-negative, rare antigen combinations, HLA-typed platelet donors) built from lab results.",
+              "priority": "V1",
+              "depends_on": [
+                "DEF-02",
+                "SHD-03",
+                "PRV-01",
+                "OUT-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "DEF-09",
+              "name": "National health-record cross-check for absolute contraindications",
+              "summary": "With consent, query the Unified Digital Health Platform (PINFL-keyed) or the National Donor Centre exclusion register for diagnoses on the Regulation.",
+              "priority": "V2",
+              "depends_on": [
+                "ACC-04",
+                "DEF-01",
+                "OPS-03",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DEF-10",
+              "name": "Paid and immune donor programme management",
+              "summary": "Explicit management of the paid and immune-plasma programmes a centre is authorised to run (CTR-05, ONB-05): eligibility to be a paid donor.",
+              "priority": "V1",
+              "depends_on": [
+                "DEF-06",
+                "ONB-05",
+                "CTR-05",
+                "DNR-04",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules",
+                "gamification"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "OUT",
+          "name": "Donor Outreach, Appeals and Recall",
+          "description": "One centre-side composer for every message a centre sends to a segment, with NTF-05 as the engine and SHD-08 as the only cap rule: manual call lists when.",
+          "features": [
+            {
+              "id": "OUT-01",
+              "name": "Centre outreach composer",
+              "summary": "The single centre-side screen to compose a message to a saved or ad-hoc segment from NTF-05.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-05",
+                "SHD-08",
+                "ONB-04"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "national-services",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "OUT-02",
+              "name": "Manual outreach, call lists and cap-exhausted matches",
+              "summary": "When a request has no matches, no pledges or only cap-exhausted matches, staff see the visible list of candidates, search the registry within.",
+              "priority": "MVP",
+              "depends_on": [
+                "MOD-01",
+                "OUT-01",
+                "PRV-02",
+                "DNR-09"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "OUT-03",
+              "name": "Urgent appeals and shortage alerts",
+              "summary": "Declare a shortage per group or component with a level, which proposes extra slots or walk-in bands that staff confirm, publishes a banner.",
+              "priority": "V1",
+              "depends_on": [
+                "STK-02",
+                "OUT-01",
+                "SCH-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "national-services",
+                "center-operations",
+                "uzbekistan-context",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "OUT-04",
+              "name": "Recall campaigns and type-specific call-ups",
+              "summary": "Campaign types (lapsed donors, eligible again, plasma retest due, platelet-capable, Rh-negative) with templates, caps and schedules.",
+              "priority": "V1",
+              "depends_on": [
+                "OUT-01",
+                "RUL-02",
+                "DEF-01",
+                "NTF-05"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "national-services",
+                "gamification"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "STK",
+          "name": "Stock and Needs",
+          "description": "Stock per group and component in status buckets with visible freshness, a published need indicator derived from available stock only, expiry clocks.",
+          "features": [
+            {
+              "id": "STK-01",
+              "name": "Stock levels by group and component",
+              "summary": "Per-site counts or days of supply per product and group in status buckets (untested or quarantine, available, reserved, issued) with a mandatory.",
+              "priority": "MVP",
+              "depends_on": [
+                "ONB-03",
+                "SHD-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "nhs-give-blood",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "STK-02",
+              "name": "Need level publishing (traffic light)",
+              "summary": "Per-group need level critical, needed, sufficient or unknown derived from available-stock bands or set manually (also from the staff bot), automatic.",
+              "priority": "MVP",
+              "depends_on": [
+                "STK-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "medical-rules",
+                "center-operations",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "STK-04",
+              "name": "Expiry and shelf-life clocks",
+              "summary": "Batch or unit expiry tracking by the component shelf lives in the product catalogue, an upcoming-expiry view and discard recording that feeds urgency.",
+              "priority": "V1",
+              "depends_on": [
+                "STK-01",
+                "SHD-03"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "STK-05",
+              "name": "Unit traceability, issue events and batch issues",
+              "summary": "Unit identifiers linked to donations with statuses quarantine, available, reserved, issued to a hospital, used, discarded or withdrawn.",
+              "priority": "V1",
+              "depends_on": [
+                "DNR-04",
+                "STK-01",
+                "HOS-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood",
+                "american-red-cross"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "DRV",
+          "name": "Drives, Organisations and Events",
+          "description": "Organised collection owned by the centre, built on the shared Event object: drive requests, planning checklists, coordinator access, host counters and reports.",
+          "features": [
+            {
+              "id": "DRV-01",
+              "name": "Drive requests, approval and event setup",
+              "summary": "Organisations request a donor day (type, size band, dates, venue, on-site or visit to the centre); the centre reviews, approves and schedules it.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-09",
+                "SCH-05",
+                "SHD-07"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "american-red-cross",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "DRV-02",
+              "name": "Drive planning and checklists",
+              "summary": "Timeline templates (8-12 weeks), minimum donors, over-recruitment guidance, venue requirements, the incentive-approval rule (gifts for all attendees).",
+              "priority": "V1",
+              "depends_on": [
+                "DRV-01"
+              ],
+              "research_refs": [
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "DRV-04",
+              "name": "Coordinator portal access",
+              "summary": "Organisation coordinators see their roster under confidentiality terms, book or register intents on behalf of donors, send templated reminders, print.",
+              "priority": "V1",
+              "depends_on": [
+                "DRV-01",
+                "ACC-09",
+                "PRV-02"
+              ],
+              "research_refs": [
+                "american-red-cross",
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "DRV-05",
+              "name": "Host counter and post-event report",
+              "summary": "A host-facing live counter on the day (check-in itself reuses DNR-01 and SCH-03 filtered by event code), then an automatic report.",
+              "priority": "V1",
+              "depends_on": [
+                "DRV-01",
+                "DNR-04"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "DRV-06",
+              "name": "Recruitment kits and partner programme management",
+              "summary": "Templates and posters in three scripts, barometer screens, sector packs, annual partner plans (two donor days a year) and partner recognition tiers.",
+              "priority": "V2",
+              "depends_on": [
+                "DRV-01",
+                "CNT-04"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "DRV-07",
+              "name": "Blood-typing events as donor acquisition",
+              "summary": "An awareness-event type where a centre or NGO performs express ABO/Rh typing on campuses, at markets and workplaces: the result is written.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-07",
+                "DPR-01",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "DRV-08",
+              "name": "Event volunteer roles and shifts",
+              "summary": "Volunteer sign-up for sessions and drives (registration desk, navigation, refreshments, photo, Telegram outreach), shifts per event, volunteer.",
+              "priority": "V1",
+              "depends_on": [
+                "SHD-07",
+                "ACC-09",
+                "GAM-03"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "national-services",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "RPT",
+          "name": "Reports, Registers and Recognition Ops",
+          "description": "The numbers a centre runs on, the daily close-out that makes them trustworthy and produces the statutory registers, the donor-base view, award and nomination.",
+          "features": [
+            {
+              "id": "RPT-01",
+              "name": "Centre KPI dashboard",
+              "summary": "Appointments, intents and show rate, short-notice cancellations, deferral rate, first-time to regular conversion, donations by type, category.",
+              "priority": "MVP",
+              "depends_on": [
+                "DNR-04",
+                "SCH-03",
+                "MOD-01",
+                "STK-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "RPT-02",
+              "name": "Donor base and segment analytics",
+              "summary": "Active donors (12 months), group and Rh mix, lapsed donors, plasma and platelet bases, replacement versus voluntary share, quarantine return rate.",
+              "priority": "V1",
+              "depends_on": [
+                "RPT-01",
+                "NTF-05"
+              ],
+              "research_refs": [
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "RPT-03",
+              "name": "Milestone verification and honorary nomination",
+              "summary": "Lists of donors reaching milestones, marking pins collected or mailed, ceremony lists for 14 June, and the centre's part of the Faxriy process.",
+              "priority": "V1",
+              "depends_on": [
+                "GAM-06",
+                "GMA-02",
+                "DNR-09"
+              ],
+              "research_refs": [
+                "national-services",
+                "gamification",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "RPT-04",
+              "name": "Regulatory and national registry exports",
+              "summary": "Ministry reports and exports compatible with the national electronic blood accounting system (PINFL, INN/SHIF identifiers), per-unit issue data.",
+              "priority": "V2",
+              "depends_on": [
+                "RPT-01",
+                "DNR-04",
+                "DEF-01",
+                "RPT-05"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "RPT-05",
+              "name": "Daily session close-out and statutory registers",
+              "summary": "End-of-day or end-of-session close-out per site: every checked-in donor has an attendance outcome, booked-but-absent appointments and intents become.",
+              "priority": "MVP",
+              "depends_on": [
+                "DNR-04",
+                "SCH-03",
+                "DNR-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "medical-rules",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ADM",
+      "name": "Admin Portal",
+      "areas": [
+        {
+          "code": "CTR",
+          "name": "Centre Network Management",
+          "description": "The platform operator's view of the 14-region hub-and-spoke blood service: registry, onboarding approvals, the policy that says what each facility type may do.",
+          "features": [
+            {
+              "id": "CTR-01",
+              "name": "Centre registry and regional structure",
+              "summary": "Registry of facilities by type (Republican centre, regional stations, hospital blood departments, departmental stations, private plasma centres).",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-01",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CTR-02",
+              "name": "Centre onboarding approvals",
+              "summary": "Review centre applications and documents, approve or reject, record acceptance of the platform agreement, assign the first administrator and track.",
+              "priority": "MVP",
+              "depends_on": [
+                "CTR-01",
+                "ACC-08"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CTR-03",
+              "name": "Centre oversight and data quality",
+              "summary": "Cross-centre views of moderation backlog, verification backlog, stale stock, unpublished slots, missing close-outs and unanswered requests.",
+              "priority": "V1",
+              "depends_on": [
+                "CTR-01",
+                "RPT-01",
+                "STK-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CTR-04",
+              "name": "Regional coordinator views",
+              "summary": "A regional role with aggregated dashboards for all centres in a viloyat, the after-hours escalation step for urgent requests, appeals of centre.",
+              "priority": "V1",
+              "depends_on": [
+                "CTR-01",
+                "ACC-07",
+                "MOD-07"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CTR-05",
+              "name": "Facility-type capability policy",
+              "summary": "Admin matrix of what each facility type may do on the platform: moderate requests, send appeals and broadcasts, publish stock and need levels, record.",
+              "priority": "MVP",
+              "depends_on": [
+                "CTR-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "gamification",
+                "medical-rules"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "USR",
+          "name": "User Administration and Support",
+          "description": "Finding and fixing people, and the support desk from day one: directory, identity review and merge, roles, suspensions, organisation verification, the support.",
+          "features": [
+            {
+              "id": "USR-01",
+              "name": "User directory and search",
+              "summary": "Search by phone, PINFL, name in either script or Telegram handle; view roles, verification level, consents, flags and an activity summary.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-01",
+                "LOC-02"
+              ],
+              "research_refs": [
+                "center-operations",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "USR-02",
+              "name": "Identity review and duplicate merge",
+              "summary": "Review flagged identities and name mismatches, verify manually from documents, and merge duplicate accounts sharing a PINFL or document: both.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-03",
+                "SAF-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "gamification",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "USR-03",
+              "name": "Role assignment and access administration",
+              "summary": "Assign and revoke roles globally or scoped to a centre, region or organisation, manage admin roles and break-glass access with mandatory.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-07"
+              ],
+              "research_refs": [
+                "center-operations"
+              ]
+            },
+            {
+              "id": "USR-04",
+              "name": "Suspensions and bans",
+              "summary": "Suspend or ban accounts with a reason code, duration, channel notification, defined effects on open pledges, requests, appointments, team memberships.",
+              "priority": "MVP",
+              "depends_on": [
+                "USR-01",
+                "SAF-02",
+                "CFG-07"
+              ],
+              "research_refs": [
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "USR-05",
+              "name": "Organisation verification",
+              "summary": "Verify organisations from documents, grant permissions (host drives, run teams, manage volunteers), display verified badges and revoke when needed.",
+              "priority": "V1",
+              "depends_on": [
+                "ACC-09"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "USR-06",
+              "name": "Support inbox and console",
+              "summary": "A support contact route from launch (Telegram support chat, email and a web form) with ticket IDs and a minimal inbox, plus the console: user lookup.",
+              "priority": "MVP",
+              "depends_on": [
+                "USR-01",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "USR-07",
+              "name": "Help centre, complaints handling and SLAs",
+              "summary": "Help articles, contact routes by purpose (eligibility, app problems, a centre visit, a request), a complaints flow with acknowledgement and response.",
+              "priority": "V1",
+              "depends_on": [
+                "USR-06",
+                "CNT-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "USR-08",
+              "name": "Feedback surveys and NPS",
+              "summary": "Post-donation survey and periodic NPS sent through Telegram, centre-level and national scores, free-text review and a first-timer follow-up.",
+              "priority": "V1",
+              "depends_on": [
+                "NTF-01",
+                "DNR-04",
+                "LCY-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "national-services",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "USR-09",
+              "name": "Deceased-user handling",
+              "summary": "Mark a user deceased from a verified report (relative with document, centre, registry feed) with immediate effects: stop every message on every.",
+              "priority": "V1",
+              "depends_on": [
+                "USR-01",
+                "SHD-05",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "national-services",
+                "gamification",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "CFG",
+          "name": "Rules and Platform Configuration",
+          "description": "Where medical rules, reference data, legal constants, translations, templates, reason codes and rollout flags are edited with versions and effective dates.",
+          "features": [
+            {
+              "id": "CFG-01",
+              "name": "Rule profile editor and simulation",
+              "summary": "Edit versioned rule profiles (intervals, caps, thresholds, age and volume rules, quarantine parameters) with effective dates, an approval workflow.",
+              "priority": "V1",
+              "depends_on": [
+                "RUL-01",
+                "RUL-02",
+                "RUL-04"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CFG-02",
+              "name": "Deferral catalogue and questionnaire editor",
+              "summary": "Manage coded deferral reasons, duration types, confidentiality classes and four-language copy, questionnaire versions, question codes and their.",
+              "priority": "MVP",
+              "depends_on": [
+                "RUL-03",
+                "RUL-05",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "medical-rules",
+                "nhs-give-blood",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "CFG-03",
+              "name": "Reference data and legal constants",
+              "summary": "Donation types and products with their attributes, honorary thresholds (40/60), the regular-donor threshold (3 in 12 months), MROT and BRV values.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "medical-rules"
+              ]
+            },
+            {
+              "id": "CFG-04",
+              "name": "Localisation workbench",
+              "summary": "Translation management for UI strings and content with missing-translation reports, alphabet variants, a glossary of legal terms and export/import.",
+              "priority": "V1",
+              "depends_on": [
+                "LOC-01",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "national-services"
+              ]
+            },
+            {
+              "id": "CFG-05",
+              "name": "Notification templates and channel settings",
+              "summary": "Template editor with preview, sensitivity classes, GSM-7 validation, SMS sender names and approved templates, Telegram bot texts, quiet hours.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-03",
+                "NTF-05"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "CFG-06",
+              "name": "Feature flags, kill switches and regional rollout",
+              "summary": "Enable features per region and per centre for a staged launch (Tashkent plus one or two regions first), with admin kill switches for the abuse-prone.",
+              "priority": "MVP",
+              "depends_on": [
+                "CTR-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "CFG-07",
+              "name": "Operational reason-code catalogues",
+              "summary": "One versioned, four-language owner for the coded reasons several features rely on: request rejection and transfer, request closure, report reasons.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-03"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations",
+                "nhs-give-blood"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GMA",
+          "name": "Gamification Administration and Recognition Ops",
+          "description": "Definitions and governance for everything that motivates donors (badges, tiers, leaderboards, campaigns, referrals, teams) and the recognition operations.",
+          "features": [
+            {
+              "id": "GMA-01",
+              "name": "Badge and achievement definitions",
+              "summary": "Create badges with criteria (counts, streaks measured against eligibility, windows, centre loyalty, request response, segment criteria by group, Rh).",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-03",
+                "SHD-05"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "GMA-02",
+              "name": "Tiers and award ladders",
+              "summary": "Configure tier thresholds and names with optional gender-adjusted thresholds and the paid-donation display rule; milestone items, delivery methods.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-05",
+                "CFG-03"
+              ],
+              "research_refs": [
+                "gamification",
+                "nhs-give-blood",
+                "national-services"
+              ]
+            },
+            {
+              "id": "GMA-03",
+              "name": "Leaderboard configuration and moderation",
+              "summary": "Enable scopes (down to district and mahalla) and periods, minimum-participant thresholds and cell-size suppression for every public list, exclusion.",
+              "priority": "MVP",
+              "depends_on": [
+                "PRV-01",
+                "SHD-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "GMA-04",
+              "name": "Honorary donor nomination management",
+              "summary": "National consolidation of centre nominations (RPT-03): de-duplication across centres, verification of pre-platform history, capture of the donor's.",
+              "priority": "V1",
+              "depends_on": [
+                "GAM-06",
+                "RPT-03",
+                "PRV-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "gamification"
+              ]
+            },
+            {
+              "id": "GMA-05",
+              "name": "Partner offers, points and souvenir catalogue",
+              "summary": "Partners, offers with validity, regions, limits and promo codes, transport-code budgets, souvenir stock and a fulfilment queue, points rules.",
+              "priority": "V2",
+              "depends_on": [
+                "SHD-05",
+                "GRW-06"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "GMA-06",
+              "name": "Campaign badge and bonus rules",
+              "summary": "Badge windows, bonus rules and targeting attached to a campaign or shortage declared in CNT-03, with results reporting; the calendar and alerts.",
+              "priority": "V1",
+              "depends_on": [
+                "GMA-01",
+                "CNT-03"
+              ],
+              "research_refs": [
+                "gamification",
+                "donorsearch",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "GMA-07",
+              "name": "Referral, team and league administration",
+              "summary": "Referral contest periods and prizes, team verification and merges, league seasons, awards and fraud review.",
+              "priority": "V1",
+              "depends_on": [
+                "GRW-01",
+                "GRW-02"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "drives-and-organizations",
+                "national-services"
+              ]
+            },
+            {
+              "id": "GMA-08",
+              "name": "Donation evidence verification (platform queue)",
+              "summary": "Platform-side queue for self-reported donations that no centre on the platform can verify (closed or unknown centres, pre-platform history): reviewer.",
+              "priority": "MVP",
+              "depends_on": [
+                "GAM-01",
+                "DNR-08"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "gamification",
+                "matching-platforms"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "CNT",
+          "name": "Content and Communications",
+          "description": "Public content, banners, the national campaign calendar with shortage alerts, the emergency mode for mass-casualty events, and the kits and stories.",
+          "features": [
+            {
+              "id": "CNT-01",
+              "name": "Knowledge base and public content CMS",
+              "summary": "Articles in four languages with versioning, medical review and a publishing workflow, categories, redirects and preview; deferral content stays.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-03",
+                "PUB-02"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "american-red-cross",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "CNT-02",
+              "name": "Banners, announcements and home curation",
+              "summary": "Site-wide and regional banners with validity, emergency announcements, impersonation warnings, home-page widget order and bot announcement posts.",
+              "priority": "MVP",
+              "depends_on": [
+                "PUB-01"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "CNT-03",
+              "name": "Campaign calendar and national alerts",
+              "summary": "National calendar (14 June, the monthly Donor Week, the national monthly campaign), declaration and clearing of national shortage alerts with level.",
+              "priority": "V1",
+              "depends_on": [
+                "OUT-03",
+                "NTF-05"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "uzbekistan-context",
+                "drives-and-organizations"
+              ]
+            },
+            {
+              "id": "CNT-04",
+              "name": "Media kits, stories and newsletters",
+              "summary": "Downloadable kits and sector packs, donor and recipient stories, thank-you letters and segmented newsletters with tracking.",
+              "priority": "V2",
+              "depends_on": [
+                "CNT-01",
+                "NTF-05"
+              ],
+              "research_refs": [
+                "drives-and-organizations",
+                "donorsearch",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "CNT-05",
+              "name": "Mass-casualty emergency mode",
+              "summary": "A declared regional emergency (earthquake, major accident) switches to pre-agreed rules: contact caps lifted for specified groups, 'do not all come.",
+              "priority": "V1",
+              "depends_on": [
+                "CNT-03",
+                "OUT-03",
+                "SCH-01",
+                "SHD-08"
+              ],
+              "research_refs": [
+                "nhs-give-blood",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "TRS",
+          "name": "Trust and Moderation Operations",
+          "description": "The operator's moderation desk: reports and held content, national request oversight and routing, fraud and impersonation investigation, and later the intake.",
+          "features": [
+            {
+              "id": "TRS-01",
+              "name": "Global moderation queue",
+              "summary": "Triage of reports, auto-held content, escalated and capped-resubmission requests with an SLA, actions.",
+              "priority": "MVP",
+              "depends_on": [
+                "SAF-02",
+                "MOD-01",
+                "USR-04",
+                "SAF-05"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "TRS-02",
+              "name": "Request oversight and cross-centre routing",
+              "summary": "View all requests nationally, own every reassignment and transfer between centres, handle hospitals without a serving centre, act as the final.",
+              "priority": "MVP",
+              "depends_on": [
+                "SHD-04",
+                "CTR-01",
+                "HOS-01"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "TRS-03",
+              "name": "Fraud, scam and impersonation investigation",
+              "summary": "Pattern views (phone reuse, cloned stories, rapid pledge and no-show cycles, repeat unknown-relation replacement donors), blocklists for phones.",
+              "priority": "V1",
+              "depends_on": [
+                "SAF-01",
+                "SAF-03",
+                "CNT-02"
+              ],
+              "research_refs": [
+                "matching-platforms",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "TRS-05",
+              "name": "External request intake from social channels",
+              "summary": "Operations tooling to capture 'qon kerak' posts circulating in Telegram groups and social media.",
+              "priority": "V2",
+              "depends_on": [
+                "REQ-01",
+                "MOD-01",
+                "BOT-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms",
+                "drives-and-organizations"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "PRA",
+          "name": "Privacy and Compliance Administration",
+          "description": "The admin workflows behind the PRV primitives: legal texts and consent versions, data-subject requests, legal agreements, disclosure requests, breaches.",
+          "features": [
+            {
+              "id": "PRA-01",
+              "name": "Consent texts, terms and privacy notices management",
+              "summary": "Versioned consent texts, terms, privacy notices, community rules and scam warnings in four languages with effective dates, diff view, approver.",
+              "priority": "MVP",
+              "depends_on": [
+                "LOC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "PRA-02",
+              "name": "Data-subject request console, legal hold and retention monitoring",
+              "summary": "Tracking of access, correction, objection, export and deletion requests against statutory deadlines with the machine-readable export, legal hold.",
+              "priority": "V1",
+              "depends_on": [
+                "PRV-04",
+                "ACC-06",
+                "USR-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "PRA-03",
+              "name": "Legal agreements and undertakings register",
+              "summary": "Versioned platform terms and a data-processing or joint-operator agreement accepted by a centre's authorised person at onboarding, a per-role.",
+              "priority": "MVP",
+              "depends_on": [
+                "ACC-07",
+                "LOC-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "drives-and-organizations",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "PRA-04",
+              "name": "Authority and third-party disclosure request register",
+              "summary": "Intake and tracking of inbound requests for user data from police, prosecutors, courts, the Ministry, hospitals or employers: legal-basis check.",
+              "priority": "V1",
+              "depends_on": [
+                "USR-01",
+                "PRV-03",
+                "NTF-03"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "PRA-05",
+              "name": "Security incident and personal-data breach register",
+              "summary": "Log incidents (unauthorised access, lost device with a call list, misdirected health-related message, staff over-access, vendor breach), classify.",
+              "priority": "V1",
+              "depends_on": [
+                "PRV-03",
+                "NTF-03",
+                "OPS-05"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "nhs-give-blood"
+              ]
+            },
+            {
+              "id": "PRA-06",
+              "name": "Access review and sensitive-access anomaly alerts",
+              "summary": "Quarterly recertification where each centre admin and the platform admin confirm their active staff list.",
+              "priority": "V1",
+              "depends_on": [
+                "USR-03",
+                "PRV-03",
+                "OPS-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "center-operations"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "ANA",
+          "name": "Analytics and Reporting",
+          "description": "National and regional numbers against the 2030 targets, funnel, retention and trust-and-safety analytics, comparisons with cell-size suppression, and exports.",
+          "features": [
+            {
+              "id": "ANA-01",
+              "name": "National dashboard",
+              "summary": "Donations per 1,000 by region, registered and active donors, requests fulfilled and time to first pledge, stock days and need levels by region.",
+              "priority": "V1",
+              "depends_on": [
+                "RPT-01",
+                "STK-01",
+                "SHD-04"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "center-operations"
+              ]
+            },
+            {
+              "id": "ANA-02",
+              "name": "Funnel, retention, effectiveness and trust-and-safety analytics",
+              "summary": "Registration to first donation to regular donor funnel, retention cohorts, lifecycle-journey and requester-conversion uplift, no-show and deferral.",
+              "priority": "V1",
+              "depends_on": [
+                "ANA-01"
+              ],
+              "research_refs": [
+                "gamification",
+                "american-red-cross",
+                "nhs-give-blood",
+                "matching-platforms"
+              ]
+            },
+            {
+              "id": "ANA-03",
+              "name": "Regional and centre comparison reports",
+              "summary": "League tables of centres and regions on agreed KPIs, scheduled reports to the Ministry and regional authorities and export, with minimum cell-size.",
+              "priority": "V1",
+              "depends_on": [
+                "ANA-01"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "ANA-04",
+              "name": "Data exports and open data",
+              "summary": "Anonymised CSV and API exports, an open statistics feed and public embeddable widgets, all under the suppression rules.",
+              "priority": "V2",
+              "depends_on": [
+                "ANA-01",
+                "PRV-04"
+              ],
+              "research_refs": [
+                "donorsearch",
+                "uzbekistan-context"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "OPS",
+          "name": "Operations, Integrations and Audit",
+          "description": "Running the platform day to day: delivery monitoring with cost by encoding, integration health, the audit viewer, data migration and incident communication.",
+          "features": [
+            {
+              "id": "OPS-01",
+              "name": "Audit log viewer and compliance reports",
+              "summary": "Search the audit trail by actor, subject, action and configuration object, produce per-donor data-access reports and export for compliance reviews.",
+              "priority": "V1",
+              "depends_on": [
+                "PRV-03"
+              ],
+              "research_refs": [
+                "center-operations",
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "OPS-02",
+              "name": "Notification delivery monitoring",
+              "summary": "Delivery and failure rates per channel and template, SMS cost tracking per encoding and per centre budget, bounce handling, numbers marked foreign.",
+              "priority": "MVP",
+              "depends_on": [
+                "NTF-01"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "american-red-cross"
+              ]
+            },
+            {
+              "id": "OPS-03",
+              "name": "Integration management",
+              "summary": "Configure and monitor SMS gateways, the Telegram bots, the maps provider and, when enabled, OneID/MyID, health-platform and registry integrations.",
+              "priority": "V1",
+              "depends_on": [
+                "NTF-01",
+                "SHD-02"
+              ],
+              "research_refs": [
+                "uzbekistan-context"
+              ]
+            },
+            {
+              "id": "OPS-04",
+              "name": "Data import and migration tools",
+              "summary": "Import centre lists, hospital directories, legacy donor registries and historical donations with matching, reconciliation reports and rollback.",
+              "priority": "V1",
+              "depends_on": [
+                "CTR-01",
+                "USR-02",
+                "DNR-07"
+              ],
+              "research_refs": [
+                "uzbekistan-context",
+                "donorsearch"
+              ]
+            },
+            {
+              "id": "OPS-05",
+              "name": "System status and incident communications",
+              "summary": "Status page, maintenance mode with user messaging and incident banners across portals and the bots.",
+              "priority": "V1",
+              "depends_on": [
+                "CNT-02",
+                "NTF-01"
+              ],
+              "research_refs": [
+                "nhs-give-blood"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

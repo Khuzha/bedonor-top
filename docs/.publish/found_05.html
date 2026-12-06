@@ -1,0 +1,93 @@
+<blockquote>
+<p>The master list of all Bedonor features. Every row is one PRD page (click the ID). Priorities: <strong>MVP</strong> = needed for the first public launch, <strong>V1</strong> = first major release after launch, <strong>V2</strong> = later. Policy unknowns are tracked in the Open decisions register. The detailed research-derived summaries live in each PRD.</p>
+</blockquote>
+<h2>How to read this document</h2>
+<ul>
+<li><strong>Scope.</strong> 226 features in 36 areas across four portals: PLT (cross-cutting platform, 57), DON (donor and recipient portal, 60), BCP (blood centre portal, 56) and ADM (admin portal, 53). Priorities: 125 MVP, 85 V1, 16 V2.</li>
+<li><strong>Granularity.</strong> One feature = one PRD that a developer can implement as a coherent unit in roughly one to three weeks. Features are not screens and not epics; where a capability spans portals it is split into one feature per portal (for example <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a> request creation in DON and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a> moderation in BCP), and objects that three portals act on are defined once in the shared-domain area <code>SHD</code> and referenced from the portal PRDs instead of being restated.</li>
+<li><strong>ID scheme.</strong> <code>PORTAL</code> groups areas; each area has a unique three-letter code; features are numbered <code>AREA-NN</code> (e.g. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>). IDs are stable: this revision renumbered only inside the areas that were merged or re-cut, retired IDs are never reused, and every change is listed in the &#39;ID changes in this revision&#39; table so earlier references can be mapped.</li>
+<li><strong>Priority legend.</strong> <code>MVP</code> = needed for the first public launch (donors register and tell a centre they are coming, recipients post requests, centres approve or reject, replacement cases are credited, donations are recorded and recognised with badges and top lists, legal must-haves). <code>V1</code> = first major release after launch. <code>V2</code> = later. The implementation order splits MVP into an <em>MVP-core</em> (Phases 0–2, launchable in a pilot region around the two loops the owner named) and the remaining MVP features (Phases 3–4) that complete the national launch.</li>
+<li><strong>Depends on.</strong> Feature IDs that must exist before this one is built (data, flows or screens it relies on). A feature never depends on one with a later priority; where an MVP feature needs configuration whose editor arrives later (rule profile, translations, milestone items) it depends on the seeded data, not the editor, and the PRD says so. The dependency graph has been checked to be acyclic.</li>
+<li><strong>Research refs.</strong> Report file names (without <code>.md</code>) in <code>docs/research/</code> that support the feature: <code>donorsearch</code>, <code>nhs-give-blood</code>, <code>american-red-cross</code>, <code>national-services</code>, <code>matching-platforms</code>, <code>uzbekistan-context</code>, <code>medical-rules</code>, <code>gamification</code>, <code>center-operations</code>, <code>drives-and-organizations</code>.</li>
+<li><strong>Owner asks covered.</strong> Recipients or relatives post requests with all needed data (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a> at the desk); blood centres approve or reject (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a> for after-hours and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a> for national oversight); donors register for donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058"><code>APT-07</code></a> walk-in intent, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916"><code>APT-02</code></a> booking); gamification with badges and top lists honouring and motivating donors (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217"><code>GAM-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377"><code>GAM-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <code>GMA-*</code>).</li>
+<li><strong>Uzbekistan adaptations built in.</strong> Telegram-first donor and staff bots and regional channels (<code>BOT-*</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370"><code>ONB-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905"><code>NTF-06</code></a>), uz-Latn/uz-Cyrl/ru first with Karakalpak and English later (<code>LOC-*</code>), PINFL/OneID/MyID identity levels (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a>), replacement donation as a first-class flow (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>), Faxriy donor path and legal benefits (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>), the 14-region centre network with hospital routing (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282"><code>CTR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393"><code>ONB-03</code></a>), Regulation 2556 as the seeded rule profile (<code>RUL-*</code>), the Personal Data Law and Health Law Article 45 as design constraints (<code>PRV-*</code>, <code>PRA-*</code>).</li>
+<li><strong>Open decisions.</strong> Policy unknowns that PRDs must link to rather than guess are listed in the &#39;Open decisions register&#39; with a named owner.</li>
+<li><strong>Out of scope.</strong> Architecture, data model and technology choices are deliberately absent; PRDs describe behaviour, business rules and edge cases only.</li>
+</ul>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Portal</th>
+<th>Areas</th>
+<th>Features</th>
+<th>MVP</th>
+<th>V1</th>
+<th>V2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PLT Platform (cross-cutting)</td>
+<td>9</td>
+<td>57</td>
+<td>40</td>
+<td>14</td>
+<td>3</td>
+</tr>
+<tr>
+<td>DON Donor and Recipient Portal</td>
+<td>9</td>
+<td>60</td>
+<td>33</td>
+<td>21</td>
+<td>6</td>
+</tr>
+<tr>
+<td>BCP Blood Center Portal</td>
+<td>9</td>
+<td>56</td>
+<td>28</td>
+<td>25</td>
+<td>3</td>
+</tr>
+<tr>
+<td>ADM Admin Portal</td>
+<td>9</td>
+<td>53</td>
+<td>24</td>
+<td>25</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>36</td>
+<td>226</td>
+<td>125</td>
+<td>85</td>
+<td>16</td>
+</tr>
+</tbody></table>
+<p>MVP-core (Phases 0–2) = 106 features; the remaining 19 MVP features complete the national launch in Phases 3–4.</p>
+<h2>Pages of this document</h2>
+<p><em>This document is published as one page per group of sections. Section numbers are unchanged, so citations such as [05 §n] point to the page that holds section n.</em></p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>05 Part 1 — Features of the Platform (PLT) and the Donor and Recipient Portal (DON)</td>
+<td>Portal PLT — Platform (cross-cutting), Portal DON — Donor and Recipient Portal</td>
+</tr>
+<tr>
+<td>05 Part 2 — Features of the Blood Center Portal (BCP) and the Admin Portal (ADM)</td>
+<td>Portal BCP — Blood Center Portal, Portal ADM — Admin Portal</td>
+</tr>
+<tr>
+<td>05 Part 3 — Dependency overview, implementation order and ID changes</td>
+<td>Dependency overview, Suggested implementation order, ID changes in this revision</td>
+</tr>
+</tbody></table>
+<div data-type="extension" data-extension-key="children" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"all":{"value":"false"},"depth":{"value":"1"}},"macroMetadata":{"schemaVersion":{"value":"2"},"title":"Child pages"}}'></div>

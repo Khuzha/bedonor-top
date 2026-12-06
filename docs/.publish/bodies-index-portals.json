@@ -1,0 +1,34 @@
+[
+ {
+  "key": "portal:PLT",
+  "title": "03 Platform (PLT)",
+  "parent_key": "root",
+  "page_id": "65948",
+  "file": "/Users/st/projects/bedonor/docs/.publish/portal_PLT.html",
+  "bytes": 287
+ },
+ {
+  "key": "portal:DON",
+  "title": "04 Donor and Recipient Portal (DON)",
+  "parent_key": "root",
+  "page_id": "491521",
+  "file": "/Users/st/projects/bedonor/docs/.publish/portal_DON.html",
+  "bytes": 287
+ },
+ {
+  "key": "portal:BCP",
+  "title": "05 Blood Center Portal (BCP)",
+  "parent_key": "root",
+  "page_id": "524289",
+  "file": "/Users/st/projects/bedonor/docs/.publish/portal_BCP.html",
+  "bytes": 287
+ },
+ {
+  "key": "portal:ADM",
+  "title": "06 Admin Portal (ADM)",
+  "parent_key": "root",
+  "page_id": "65964",
+  "file": "/Users/st/projects/bedonor/docs/.publish/portal_ADM.html",
+  "bytes": 287
+ }
+]

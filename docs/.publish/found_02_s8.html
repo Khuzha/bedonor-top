@@ -1,0 +1,526 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §8]).</em></p>
+<h2>8. Donor status, deferral and identity</h2>
+<p>Three machines describe what a donor may do now and how far the platform trusts who they are: the composite <code>donor_status</code> (section 8.1), which is derived and never set by hand; the <code>deferral</code> record (section 8.3); and the <code>identity_level</code> (section 8.4). Section 8.2 states how the next-eligible dates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>) feed the status.</p>
+<h3>8.1 Donor status (<code>donor_status</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, reading <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>, ACC and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>)</h3>
+<p>Donor status answers one question for the home screen (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>), matching (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>), booking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>), segments (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>), the staff record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>) and the deferral and interval-end notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>): can this person be asked to donate now, and what are they told? It is a derived state (rule R-10) built from five dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Source</th>
+<th>What it contributes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Donation history</td>
+<td><code>donation</code> records (section 7.2)</td>
+<td>Whether a verified donation exists (<code>prospective</code> or not); the flags <code>first_time</code> and <code>lapsed</code></td>
+</tr>
+<tr>
+<td>Intervals and caps</td>
+<td>Hard and soft next-eligible dates per donation type (section 8.2, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>)</td>
+<td><code>waiting_period</code> and the per-type countdowns</td>
+</tr>
+<tr>
+<td>Deferrals</td>
+<td><code>deferral</code> records (section 8.3), including self-declared ones</td>
+<td><code>temporarily_deferred</code>, <code>deferred_pending_review</code>, <code>permanently_deferred</code>, <code>self_deferred</code></td>
+</tr>
+<tr>
+<td>Rule-profile eligibility</td>
+<td>Age, clearances and programme qualification (01 §4; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>, V1)</td>
+<td><code>age_limit_reached</code>; types hidden for a missing qualification; the flag <code>age_approval_needed</code></td>
+</tr>
+<tr>
+<td>Account and sanctions</td>
+<td><code>account</code> (section 10.1), <code>identity_level</code> (section 8.4), sanctions in force (section 13.2, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>)</td>
+<td>The flags <code>contact_restricted</code> and <code>pledge_restricted</code>; never a headline state</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p><strong>Headline precedence.</strong> When several conditions hold, the headline is the first that applies in this order: <code>permanently_deferred</code>, <code>age_limit_reached</code>, <code>deferred_pending_review</code>, <code>temporarily_deferred</code>, <code>self_deferred</code>, <code>waiting_period</code>, <code>prospective</code>, <code>eligible</code>. A deferral that applies only to some donation types (01 R-DEF-02, for example TS-06 or TS-07) drives the headline only when it blocks every type the donor is able and willing to give (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447">RSP-06</a> preferences; programme types only with a valid qualification); otherwise it shows on the dates of the types it covers. Per-type next-eligible dates are always shown next to the headline. Happy path for a new donor: <code>prospective → waiting_period → eligible → waiting_period → …</code>.</p>
+<h4>8.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Eligible / <code>eligible</code></td>
+<td>At least one verified donation; no active deferral, self-deferral or age limit; today is on or after the soft next-eligible date (section 8.2) of at least one donation type the donor is able and willing to give.</td>
+<td>Self (&quot;you can donate&quot;, with per-type dates); Centre (check-in and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Other centres (at check-in and in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a> within their role); Platform (support sees only whether the donor can be contacted, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>)</td>
+<td>→ <code>waiting_period</code>: a new hard or soft donation moves every willing type into the future. → <code>self_deferred</code>, <code>temporarily_deferred</code>, <code>deferred_pending_review</code>, <code>permanently_deferred</code>: a deferral starts. → <code>age_limit_reached</code>: the upper age is passed.</td>
+<td><code>system</code> (recomputation, rule R-10)</td>
+<td>Entry from a waiting period: interval-end notice &quot;you can donate again&quot; with one-tap intent or booking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>) [personal, B]; entry from a deferral: &quot;eligible again&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>) [health, B]; availability for matching returns to the donor&#39;s own setting (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447">RSP-06</a>); included again in eligible segments (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>) and recall (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671">OUT-04</a>)</td>
+</tr>
+<tr>
+<td>Ready for a first donation / <code>prospective</code></td>
+<td>No verified donation yet (the glossary&#39;s prospective donor), no deferral or self-deferral, and no soft input that keeps every willing type in the future. First-time rules apply at the centre (01 §4.1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543">RUL-05</a>).</td>
+<td>Self (&quot;never donated&quot; home with the first-visit guide); Centre; Other centres (at check-in)</td>
+<td>→ <code>waiting_period</code>: the first donation, or a self-report that keeps every willing type in the future. → <code>eligible</code>: an outside or imported donation is verified and every interval has already ended. → deferral states and <code>self_deferred</code>: a deferral starts. → <code>age_limit_reached</code>.</td>
+<td><code>system</code></td>
+<td>Flag <code>first_time</code>; matched like <code>eligible</code> donors, with group-specific requests preferring confirmed groups (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>)</td>
+</tr>
+<tr>
+<td>Waiting period / <code>waiting_period</code></td>
+<td>Not eligible today for any willing type only because of intervals, caps or a plasma break (section 8.2). Not a deferral and never worded as one. The flag <code>soft_dates</code> marks a date held in the future only by soft inputs, shown as &quot;based on what you told us; the centre checks on the day&quot;.</td>
+<td>Self (per-type countdown, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>); Centre (hard and soft dates with the rules that produced them, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Other centres (at check-in, hard dates)</td>
+<td>→ <code>eligible</code>, or <code>prospective</code> when no record is verified: at 00:00 of the first date on which a willing type becomes eligible. → deferral states and <code>self_deferred</code>. → <code>age_limit_reached</code>.</td>
+<td><code>system</code></td>
+<td>Matched only for requests and appeals whose needed-by is on or after the date for the requested type (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>); availability for general alerts switches off (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447">RSP-06</a>); plans before the hard date are refused and plans before the soft date are warned and flagged &quot;verify at desk&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>)</td>
+</tr>
+<tr>
+<td>Self-deferred / <code>self_deferred</code></td>
+<td>The donor recorded a self-deferral after a self-check or travel check (<code>deferral.self_declared</code>, TS-16); advisory only (level L4).</td>
+<td>Self; Centre (as information at check-in and in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Other centres (at check-in only)</td>
+<td>→ the state computed without it: the self-deferral ends or is withdrawn, or a physician accepts the donor at a visit. → <code>temporarily_deferred</code>, <code>deferred_pending_review</code>, <code>permanently_deferred</code>: a centre deferral starts. → <code>age_limit_reached</code>.</td>
+<td><code>system</code></td>
+<td>Request alerts, appeals and recall paused (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>); donor-facing dates extended; booking never blocked, but bookings and intents are flagged &quot;verify at desk&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>)</td>
+</tr>
+<tr>
+<td>Temporarily deferred / <code>temporarily_deferred</code></td>
+<td>A centre-recorded deferral with a known end date blocks every willing type: a fixed duration, or until normalised with its minimum or retest date (01 §5.1; for example TD-03, TS-01).</td>
+<td>Self as the deferral&#39;s confidentiality class allows (01 §5.4: class A reason and end date; class B &quot;deferred until DATE, your centre can explain&quot;; class C nothing until staff contact, then &quot;please contact your centre&quot;); Centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a> per role, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>); Other centres (existence, class and end date only; until OD-05 is settled, &quot;deferred, contact issuing centre&quot;)</td>
+<td>→ <code>waiting_period</code>, <code>self_deferred</code>, <code>prospective</code> or <code>eligible</code>: the deferral ends at 00:00 of its end date, or is reinstated or cancelled (section 8.3). → <code>deferred_pending_review</code>, <code>permanently_deferred</code>: a stricter deferral starts. → <code>age_limit_reached</code>.</td>
+<td><code>system</code></td>
+<td>Request alerts, promotional messages, appeals and recall suppressed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>); future appointments, intents and pledge visits inside the deferral cancelled or released with reason <code>not_eligible_on_date</code> (section 6.3, invariant 7); reminder before the end for classes A and B (section 8.1.3) [health, B]</td>
+</tr>
+<tr>
+<td>Deferred pending review / <code>deferred_pending_review</code></td>
+<td>A centre-recorded deferral without an end date blocks every willing type: until confirmed, pending review, event-based or indefinite (01 §5.1), or a deferral past its retest date that ends only with a recorded result (for example TS-09, TS-10, TS-11, TS-13, TS-14, TS-15, PL-05).</td>
+<td>As <code>temporarily_deferred</code>, without an end date</td>
+<td>→ any less restrictive state: a recorded result or physician decision ends the deferral (section 8.3). → <code>temporarily_deferred</code>: the review sets a dated deferral. → <code>permanently_deferred</code>: a permanent deferral starts. → <code>age_limit_reached</code>.</td>
+<td><code>system</code></td>
+<td>As <code>temporarily_deferred</code>, without the end reminder; the review Task of the deferral stays open (section 8.3)</td>
+</tr>
+<tr>
+<td>Age limit reached / <code>age_limit_reached</code></td>
+<td>The donor has passed the upper donation age of the rule profile (from the 66th birthday by default, <code>eligibility.age.physician_approval_max_years</code>; 01 §4.1, CNF-18). Not a medical deferral and never worded as one.</td>
+<td>Self (a &quot;thank you&quot; home with history, documents and recognition); Centre; Other centres</td>
+<td>→ the state computed without the age rule: a corrected date of birth or a rule-profile change. Otherwise it stays.</td>
+<td><code>system</code></td>
+<td>One thank-you message [personal, T]; removed from matching, segments, recall and alerts; future appointments, intents and pledge visits cancelled or released with reason <code>not_eligible_on_date</code>; recognition, documents, teams and leaderboards unaffected</td>
+</tr>
+<tr>
+<td>Permanently deferred / <code>permanently_deferred</code></td>
+<td>A permanent deferral is active: a statutory PD code or a laboratory-driven PL-01 to PL-04 or PL-07 (01 §6); always class C.</td>
+<td>Self only &quot;not able to donate, please contact your centre&quot;, shown after the physician has spoken to the donor (01 §6.1); Centre (the reason for the issuing physician, other roles per <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>); Other centres (existence, class and &quot;permanent&quot;; until OD-05 is settled, &quot;deferred, contact issuing centre&quot;)</td>
+<td>→ the state computed without it: the permanent deferral is cancelled as an error with a second approval (01 R-PRM-01, section 8.3). Otherwise it stays.</td>
+<td><code>system</code></td>
+<td>Removed from matching, segments, recall, quarantine recall (01 R-QUA-05) and the rare-donor call list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209">DEF-08</a>); future appointments, intents and pledge visits cancelled or released without medical wording; never any automated message (01 N-01); recognition unaffected except rule C-4 (section 7.5)</td>
+</tr>
+</tbody></table>
+<p><strong>Flags on donor status.</strong> <code>soft_dates</code>: a date is held in the future only by soft inputs (section 8.2). <code>first_time</code>: no verified donation, or <code>lapsed</code>; the first-time questionnaire variant and first-time age caps apply (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622994">RUL-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543">RUL-05</a>). <code>lapsed</code>: the last verified donation is older than <code>eligibility.lapsed_after_months</code>; feeds win-back and recall segments (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754033">LCY-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671">OUT-04</a>). <code>age_approval_needed</code>: aged 61 to 65 without a valid physician approval; booking and intents are allowed with &quot;physician approval at the desk&quot;, and a first-time donor in this band is accepted only at fixed sites (01 §4.1). <code>review_before_next_donation</code>: set by an adverse reaction (01 R-ADV-04, section 7.4); shown at check-in. <code>contact_restricted</code>: the account may receive only transactional messages and is not matched (suspension, deletion pending, death or a dormant-number challenge; sections 10.1 and 15). <code>pledge_restricted</code>: a sanction in force limits pledging or booking (section 13.2, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, V1); the donor may still walk in. The home cards &quot;results pending&quot; and &quot;plasma return due&quot; come from section 7.3; they are not donor status states.</p>
+<h4>8.1.2 Invariants</h4>
+<ol>
+<li>Donor status is derived only (rule R-10). Staff and donors change its inputs (record or reverse a donation, apply or end a deferral, save a self-deferral, correct a date of birth), never the state.</li>
+<li>The headline precedence above is fixed; every state is recomputed when an input changes: a verified donation added or reversed; a deferral applied, ended, reinstated or cancelled; a self-deferral saved or withdrawn; a date reached; date of birth, sex or identity level changed; willing types changed; a programme qualification gained or expired (V1); a rule-profile change (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a>, V1).</li>
+<li>The physician&#39;s decision on the day overrides any platform status (rule R-11): a donor shown <code>eligible</code> may be deferred at the desk, and a donor shown <code>self_deferred</code> or with <code>soft_dates</code> may be accepted.</li>
+<li>Soft inputs never produce a centre deferral state and never hard-block; only verified donations and centre-recorded deferrals do (01 R-OVR-03).</li>
+<li>Wording: a waiting period is never called a deferral; deferral wording follows the confidentiality class (01 §5.4); <code>age_limit_reached</code> is never worded as medical. Before staff contact a class C deferral is not shown to the donor: the headline keeps its previous wording, alerts and campaigns stop silently, and a booking or pledge attempt returns only the neutral &quot;please contact your centre&quot; (rule R-12).</li>
+<li>&quot;You can donate again&quot; and &quot;eligible again&quot; are sent once per entry into <code>eligible</code> (or <code>prospective</code>), never when a deferral ends while a waiting period still applies. An entry caused by cancelling an erroneous deferral sends only a neutral correction notice, and only when the donor had been told of the deferral.</li>
+<li>Requesters, invitees, hosts and the public never see donor status; matching shows them only donors who may be asked. Other centres see deferrals only in the minimised form (OD-05).</li>
+<li>Account restrictions and sanctions are flags, never headline states: a suspended or sanctioned donor who walks in is served by the centre on medical grounds alone.</li>
+<li>Under-18s have no donor status: donor registration is blocked under 18 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>) and pre-member accounts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561">LCY-05</a>, V2) never enter this machine.</li>
+</ol>
+<h4>8.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Daily recomputation</td>
+<td>00:00 every day (rule R-5)</td>
+<td>Date-driven transitions take effect at the start of the date</td>
+</tr>
+<tr>
+<td>Interval-end notice</td>
+<td>morning of the first eligible date, outside quiet hours</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a> message [personal, B]</td>
+</tr>
+<tr>
+<td>Deferral-end reminder (<code>donor_status.deferral_end_reminder_days</code>)</td>
+<td>7 days before the end of a dated class A or B deferral (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>)</td>
+<td>Reminder [health, B]</td>
+</tr>
+<tr>
+<td>Lapse (<code>eligibility.lapsed_after_months</code>)</td>
+<td>24 months after the last verified donation</td>
+<td>Flag <code>lapsed</code></td>
+</tr>
+<tr>
+<td>Routine upper age (<code>eligibility.age.routine_max_years</code>)</td>
+<td>from the 61st birthday</td>
+<td>Flag <code>age_approval_needed</code> while no valid approval exists</td>
+</tr>
+<tr>
+<td>Validity of the physician&#39;s age approval (<code>eligibility.age.physician_approval_validity_months</code>)</td>
+<td>12 months</td>
+<td>Flag <code>age_approval_needed</code> returns</td>
+</tr>
+<tr>
+<td>Upper age limit (<code>eligibility.age.physician_approval_max_years</code>)</td>
+<td>from the 66th birthday</td>
+<td>→ <code>age_limit_reached</code></td>
+</tr>
+</tbody></table>
+<h3>8.2 Next-eligible-date derivation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>) as it affects status</h3>
+<p><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a> owns the calculation (01 §3, rule R-INT-01). This section fixes which inputs it reads, which inputs may block, and how the result drives <code>donor_status</code>. Two dates are computed for every donation type: the <strong>hard date</strong> from hard inputs only, and the <strong>soft date</strong> from hard and soft inputs together, so the soft date is never earlier than the hard date. This is a derivation, not a lifecycle, so it has no states table.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Kind</th>
+<th>Effect on the date for donation type T</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Verified donation of any source (centre-recorded, certificate-verified, claimed import), including <code>under_collected</code> records (01 R-INT-04)</td>
+<td>Hard</td>
+<td>Collection date plus the interval from its type to T (01 §3.3), sex-specific; a multicomponent procedure uses the longest component interval (R-INT-03); an autologous donation starts the whole-blood interval (R-INT-06)</td>
+</tr>
+<tr>
+<td>Annual caps, plasma volume and the plasma break (01 §3.4, R-INT-09, R-INT-10)</td>
+<td>Hard</td>
+<td>The first date on which the rolling 365-day window allows another donation of T</td>
+</tr>
+<tr>
+<td>Unclaimed import (section 7.2)</td>
+<td>Hard, at the importing centre&#39;s desk only</td>
+<td>As a verified donation</td>
+</tr>
+<tr>
+<td>Active centre-recorded deferral that applies to T (section 8.3)</td>
+<td>Hard</td>
+<td>Its end date; for an undated deferral, &quot;not before a decision&quot;</td>
+</tr>
+<tr>
+<td>Missing or expired clearance or programme qualification (01 §4.3, R-CLR-01; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>, V1)</td>
+<td>Hard, for that programme type only</td>
+<td>The type is hidden in booking until the clearance is provided</td>
+</tr>
+<tr>
+<td>Self-reported donation in <code>pending_verification</code>, or in <code>rejected</code> for any reason other than a duplicate</td>
+<td>Soft</td>
+<td>As a verified donation of the claimed type and date (01 R-INT-07)</td>
+</tr>
+<tr>
+<td>Self-declared deferral (TS-16)</td>
+<td>Soft</td>
+<td>Its end date</td>
+</tr>
+<tr>
+<td>Home questionnaire answers (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479">APT-05</a>, V1)</td>
+<td>Soft, for that day only</td>
+<td>Flags for the screener; no date</td>
+</tr>
+<tr>
+<td>Planned appointments, intents and pledge visits</td>
+<td>Provisional</td>
+<td>Each counts as a donation of its type on its date when later plans are validated (sections 4.2 and 6.3); never changes the status</td>
+</tr>
+<tr>
+<td><code>samples_only</code>, <code>deferred_at_screening</code>, <code>aborted</code> and <code>left_without_donating</code> attendances</td>
+<td>None</td>
+<td>Start no interval (01 R-INT-05)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Reader</th>
+<th>Date used</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Donor home and interval calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>)</td>
+<td>Soft date, labelled when it differs from the hard date</td>
+<td>Countdown per type</td>
+</tr>
+<tr>
+<td>Matching, alerts, segments and recall (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671">OUT-04</a>)</td>
+<td>Soft date</td>
+<td>Matched when the soft date for the requested type is on or before the needed-by date</td>
+</tr>
+<tr>
+<td>Booking, intents and pledges (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>)</td>
+<td>Hard date blocks; soft date warns</td>
+<td>A plan before the hard date is refused; a plan between the hard and soft dates is allowed and flagged &quot;verify at desk&quot;</td>
+</tr>
+<tr>
+<td>Desk and staff record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>)</td>
+<td>Hard date as the rule result; soft inputs shown as information</td>
+<td>The physician decides (01 R-SCR-03)</td>
+</tr>
+<tr>
+<td>Interval-end notice (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>)</td>
+<td>Soft date</td>
+<td>Sent when the soft date of a willing type arrives</td>
+</tr>
+</tbody></table>
+<p><strong>How the dates set the status.</strong></p>
+<ol>
+<li>Deferral states come from deferral records (section 8.3), not from dates: a dated centre deferral gives <code>temporarily_deferred</code> until its end date, an undated one <code>deferred_pending_review</code> and a self-declared one <code>self_deferred</code>; <code>age_limit_reached</code> comes from the age rule; the precedence of section 8.1 decides between them.</li>
+<li>When no deferral blocks every willing type and the soft date of every willing type is after today, the status is <code>waiting_period</code>; the flag <code>soft_dates</code> is set when the hard date of at least one willing type is today or earlier.</li>
+<li>Otherwise the status is <code>eligible</code>, or <code>prospective</code> when no verified donation exists.</li>
+<li>Willing types are the types the donor is willing to give (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447">RSP-06</a>) and that a reachable centre offers; programme types count only with a valid qualification from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>) and are shown &quot;checked at the desk&quot; before it.</li>
+<li>Dates are calendar dates in Asia/Tashkent and a donor becomes eligible at 00:00 of the date (01 §1.4, rule R-5); &quot;per year&quot; means the rolling 365 days ending on the planned donation date (R-DATE-06, CNF-14).</li>
+<li>While the donor&#39;s sex is not verified (identity level below 2 and not checked at a desk), the stricter female intervals and caps apply to donor-facing dates (01 R-INT-08).</li>
+<li>A reversed record or a cancelled deferral recomputes the dates at once; when a date moves earlier, only the interval-end notice is sent, and only if the new date has already arrived.</li>
+<li>A rule-profile change (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689">CFG-01</a>, V1) recomputes every affected donor, and donors whose date changes are told [personal, B].</li>
+</ol>
+<h3>8.3 Deferral record (<code>deferral</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>; self-deferral <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>)</h3>
+<p>A deferral record says that a donor may not donate some or all donation types for a time or for life, for a coded reason from the deferral catalogue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557511">RUL-03</a>; 01 §5 and §6). Each record carries one code and its catalogue version, the duration type, start date, end rule and, when the duration type has one, end date, the donation types it covers, the confidentiality class, the issuing centre and physician, and the flag <code>donor_informed</code>. Centre deferrals come from the physician&#39;s screening decision (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996">DNR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623">DNR-03</a>), a later physician decision, laboratory results (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721313">DEF-03</a>), an adverse-reaction rule (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202">DNR-05</a>), a look-back case (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819505">DEF-07</a>) or the first pass of a legacy import (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>). Self-declared deferrals come from the donor&#39;s self-check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754017">ELG-03</a>). Happy paths: centre deferral <code>active → ended</code>; self-deferral <code>self_declared → ended</code>.</p>
+<h4>8.3.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Self-declared / <code>self_declared</code></td>
+<td>The donor recorded a self-deferral after a self-check or a travel, medication or vaccine check (TS-16, advisory level L4), with the code and end date the check produced; an unknown start date starts today (01 R-DATE-07).</td>
+<td>Self (reason and end date); Centre (any centre where the donor checks in, as information for the physician, and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>)</td>
+<td>→ <code>ended</code>: the end date arrives, a physician accepts the donor at a visit (reason <code>cleared_at_visit</code>), or a centre deferral replaces it (reason <code>superseded</code>). → <code>withdrawn</code>: the donor removes it.</td>
+<td><code>donor</code>, <code>centre_physician</code>, <code>system</code></td>
+<td><code>donor_status</code> → <code>self_deferred</code> (section 8.1): alerts paused, donor-facing dates extended, booking never blocked</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>A centre deferral in force.</td>
+<td>Self as the class allows (01 §5.4) and only once <code>donor_informed</code> is set; Centre (the issuing physician: code, reason and notes; other roles of that centre per <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>); Other centres (existence, class and end date only, never the reason, each read logged; until OD-05 is settled, &quot;deferred, contact issuing centre&quot;)</td>
+<td>→ <code>ended</code>: the end rule is met (a fixed or until-normalised end date reached at 00:00; a confirmatory or retest result clears it; a physician completes the review; the named event happens), or a new record with another code or end rule replaces it (reason <code>superseded</code>). → <code>reinstated</code>: a physician ends it early on medical grounds with a reason, only where the act allows (01 R-DEF-03); never for a permanent deferral. → <code>cancelled</code>: entered in error (wrong donor, sample mix-up, data-entry error) with a written reason; a permanent deferral also needs a second approval (01 R-PRM-01, CNF-39). Lengthening the end date of the same code is an audited edit that keeps the state.</td>
+<td><code>centre_physician</code>, <code>centre_lab</code> (recorded results that carry a laboratory-driven code, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721313">DEF-03</a>), <code>centre_admin</code> (legacy import pass 1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>), <code>system</code> (end dates; adverse-reaction rule R-ADV-05; look-back TS-14)</td>
+<td>On entry: donor status and next-eligible dates recomputed (sections 8.1, 8.2); future appointments and intents inside the deferral → <code>appointment.cancelled_by_centre</code> or <code>walk_in_intent.cancelled</code> (reason <code>not_eligible_on_date</code>) and pledge visits → <code>pledge.released</code> (section 6.3, invariant 7); alerts, appeals, recall and rare-donor call-ups suppressed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209">DEF-08</a>); notice by class: A automated with reason and end date [health, T]; B automated without the reason [health, T], for laboratory-driven codes only after the physician confirms; C no automated notice, a staff-contact Task (01 N-02), and plan-cancellation notices say only &quot;please contact your centre&quot;; a type-limited deferral suspends that programme qualification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>); a PL-01 exclusion is reported by the centre to the Unified Donor Centre at close-out (01 N-07)</td>
+</tr>
+<tr>
+<td>Ended / <code>ended</code></td>
+<td>The deferral ran its course or was replaced: end date reached, a result cleared it, the review was completed, the event happened, a self-deferral ended or was cleared at a visit, or a new record superseded it (linked).</td>
+<td>Self (in history, as the class allows); Centre; Other centres (existence and dates only)</td>
+<td>Terminal; a new deferral is a new record.</td>
+<td><code>system</code>, <code>centre_physician</code>, <code>centre_lab</code></td>
+<td>Donor status recomputed; &quot;eligible again&quot; only when the donor actually becomes eligible (section 8.1.2, invariant 6) [health, B]; a suspended programme qualification is restored if still valid (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076">DEF-06</a>)</td>
+</tr>
+<tr>
+<td>Reinstated / <code>reinstated</code></td>
+<td>A physician ended a temporary or pending-review deferral before its rule would have ended it, with sign-off and a reason (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>).</td>
+<td>As <code>ended</code></td>
+<td>Terminal.</td>
+<td><code>centre_physician</code></td>
+<td>As <code>ended</code>; the physician and reason are audited (01 R-OVR-02)</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>The record should never have existed: wrong donor, sample mix-up or data-entry error.</td>
+<td>Self only when <code>donor_informed</code> was set; Centre (audit); removed from the view of other centres</td>
+<td>Terminal.</td>
+<td><code>centre_physician</code> (with a second approval for a permanent deferral)</td>
+<td>Donor status recomputed as if the record had never applied; a neutral correction notice when <code>donor_informed</code> was set [health, T]; plans cancelled because of it are not restored, and the donor is invited to plan again; a cancelled PL-01 is corrected with the Unified Donor Centre by the centre (01 N-07)</td>
+</tr>
+<tr>
+<td>Withdrawn / <code>withdrawn</code></td>
+<td>The donor removed their own self-declared deferral.</td>
+<td>Self; Centre (history at check-in)</td>
+<td>Terminal.</td>
+<td><code>donor</code></td>
+<td>Donor status recomputed</td>
+</tr>
+</tbody></table>
+<p><strong>Flags on a deferral record.</strong> <code>donor_informed</code>: the donor has been told, automatically for classes A and B or by recorded staff contact for class C; until it is set the donor&#39;s view does not show the deferral (rule R-12). <code>imported</code>: loaded from a legacy registry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>); keeps the issuing centre and date (01 R-PRM-02). <code>type_limited</code>: applies only to the donation types it names (01 R-DEF-02).</p>
+<h4>8.3.2 Invariants</h4>
+<ol>
+<li>Only authorised centre roles create centre deferrals (rule R-11): the physician at or after screening, the laboratory through recorded results that carry a laboratory-driven code, the import of the centre&#39;s own registry, and the configured reaction and look-back rules. Donors create only self-declared records, which never block.</li>
+<li>Every active record has exactly one catalogue code with its version, a duration type, a start date, an end rule, an end date when the duration type has one, the donation types it covers, a confidentiality class and an issuing centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557511">RUL-03</a>).</li>
+<li>With several active deferrals the latest end applies and a permanent deferral overrides all others (01 R-DEF-01); each record keeps its own lifecycle.</li>
+<li>A permanent deferral is never reinstated; it can only be cancelled as an error, with a written reason and a second approval (01 R-PRM-01). Indefinite deferrals end only by a recorded physician decision (01 R-PRM-03); until-normalised deferrals end at their minimum or retest date because the next visit measures again.</li>
+<li>Class C deferrals never trigger an automated message of any kind (01 N-01, N-02), and no deferral message carries medical words by SMS (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>).</li>
+<li>Other centres see only existence, class and end date, never the reason; every cross-centre read is audited (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a>); until OD-05 is settled they see &quot;deferred, contact issuing centre&quot;. Exclusion reports to the Unified Donor Centre are made by the centre, not by the platform (01 N-07).</li>
+<li>Imported deferrals apply to the person keyed by PINFL or document number before any account exists; pass 1 of the import must be complete before public donor registration opens in the centre&#39;s region (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>, section 9.1).</li>
+<li>A medical deferral, pregnancy included, is never a reliability event, and plans it cancels are centre-side cancellations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>; sections 4 and 6).</li>
+<li>A self-declared deferral never appears to other centres as a deferral, never counts in deferral KPIs (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060">RPT-01</a>) and never blocks booking, pledging or check-in.</li>
+<li>Deferrals never change recognition, except rule C-4 of section 7.5.</li>
+</ol>
+<h4>8.3.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed end</td>
+<td>00:00 of the end date (01 §1.4)</td>
+<td>→ <code>ended</code></td>
+</tr>
+<tr>
+<td>Until-normalised minimum (<code>deferral.low_hb_min_days</code>, <code>deferral.apheresis_labs_min_days</code>, <code>deferral.alt_min_days</code>)</td>
+<td>30 days, giving the retest date</td>
+<td>→ <code>ended</code> at 00:00 of the retest date; the next visit measures again</td>
+</tr>
+<tr>
+<td>Indeterminate-result retest (<code>result.indeterminate_retest_after_days</code>)</td>
+<td>120 days</td>
+<td>Retest Task; the record stays <code>active</code> until the result (01 result R-05)</td>
+</tr>
+<tr>
+<td>Alloantibody retest (<code>result.alloantibody_retest_after_days</code>)</td>
+<td>180 days</td>
+<td>Retest Task; the record stays <code>active</code> until the result (01 result R-11)</td>
+</tr>
+<tr>
+<td>Pending-review reminder (<code>deferral.review_due_working_days</code>)</td>
+<td>10 working days without a decision</td>
+<td>Task to the issuing physician, repeated weekly</td>
+</tr>
+<tr>
+<td>Class C staff contact (<code>result.positive_contact_task_due_working_days</code>)</td>
+<td>5 working days</td>
+<td>Staff-contact Task escalated to the centre&#39;s medical lead</td>
+</tr>
+<tr>
+<td>End reminder (<code>donor_status.deferral_end_reminder_days</code>)</td>
+<td>7 days before a dated class A or B end</td>
+<td>Reminder [health, B] (section 8.1)</td>
+</tr>
+<tr>
+<td>Self-declared default end (<code>deferral.self_declared_default_days</code>)</td>
+<td>30 days when the self-check gives no end date</td>
+<td>→ <code>ended</code>, with a prompt to repeat the self-check</td>
+</tr>
+</tbody></table>
+<h3>8.4 Identity level (<code>identity_level</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>)</h3>
+<p>The identity level says how far the platform trusts that an account belongs to the person it names (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>): level 0 phone only, level 1 self-declared PINFL plus document, level 2 state-verified through OneID or MyID (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>, V1). The PINFL is the person key; foreigners without a PINFL are keyed on their document number (03-uzbekistan-context §4). The level travels in the donor card QR payload (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105">DPR-03</a>) and gates actions; it says nothing about medical eligibility. Happy path: <code>level_0 → level_1 → level_2</code>. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> owns the full gating matrix; the summary below lists only what the readers of this machine check.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Minimum level</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Register as a donor, run the self-check, declare a walk-in intent, book an appointment (identity checked at the desk), post an anonymised or guest request</td>
+<td>0</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a></td>
+</tr>
+<tr>
+<td>Pledge for a request (proposed reading of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, 00-glossary-and-roles.md §6.2, PR-1); accept a delegation; post a request that names the patient or shows a photo</td>
+<td>1</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a></td>
+</tr>
+<tr>
+<td>Receive platform documents with a verification code and run Faxriy counters (both the proposed reading of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, PR-1); claim imported records in the app (the document number must match the import)</td>
+<td>1</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a></td>
+</tr>
+<tr>
+<td>Use sex and date of birth from the PINFL for intervals and age rules; sign the health-data consent electronically</td>
+<td>2 (V1)</td>
+<td>03-uzbekistan-context §4, 01 R-INT-08, OD-09</td>
+</tr>
+</tbody></table>
+<h4>8.4.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Phone only / <code>level_0</code></td>
+<td>A verified phone number (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>), including a non-+998 number verified through Telegram; no PINFL or document recorded.</td>
+<td>Self (the level and what it unlocks); Centre (at check-in, in the QR payload and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688402">USR-01</a>); requesters and the public never see the level, only the verified mark that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a> define</td>
+<td>→ <code>level_1</code>: the person enters a PINFL (or, for a foreigner without one, a document number) and an identity document, or the registrar records them at check-in (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>). → <code>level_2</code>: a OneID login or MyID check succeeds (V1). → <code>under_review</code>: the PINFL or document number is already bound to another account (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>).</td>
+<td>Account holder (<code>donor</code>, <code>requester</code>), <code>centre_registrar</code>, <code>system</code> (OneID or MyID result; duplicate detection)</td>
+<td>Gated actions show an &quot;add your PINFL&quot; step; no imported data is shown</td>
+</tr>
+<tr>
+<td>Self-declared / <code>level_1</code></td>
+<td>A PINFL (14 digits; a failed check digit only prompts a re-check until the layout is confirmed, 03-uzbekistan-context §4) or a foreign document number, plus document type and number and names in both scripts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753841">LOC-02</a>). The flag <code>desk_checked</code> records that a registrar compared the document at check-in (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>).</td>
+<td>As <code>level_0</code></td>
+<td>→ <code>level_2</code>: OneID or MyID verification succeeds (V1). → <code>under_review</code>: a duplicate PINFL or document, a name or date-of-birth mismatch at the desk or against state data, or a dispute.</td>
+<td>Account holder, <code>centre_registrar</code>, <code>system</code></td>
+<td>Duplicate check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>); a PINFL match with unclaimed imports shows the claim prompt (section 7.2); Faxriy counters start (section 7.5, rule C-5); pledging, delegation, named requests and documents unlocked</td>
+</tr>
+<tr>
+<td>State-verified / <code>level_2</code></td>
+<td>A OneID login or MyID face check matched the PINFL; PINFL, passport data, full name, date of birth and address were imported with consent; only the result, token and attributes are stored, never images or biometric templates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>).</td>
+<td>As <code>level_0</code></td>
+<td>→ <code>level_1</code>: a document change (new passport or ID card) awaits re-verification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>); the PINFL binding stays. → <code>under_review</code>: a mismatch with state data or a dispute.</td>
+<td>Account holder, <code>system</code></td>
+<td>Verified sex and date of birth replace the declared values: the stricter interval assumption ends (01 R-INT-08), age rules use the verified date and a verified age under 18 blocks the donor profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>); the electronic-signature route for health-data consent opens (OD-09)</td>
+</tr>
+<tr>
+<td>Under review / <code>under_review</code></td>
+<td>The identity is disputed: the PINFL or document is bound to another account, the desk or state data shows a mismatch, a merge is disputed, or impersonation is suspected. Existing records stay; gated actions pause.</td>
+<td>Self (&quot;we are checking your identity&quot;, with the support route); Centre (check-in flag &quot;identity under review, check the document&quot;); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> queue)</td>
+<td>→ <code>level_0</code>, <code>level_1</code> or <code>level_2</code>: the review clears or corrects the binding (a PINFL found to belong to another person is removed and the account returns to <code>level_0</code>). A merge of duplicate accounts moves the records to the surviving account; the merged-away account ends through the account machine (section 10.1).</td>
+<td><code>platform_admin</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>; 00-glossary-and-roles.md §4.6, M43), <code>system</code></td>
+<td>Task in the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a> queue; before a merge both accounts are told on all channels and a dispute window opens, and the merge stays reversible for a set period (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a>); after a merge recognition is recalculated and duplicate records are reversed (sections 7.2, 7.5); while under review the account acts as <code>level_0</code> for gated actions, no documents are issued and Faxriy counters are frozen</td>
+</tr>
+</tbody></table>
+<h4>8.4.2 Invariants</h4>
+<ol>
+<li>One verified person, one account: a PINFL or document number is bound to at most one account at a time, and a second binding attempt goes to <code>under_review</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>).</li>
+<li>Self-declaration raises the level to 1 at most; level 2 comes only from a OneID or MyID result (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>). A desk check sets <code>desk_checked</code>, never level 2.</li>
+<li>The level never drops silently: a downgrade passes through <code>under_review</code> or is a document re-verification (<code>level_2 → level_1</code>), and the person is told [personal, T].</li>
+<li>Images and biometric templates are never stored; only the verification result, token and identity attributes (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>).</li>
+<li>Sex and date of birth are derived from the PINFL only at level 2 (03-uzbekistan-context §4); below it the declared values are used, and an unverified sex makes donor-facing dates use the stricter female values (01 R-INT-08).</li>
+<li>At the desk the identity document decides (01 R-SCR-01; Regulation 2556 Art. 12): a mismatch with the account&#39;s PINFL or name moves the account to <code>under_review</code>, and the visit continues on the identity of the document.</li>
+<li>A phone change (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>) does not change the level; dormant-number re-verification belongs to the account (section 10.1).</li>
+<li>A level change recomputes everything that reads it: matching filters (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>), Faxriy counting (section 7.5), document issuance (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>) and claim prompts (section 7.2).</li>
+<li>Staff see the level with its source (self-declared, desk-checked, state-verified); requesters and the public see at most the verified mark that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a> define, never a PINFL or document number.</li>
+</ol>
+<h4>8.4.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Review SLA (<code>identity_level.review_sla_working_days</code>)</td>
+<td>5 working days in <code>under_review</code></td>
+<td>Task escalated to the platform admin</td>
+</tr>
+<tr>
+<td>Merge dispute window (<code>account.merge_dispute_days</code>, section 10.1.3)</td>
+<td>14 days after both accounts are told (proposed)</td>
+<td>Without a dispute the merge proceeds</td>
+</tr>
+<tr>
+<td>Merge reversal window (<code>account.merge_reversal_days</code>, section 10.1.3)</td>
+<td>90 days after the merge (proposed)</td>
+<td>The merge can be reversed; afterwards it is final</td>
+</tr>
+<tr>
+<td>Document re-verification</td>
+<td>at the next gated action after a document change (V1)</td>
+<td>Prompt to verify again; the account stays at <code>level_1</code> until then</td>
+</tr>
+</tbody></table>

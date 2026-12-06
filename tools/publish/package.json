@@ -1,0 +1,9 @@
+{
+  "name": "bedonor-publish-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Convert the Bedonor docs/ Markdown into Confluence pages",
+  "dependencies": {
+    "marked": "^12.0.2"
+  }
+}

@@ -1,0 +1,588 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §2.14]).</em></p>
+<h2>2. Part A — Glossary</h2>
+<p>Each table gives the English term in bold with the Uzbek (Latin) and Russian equivalents in parentheses, a definition that PRDs use verbatim, and the inventory features, research reports or legal acts the term comes from. Terms are grouped by domain. Numbers are given only where they are part of a legal definition and are then repeated in <code>01-domain-rules</code> with a parameter name; a PRD always uses the parameter, never the number in this table.</p>
+<h3>2.14 Trust, safety and moderation</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Moderation report</strong> (qoidabuzarlik haqida xabar / сообщение о нарушении)</td>
+<td>One item in the global moderation queue about one subject (a request, account, profile text or photo, organisation, team, event page, relayed message, or a channel or bot that may be impersonating Bedonor), raised by a user report with a reason code, an auto-hold, a pattern detector, a capped resubmission, an access-anomaly alert or staff. Further reports about the same subject attach to the open item. Its states are <code>report</code> in <code>02-lifecycles</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330"><code>TRS-01</code></a>, [02 §13.1]</td>
+</tr>
+<tr>
+<td><strong>Global moderation queue</strong> (umumiy moderatsiya navbati / общая очередь модерации)</td>
+<td>The operator&#39;s queue of reports, held content and escalated requests that platform moderators triage within an SLA. A centre&#39;s moderation of blood requests is a separate inbox (section 2.2 Request moderation).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330"><code>TRS-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Auto-hold</strong> (avtomatik to&#39;xtatib turish / автоматическое удержание)</td>
+<td>The automatic holding of user text or images that contain phone or card numbers, bank names, money or transport wording, links or listed profanity until a platform moderator clears them; held content is never public.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322"><code>SAF-05</code></a>, [02 §3.1] (flag <code>on_hold</code>)</td>
+</tr>
+<tr>
+<td><strong>PII checklist</strong> (shaxsiy ma&#39;lumotlar nazorat ro&#39;yxati / чек-лист персональных данных)</td>
+<td>The checklist a centre moderator completes before approving a request, so that no patient name, diagnosis, phone number or other personal data reaches a public surface.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322"><code>SAF-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Sanction</strong> (sanksiya / санкция)</td>
+<td>One restriction on one account under the single model of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>: a warning, a cooling-off, a suspension or a ban, each with a reason code, the actions it blocks, a start and, except for a ban, an end. Its states are <code>sanction</code> in <code>02-lifecycles</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140"><code>USR-04</code></a>, [02 §13.2]</td>
+</tr>
+<tr>
+<td><strong>Warning</strong> (ogohlantirish / предупреждение)</td>
+<td>A recorded sanction that restricts nothing but counts on the sanction ladder for its memory period.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Cooling-off</strong> (vaqtinchalik cheklov / временное ограничение)</td>
+<td>A sanction that blocks named actions, such as pledging or posting requests, for a period while the account stays active (account flag <code>restricted</code>).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>, [02 §10.1]</td>
+</tr>
+<tr>
+<td><strong>Suspension</strong> (hisobni vaqtincha to&#39;xtatish / приостановка учётной записи)</td>
+<td>A sanction that limits the account to its own data, documents, data rights and the appeal route until its end date and starts the suspension cascade.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140"><code>USR-04</code></a>, [02 §10.1], [02 §15]</td>
+</tr>
+<tr>
+<td><strong>Ban</strong> (hisobni doimiy bloklash / бессрочная блокировка)</td>
+<td>A permanent sanction for fraud, scams, impersonation, harassment or ban evasion. While it stands the phone, the PINFL or document and known devices are refused for new registrations; it always needs a second reviewer.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140"><code>USR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188"><code>TRS-03</code></a>, [02 §13.2]</td>
+</tr>
+<tr>
+<td><strong>Sanction ladder</strong> (sanksiyalar zinapoyasi / лестница санкций)</td>
+<td>The graduated path from warning to cooling-off to suspension after review, fed by reliability events and moderation findings.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Reliability event</strong> (ishonchlilik hodisasi / событие надёжности)</td>
+<td>A recorded failure to keep a firm commitment: a pledge or appointment no-show, a late pledge withdrawal or late appointment cancellation, or a stale request. Centre-side cancellations, medical deferrals, pregnancy, released pledges and lapsed walk-in intents never count.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>, [02 §4.2], [02 §6.3]</td>
+</tr>
+<tr>
+<td><strong>Reliability standing</strong> (ishonchlilik ko&#39;rsatkichi / показатель надёжности)</td>
+<td>What a person sees of their own reliability events and ladder position; it is never shown to anyone else.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Appeal against a decision</strong> (qarorga e&#39;tiroz / обжалование решения)</td>
+<td>A request by the person affected that someone who did not take a decision review it: a request rejection or removal, a content action, a sanction, or a recognition or leaderboard exclusion. Medical decisions are never appealed on the platform. Its states are <code>appeal</code> in <code>02-lifecycles</code>; it is never a shortage appeal (section 2.8).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a>, [02 §13.3]</td>
+</tr>
+<tr>
+<td><strong>Personal block</strong> (shaxsiy bloklash / личная блокировка)</td>
+<td>One person&#39;s block on another account, effective at once, which stops contact and matching between the two; it is not a report.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Scam warning</strong> (firibgarlikdan ogohlantirish / предупреждение о мошенничестве)</td>
+<td>The fixed notice on every request, pledge and contact screen that no money changes hands between users and that requests for &quot;transport money&quot; are scams.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, persona P3</td>
+</tr>
+<tr>
+<td><strong>Impersonation</strong> (o&#39;zini boshqa shaxs qilib ko&#39;rsatish / выдача себя за другого)</td>
+<td>Posing as Bedonor, a centre, a hospital or another person, including look-alike bots and channels; handled as a report and, from V1, as a fraud case with a takedown workflow.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188"><code>TRS-03</code></a>, [03 §6]</td>
+</tr>
+<tr>
+<td><strong>Pattern detection</strong> (shubhali holatlarni aniqlash / выявление подозрительных шаблонов)</td>
+<td>Automatic flags for scam and fraud patterns: one phone on many requests, cloned stories, rapid pledge and no-show cycles, repeated &quot;unknown relation&quot; replacement donors.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188"><code>TRS-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Blocklist</strong> (qora ro&#39;yxat / чёрный список)</td>
+<td>The phones, documents and devices refused for new registrations after a ban or a fraud finding.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188"><code>TRS-03</code></a> (V1), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073"><code>SAF-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Verified mark</strong> (tasdiqlangan belgi / отметка «проверено»)</td>
+<td>The mark shown on a verified organisation, hospital department or official channel. Requesters and the public never see a person&#39;s identity level, only this mark where <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431"><code>DPR-08</code></a> define it.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751"><code>USR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431"><code>DPR-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Platform evidence queue</strong> (platformaning dalillarni tekshirish navbati / очередь проверки доказательств платформы)</td>
+<td>The platform-side queue for self-reported donations that no connected centre can verify, worked by evidence reviewers (section 4.4).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a></td>
+</tr>
+<tr>
+<td><strong>External request intake</strong> (tashqi so&#39;rovlarni qabul qilish / приём внешних запросов)</td>
+<td>Capturing &quot;qon kerak&quot; posts that circulate in Telegram groups and social media and converting them into moderated requests.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754305"><code>TRS-05</code></a> (V2), [03 §12]</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h3>2.15 Rules, configuration and reference data</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Parameter</strong> (parametr / параметр)</td>
+<td>A named configurable value with a dotted lowercase name, a unit suffix, a default, its source and status, and an effective date. Medical, legal and recognition parameters live in <code>01-domain-rules</code>; lifecycle timers and limits live in <code>02-lifecycles</code> section 16. PRDs cite the name, never the value (section 5.5 RF-2).</td>
+<td>[01 §1.3], [02 §16], section 7</td>
+</tr>
+<tr>
+<td><strong>Rule code</strong> (qoida kodi / код правила)</td>
+<td>The identifier of a rule: deferral codes (TD, TS, PD, PL), questionnaire codes (Q, PQ, D), rule families such as R-INT or R-SCR, result codes (R-01 to R-14), notification rules (N-01 to N-08) and matching rules (M-01 to M-08) in <code>01-domain-rules</code>; the machine rules R-1 to R-12, counting rules C-1 to C-12 and cascade rules CS-1 to CS-8 in <code>02-lifecycles</code>.</td>
+<td>[01 §1], section 7.7</td>
+</tr>
+<tr>
+<td><strong>Rule strength</strong> (qoida kuchi / сила правила)</td>
+<td>The level of a rule in <code>01-domain-rules</code> §1.5: L1 legal hard stop, L2 legal with physician exception, L3 clinical default, L4 advisory.</td>
+<td>[01 §1.5]</td>
+</tr>
+<tr>
+<td><strong>Confirmation item</strong> (tasdiqlanadigan band / пункт подтверждения)</td>
+<td>A row (CNF-nn) of the confirmation register of <code>01-domain-rules</code> §17 that names a value the Ministry of Health, the RBTC or legal must confirm; PRDs assume its default until then.</td>
+<td>[01 §17]</td>
+</tr>
+<tr>
+<td><strong>Open decision</strong> (ochiq qaror / открытое решение)</td>
+<td>A row (OD-nn) of <code>04-open-decisions-register</code>: a policy unknown with an owner and the default that PRDs assume until the owner decides.</td>
+<td><code>04-open-decisions-register</code>, section 5.5 RF-1</td>
+</tr>
+<tr>
+<td><strong>Effective date</strong> (kuchga kirish sanasi / дата вступления в силу)</td>
+<td>The date from which a version of a rule, catalogue, text or constant applies; a change never applies retroactively unless its version says so.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786721"><code>PRA-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Seeded configuration</strong> (boshlang&#39;ich sozlamalar / начальная конфигурация)</td>
+<td>Configuration loaded from versioned files at launch, such as the rule profile, translations, reason codes and milestone items, before its editor exists; MVP PRDs say which seed they assume.</td>
+<td>Inventory working rule 6; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Simulation</strong> (sinovli hisoblash / моделирование изменений)</td>
+<td>Running a proposed rule-profile or badge change against sample donors before it is published.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a> (V1), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257"><code>GMA-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Reason code</strong> (sabab kodi / код причины)</td>
+<td>A coded reason from the versioned, four-language catalogue that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a> owns (request rejection, transfer and closure, report reasons, suspension reasons, centre cancellations, pledge withdrawal, evidence rejection), with user-facing text, an internal-only flag and an analytics category. Every transition that ends, refuses or restricts something carries one.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a>, [02 R-3]</td>
+</tr>
+<tr>
+<td><strong>Legal constant</strong> (huquqiy konstanta / правовая константа)</td>
+<td>A state-set amount with an effective date from which Bedonor computes money values, currently the base calculation amount and the minimum wage (<code>constant.brv_uzs</code>, <code>constant.mrot_uzs</code>). Amounts are always computed, never typed into copy.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, [01 §13] R-BEN-02, [03 §1]</td>
+</tr>
+<tr>
+<td><strong>Base calculation amount</strong> (bazaviy hisoblash miqdori / базовая расчётная величина)</td>
+<td>The legal constant, abbreviated BRV, in which the Faxriy reward is set (<code>recognition.faxriy.reward_brv_multiple</code>, <code>constant.brv_uzs</code>).</td>
+<td>[01 §12.2], [03 §1]</td>
+</tr>
+<tr>
+<td><strong>Minimum wage</strong> (mehnatga haq to&#39;lashning eng kam miqdori / минимальный размер оплаты труда)</td>
+<td>The legal constant, abbreviated MROT, on which the donor meal allowance is calculated (<code>benefit.meal_allowance_percent_of_mrot</code>, <code>constant.mrot_uzs</code>).</td>
+<td>[01 §13], [03 §1]</td>
+</tr>
+<tr>
+<td><strong>Holiday calendar</strong> (bayramlar taqvimi / календарь праздничных дней)</td>
+<td>The yearly calendar of public holidays and moved working days (Labor Code Art. 208), Ramadan and Eid dates and campaign days, kept in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>; working-day timers and slot exceptions read it.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, [03 §10], [02 R-5]</td>
+</tr>
+<tr>
+<td><strong>Feature flag</strong> (funksiya bayrog&#39;i / флаг функции)</td>
+<td>A switch that enables a feature per region or per centre for a staged launch.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Kill switch</strong> (favqulodda o&#39;chirgich / аварийный выключатель)</td>
+<td>An administrator switch that stops an abuse-prone surface at once (public request board, request fan-out, guest submissions, pledging). It blocks the transitions it covers but never moves objects between states.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>, [02 R-7], section 4.7 SG-7</td>
+</tr>
+<tr>
+<td><strong>Regional rollout</strong> (hududlar bo&#39;yicha bosqichma-bosqich ishga tushirish / поэтапный запуск по регионам)</td>
+<td>Enabling Bedonor region by region, Tashkent and one or two regions first. Public donor registration opens in a region only after its centres that hold legacy registries finish exclusion import pass 1.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>, [02 §9.1]</td>
+</tr>
+<tr>
+<td><strong>Reference data</strong> (ma&#39;lumotnoma ma&#39;lumotlari / справочные данные)</td>
+<td>The shared lists the platform reads: administrative geography, the donation-type and product catalogue, facility types, the hospital directory, legal constants and the holiday calendar.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914"><code>SHD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Region</strong> (hudud / регион)</td>
+<td>A first-level unit of Uzbekistan: the Republic of Karakalpakstan, one of the 12 viloyats or Tashkent city, 14 in all, keyed by ISO 3166-2 code with names in three scripts [03 §3]. In a role or feature, &quot;regional&quot; means one of these units.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914"><code>SHD-01</code></a>, [03 §3]</td>
+</tr>
+<tr>
+<td><strong>Viloyat</strong> (viloyat / область)</td>
+<td>One of the 12 provinces; with the Republic of Karakalpakstan and Tashkent city they make the 14 regions.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914"><code>SHD-01</code></a>, [03 §3]</td>
+</tr>
+<tr>
+<td><strong>District</strong> (tuman yoki shahar / район или город)</td>
+<td>The second-level unit below a region, a tuman or a city (shahar); the unit for donor addresses and request targeting, keyed by its national code [03 U4].</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914"><code>SHD-01</code></a>, [03 §3]</td>
+</tr>
+<tr>
+<td><strong>Mahalla</strong> (mahalla / махалля)</td>
+<td>A neighbourhood community below the district: not an administrative tier but the main mobilisation channel. It is optional on profiles and a scope for teams and leaderboards with minimum sizes.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914"><code>SHD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377"><code>GAM-05</code></a>, [03 §13]</td>
+</tr>
+</tbody></table>
+<h3>2.16 Portals, reporting and operations</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bedonor</strong> (Bedonor / Bedonor)</td>
+<td>The national blood-donation platform for Uzbekistan that these documents describe: four portals over one shared domain, run by the platform operator.</td>
+<td>Inventory</td>
+</tr>
+<tr>
+<td><strong>Portal</strong> (portal / портал)</td>
+<td>One of the four parts of Bedonor in the inventory: the Donor and Recipient Portal (DON), the Blood Center Portal (BCP), the Admin Portal (ADM) and the cross-cutting Platform (PLT). Portal names keep the owner&#39;s spelling (section 1.4).</td>
+<td>Inventory, section 1.4</td>
+</tr>
+<tr>
+<td><strong>Donor and Recipient Portal</strong> (Donor va retsipiyent portali / Портал донора и реципиента)</td>
+<td>The DON portal: the web portal, Telegram bot and mini app used by guests, donors, requesters, organisations and, from V1, hospital departments.</td>
+<td>Inventory (DON)</td>
+</tr>
+<tr>
+<td><strong>Blood Center Portal</strong> (Qon markazi portali / Портал центра крови)</td>
+<td>The BCP portal and the staff bot that centre staff use at the desk, in the screening room, laboratory and store, and in the office.</td>
+<td>Inventory (BCP), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370"><code>ONB-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Admin Portal</strong> (Administrator portali / Портал администратора)</td>
+<td>The ADM portal of the platform operator and, from V1, of regional coordinators.</td>
+<td>Inventory (ADM), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Platform features</strong> (platformaning umumiy funksiyalari / общие функции платформы)</td>
+<td>The cross-cutting PLT features every portal relies on: accounts and roles, shared domain objects, hospitals, notifications, localisation, privacy, safety, public pages and the rules engine.</td>
+<td>Inventory (PLT)</td>
+</tr>
+<tr>
+<td><strong>Feature</strong> (funksiya / функция)</td>
+<td>One row of the feature inventory, identified as <code>AREA-NN</code>, with a priority (MVP, V1, V2) and dependencies; each becomes one PRD.</td>
+<td>Inventory, section 1.3</td>
+</tr>
+<tr>
+<td><strong>PRD</strong> (mahsulot talablari hujjati / документ требований к продукту)</td>
+<td>A Product Requirement Document: one per feature, written from the PRD template, citing the foundation documents instead of restating them.</td>
+<td>Inventory working rules, section 5</td>
+</tr>
+<tr>
+<td><strong>Shared domain object</strong> (umumiy domen obyekti / общий доменный объект)</td>
+<td>An object that several portals act on and that is defined once: the request lifecycle, the donation ledger, the replacement case, the event and the contact budget (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>).</td>
+<td><code>SHD-*</code>, <code>02-lifecycles</code></td>
+</tr>
+<tr>
+<td><strong>KPI</strong> (asosiy samaradorlik ko&#39;rsatkichi / ключевой показатель эффективности)</td>
+<td>A measured indicator with one definition across reports, such as show rate, deferral rate, moderation SLA, short-notice cancellations, verification backlog and stock days.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410"><code>ANA-01</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436"><code>ANA-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Show rate</strong> (kelish ulushi / доля явки)</td>
+<td>The share of planned arrivals (appointments and walk-in intents) that reach check-in; a lapsed walk-in intent counts as a no-show in this KPI and in reports (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>) but never in reliability scoring.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a>, [02 §6.2]</td>
+</tr>
+<tr>
+<td><strong>Deferral rate</strong> (chetlatish ulushi / доля отводов)</td>
+<td>The share of attendances that end in a deferral at screening; self-declared deferrals never count.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a>, [02 §8.3]</td>
+</tr>
+<tr>
+<td><strong>Moderation SLA</strong> (moderatsiya muddati / срок модерации)</td>
+<td>The target time from submission to a centre decision on a request, by urgency, shown to the requester as the expected time to decision.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, [02 §3.5]</td>
+</tr>
+<tr>
+<td><strong>Verification backlog</strong> (tasdiqlash navbati / очередь подтверждения донаций)</td>
+<td>The self-reported donations waiting for a centre or platform decision, reported per centre against the verification SLA.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a>, [02 §7.2]</td>
+</tr>
+<tr>
+<td><strong>National dashboard</strong> (milliy ko&#39;rsatkichlar paneli / национальная панель показателей)</td>
+<td>National and regional figures against the PP-19 targets for 2030: donations per 1,000 population, donors, requests fulfilled, stock days and need levels, and the share of mobile collection.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410"><code>ANA-01</code></a> (V1), [03 §1]</td>
+</tr>
+<tr>
+<td><strong>Funnel</strong> (konversiya bosqichlari / воронка конверсии)</td>
+<td>The measured path from registration to first donation to regular donor, with retention cohorts and the uplift of journeys and messages.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197204"><code>ANA-02</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Comparison report</strong> (taqqoslash hisoboti / сравнительный отчёт)</td>
+<td>League tables of centres and regions on agreed KPIs for the Ministry and regional authorities, with cell-size suppression and rounding.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436"><code>ANA-03</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Open data</strong> (ochiq ma&#39;lumotlar / открытые данные)</td>
+<td>Anonymised exports, an open statistics feed and embeddable widgets, all under the suppression rules.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623442"><code>ANA-04</code></a> (V2)</td>
+</tr>
+<tr>
+<td><strong>Support inbox</strong> (yordam xizmati murojaatlari / обращения в службу поддержки)</td>
+<td>The support contact routes from launch (Telegram support chat, email, web form) with ticket IDs, worked by support agents.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705"><code>USR-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Support console</strong> (yordam xizmati konsoli / консоль поддержки)</td>
+<td>The support agent&#39;s tools: user lookup, delivery log, resend code, phone change with re-verification, unlock, unlink Telegram, open-pledge resolution and canned replies, all under audit.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705"><code>USR-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Complaint</strong> (xizmat sifati bo&#39;yicha shikoyat / жалоба на качество обслуживания)</td>
+<td>A person&#39;s complaint about a service, handled with acknowledgement and response SLAs (<code>OD-12</code>); complaints about a centre are routed to that centre. It is neither a moderation report nor an appeal against a decision.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289"><code>USR-07</code></a> (V1), <code>OD-12</code></td>
+</tr>
+<tr>
+<td><strong>Survey</strong> (so&#39;rovnoma / опрос)</td>
+<td>A post-donation survey or periodic NPS survey sent through Telegram, with centre and national scores.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66831"><code>USR-08</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Delivery log</strong> (yetkazish jurnali / журнал доставки)</td>
+<td>The per-message record of channel, template, status and failure that support and operations read.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809"><code>NTF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705"><code>USR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617"><code>OPS-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Delivery monitoring</strong> (yetkazishni kuzatish / мониторинг доставки)</td>
+<td>Delivery and failure rates per channel and template, SMS cost per encoding and per centre budget, numbers marked foreign and alerts on gateway outages.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617"><code>OPS-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Integration</strong> (integratsiya / интеграция)</td>
+<td>A connection to an outside system, such as SMS gateways, the Telegram bots, the map provider, OneID and MyID, the health platform or a registry, configured and monitored for health.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623426"><code>OPS-03</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>System status page</strong> (tizim holati sahifasi / страница состояния системы)</td>
+<td>The public page and the banners that announce maintenance and incidents across the portals and bots; the &quot;platform unavailable&quot; state of section 5.3.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66863"><code>OPS-05</code></a> (V1), section 5.3</td>
+</tr>
+<tr>
+<td><strong>Data import</strong> (ma&#39;lumotlarni import qilish / импорт данных)</td>
+<td>Loading centre lists, hospital directories, legacy registries and historical donations with matching, reconciliation and rollback; for donor records see Legacy import (section 2.7).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786769"><code>OPS-04</code></a> (V1), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a></td>
+</tr>
+</tbody></table>
+<h3>2.17 Words to avoid</h3>
+<p>Retired names and words that PRDs must not use, with the form to write instead. Under section 1.5 a renamed term or role key moves here with a pointer to its replacement; section 5.6 WR-11 lists the ambiguous words that always need a qualifier.</p>
+<table>
+<thead>
+<tr>
+<th>Do not write</th>
+<th>Write instead</th>
+<th>Why</th>
+<th>Defined in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;trust moderator&quot;, actor code <code>trust_moderator</code></td>
+<td><code>platform_moderator</code> (platform moderator)</td>
+<td>Inventory name and retired actor code</td>
+<td>Section 4.3, 4.5</td>
+</tr>
+<tr>
+<td>&quot;privacy officer&quot;, actor code <code>privacy_officer</code></td>
+<td><code>compliance_officer</code> (compliance officer, proposed)</td>
+<td>The duties also cover agreements, disclosures and access reviews</td>
+<td>Section 4.3, 4.5</td>
+</tr>
+<tr>
+<td>&quot;organisation coordinator&quot;, actor code <code>org_coordinator</code></td>
+<td><code>org_lead</code> (organisation lead)</td>
+<td>Inventory name; &quot;coordinator&quot; alone is ambiguous</td>
+<td>Sections 2.1, 4.3</td>
+</tr>
+<tr>
+<td>&quot;screener/physician&quot;, actor code <code>physician</code></td>
+<td><code>centre_physician</code> for decisions; <code>centre_nurse</code> (proposed) for screening and collection without decisions</td>
+<td>Decision rights stay with physicians</td>
+<td>Section 4.3, 4.7 SG-1</td>
+</tr>
+<tr>
+<td>Actor codes <code>registrar</code>, <code>lab</code>, <code>inventory</code>, <code>moderator</code>, <code>hospital_user</code>, <code>volunteer</code>, <code>support</code></td>
+<td><code>centre_registrar</code>, <code>centre_lab</code>, <code>centre_inventory</code>, <code>centre_moderator</code>, <code>hospital_dept_user</code>, <code>event_volunteer</code>, <code>support_agent</code></td>
+<td>Retired short codes of early <code>02-lifecycles</code> drafts</td>
+<td>Section 4.5</td>
+</tr>
+<tr>
+<td>&quot;Phone-verified&quot;, &quot;Document-declared&quot; (identity levels)</td>
+<td>&quot;Phone only&quot; (<code>identity_level.level_0</code>), &quot;Self-declared&quot; (<code>identity_level.level_1</code>); &quot;State-verified&quot; (<code>identity_level.level_2</code>) is unchanged</td>
+<td>Display names follow <code>02-lifecycles</code> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a></td>
+<td>Section 4.2, [02 §8.4]</td>
+</tr>
+<tr>
+<td>&quot;PINFL-verified&quot; for level 1</td>
+<td>Self-declared</td>
+<td>Only OneID or MyID verifies an identity (level 2)</td>
+<td>Section 4.2</td>
+</tr>
+<tr>
+<td>&quot;verification code&quot; for a code sent to a phone</td>
+<td>One-time code</td>
+<td>A verification code is the code printed on a document</td>
+<td>Sections 2.3, 2.13</td>
+</tr>
+<tr>
+<td>&quot;National Donor Centre&quot;</td>
+<td>Unified Donor Centre</td>
+<td>Name of the body in Regulation 2556; the inventory and research use the other name</td>
+<td>Section 2.7</td>
+</tr>
+<tr>
+<td>&quot;submitted&quot;, &quot;on moderation&quot; (request states)</td>
+<td><code>request.pending_moderation</code></td>
+<td>Canonical state name</td>
+<td>[02 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;donors found&quot;</td>
+<td><code>request.covered</code></td>
+<td>Canonical state name</td>
+<td>[02 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;partially fulfilled&quot; as a request state</td>
+<td>The outcome <code>partially_fulfilled</code> of <code>request.closed</code> or <code>request.expired</code></td>
+<td>An outcome, not a state</td>
+<td>[02 §3.3]</td>
+</tr>
+<tr>
+<td>&quot;transferred&quot; as a request state</td>
+<td>The transfer transition; the state is kept</td>
+<td>A transfer changes the responsible centre only</td>
+<td>[02 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;confirmed&quot; for a booked slot</td>
+<td>Booked (<code>appointment.booked</code>)</td>
+<td>&quot;Confirmed&quot; means the donor re-confirmed</td>
+<td>[02 §1.2]</td>
+</tr>
+<tr>
+<td>&quot;no-show&quot; for a walk-in intent</td>
+<td><code>walk_in_intent.lapsed</code></td>
+<td>Intents are soft plans and never reliability events; reports may count them as no-shows</td>
+<td>Section 2.6, [02 §6.2]</td>
+</tr>
+<tr>
+<td>&quot;running&quot;, &quot;closed&quot; (event states)</td>
+<td><code>event.in_progress</code>, <code>event.finished</code></td>
+<td>Canonical state names</td>
+<td>[02 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;received&quot; (badge)</td>
+<td><code>badge_award.earned</code></td>
+<td>Canonical state name</td>
+<td>[02 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;collected, tested, released, discarded, withdrawn&quot; as a ledger status chain</td>
+<td>The <code>donation_processing</code> states (collected, laboratory cleared, not cleared by laboratory, released, discarded, withdrawn)</td>
+<td>Canonical states; verification is a separate machine</td>
+<td>Section 2.3, [02 §7.3]</td>
+</tr>
+<tr>
+<td>&quot;potential&quot;, &quot;first&quot;, &quot;regular&quot; as tier names</td>
+<td><code>tier.prospective</code>, <code>tier.beginner</code>, <code>tier.dedicated</code></td>
+<td>&quot;First&quot; clashes with first-time donor and &quot;regular&quot; with the legal status</td>
+<td>[02 §12.2]</td>
+</tr>
+<tr>
+<td>&quot;regular&quot;, &quot;honorary&quot; or &quot;Faxriy&quot; in a tier, badge or list name</td>
+<td>A product name</td>
+<td>These words are reserved for the legal statuses</td>
+<td>[01 §12.3], [02 §12]</td>
+</tr>
+<tr>
+<td>&quot;deferral&quot; for an interval</td>
+<td>Waiting period</td>
+<td>A waiting period is not a deferral</td>
+<td>Section 2.5</td>
+</tr>
+<tr>
+<td>&quot;blood type&quot;</td>
+<td>Blood group (ABO and Rh) or donation type</td>
+<td>Two different things</td>
+<td>Sections 2.3, 2.4</td>
+</tr>
+<tr>
+<td>&quot;blood bank&quot;, &quot;hospital blood bank&quot;</td>
+<td>Hospital blood department, or hospital</td>
+<td>Informal term</td>
+<td>Section 2.7</td>
+</tr>
+<tr>
+<td>&quot;recipient&quot; for the patient or the requester</td>
+<td>Patient; requester</td>
+<td>Bedonor does not record transfusions</td>
+<td>Section 2.1</td>
+</tr>
+<tr>
+<td>&quot;reserve donor&quot;, &quot;replacement donor&quot; as Regulation 2556 categories</td>
+<td>Practice tags; the categories are free and paid</td>
+<td>Absent from the current text (CNF-05)</td>
+<td>Section 2.3, [01 §2.3]</td>
+</tr>
+<tr>
+<td>&quot;active donor&quot; for a paid donor</td>
+<td>Paid donor; &quot;active donor (statistic)&quot; only in reports</td>
+<td>&quot;Active&quot; is a synonym of paid in Regulation 2556</td>
+<td>Sections 2.1, 2.3</td>
+</tr>
+<tr>
+<td>&quot;your blood will go to the patient&quot;, &quot;donate for X&quot;</td>
+<td>The replacement-donation wording</td>
+<td>Bedonor never promises directed donation</td>
+<td>Section 2.2, 5.6 WR-10</td>
+</tr>
+<tr>
+<td>&quot;Regulation 2556 paragraph&quot;, &quot;para.&quot;, &quot;Article&quot;</td>
+<td>Regulation 2556 Art.</td>
+<td>Citation style</td>
+<td>Section 5.4 LC-2</td>
+</tr>
+<tr>
+<td>&quot;Labour Code&quot;</td>
+<td>Labor Code ZRU-798</td>
+<td>English title of the act</td>
+<td>Section 5.4</td>
+</tr>
+<tr>
+<td>&quot;points&quot;, &quot;bonus points&quot; before V2</td>
+<td>Nothing</td>
+<td>Points arrive with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66799"><code>GMA-05</code></a> at V2</td>
+<td>Section 2.9</td>
+</tr>
+<tr>
+<td>&quot;reward money&quot;, &quot;payment for blood&quot;, &quot;transport money&quot; between users</td>
+<td>Statutory guarantees (section 2.3); transport codes (V2, section 2.10)</td>
+<td>No money moves between users or through Bedonor</td>
+<td>Sections 2.3, 2.10, 2.14</td>
+</tr>
+<tr>
+<td>&quot;urgent need&quot;, &quot;appeal&quot;, &quot;campaign&quot;, &quot;moderator&quot; or &quot;coordinator&quot; alone</td>
+<td>The qualified forms of WR-11</td>
+<td>Ambiguous words</td>
+<td>Section 5.6 WR-11</td>
+</tr>
+<tr>
+<td>&quot;save a life&quot;, &quot;someone will die without you&quot;</td>
+<td>Non-emotive wording</td>
+<td>Tone rule</td>
+<td>Section 5.6 WR-10</td>
+</tr>
+</tbody></table>

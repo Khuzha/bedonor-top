@@ -1,0 +1,11 @@
+# Secrets — never commit real credentials.
+.env
+.env.*
+!.env.example
+
+# Node / Next build output
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+next-env.d.ts

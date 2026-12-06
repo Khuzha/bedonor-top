@@ -1,0 +1,884 @@
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Document</td>
+<td>02 Lifecycles (foundation reference)</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft for the PRD phase</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>13 October 2026</td>
+</tr>
+<tr>
+<td>Applies to</td>
+<td>Donor and Recipient Portal (DON), Blood Center Portal (BCP), Admin Portal (ADM), Platform (PLT)</td>
+</tr>
+<tr>
+<td>Companion documents</td>
+<td>00-glossary-and-roles.md (terms, personas, roles, index of shared names), 01-domain-rules.md (medical and legal rule values), 03-uzbekistan-context.md, 04-open-decisions-register.md</td>
+</tr>
+<tr>
+<td>Primary source</td>
+<td>docs/research/00-feature-inventory.md (rows <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>, REQ, RSP, MOD, APT, SCH, DNR, DEF, GAM, GMA, TRS, SAF, USR, ACC, ONB, CTR, DRV, OUT, STK, CNT) and the ten research reports</td>
+</tr>
+</tbody></table>
+<h2>How to use this document</h2>
+<p>Every PRD that shows, changes or reacts to the status of a shared object cites the state machine defined here instead of restating it. Cite a state as <code>machine.state</code> (for example <code>request.pending_moderation</code>, <code>pledge.no_show</code>, <code>donation.verified</code>) and a transition as <code>machine: from → to</code>. A PRD may add screens, copy, channel behaviour and feature-specific business rules, but it may not add, rename, merge or skip states, and it may not add transitions: if a feature needs a change, this document is changed first, and the index of shared names in 00-glossary-and-roles.md is updated with it. Display names are English working labels; their Uzbek (Latin and Cyrillic) and Russian forms come from the glossary and the translation catalogue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66303">LOC-03</a>). Timers are configurable parameters with proposed defaults collected in section 16; a value marked (unverified) or &quot;proposed&quot; needs confirmation by the owner named in section 17, and where an open-decisions row (OD-xx) applies, its default is used exactly as the register states it. Architecture is out of scope: &quot;state&quot; means the business status that users and staff see and act on, not a storage design.</p>
+<h2>1. Conventions shared by all lifecycles</h2>
+<h3>1.1 Naming and citation</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Machine name</td>
+<td>snake_case singular noun, unique across the platform</td>
+<td><code>request</code>, <code>pledge</code>, <code>replacement_case</code>, <code>walk_in_intent</code></td>
+</tr>
+<tr>
+<td>State machine name</td>
+<td>snake_case, unique inside its machine; the same name is reused in another machine only when it means the same thing (see 1.2)</td>
+<td><code>appointment.checked_in</code> and <code>attendance.checked_in</code> name the same moment</td>
+</tr>
+<tr>
+<td>Display name</td>
+<td>Short sentence-case label used in all three portals and both bots; never replaced by a portal-specific synonym</td>
+<td>&quot;Pending moderation&quot;, not &quot;Under review&quot; in one portal and &quot;Waiting&quot; in another</td>
+</tr>
+<tr>
+<td>Citation</td>
+<td><code>machine.state</code> for a state, <code>machine: from → to</code> for a transition</td>
+<td><code>request: covered → fulfilled</code></td>
+</tr>
+<tr>
+<td>Reason codes</td>
+<td>Transitions into rejected, cancelled, closed, released, withdrawn, suspended and similar states carry a coded reason from the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a> catalogue; this document names the reason groups, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a> owns the codes and their four-language text</td>
+<td><code>request.closed</code> with reason <code>covered_from_stock</code></td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>Dotted names <code>machine.parameter_unit</code>, values in section 16</td>
+<td><code>request.search_until_max_days = 30</code></td>
+</tr>
+<tr>
+<td>Flags</td>
+<td>A flag is a yes/no attribute shown next to a state; it changes allowed transitions only where this document says so</td>
+<td><code>request.on_hold</code>, <code>walk_in_intent.donor_confirmed</code></td>
+</tr>
+<tr>
+<td>Derived state</td>
+<td>A state the system computes from counts or dates; people change the inputs (credit a donation, mark a no-show), never the state itself</td>
+<td><code>request.partially_covered</code>, <code>donor_status.waiting_period</code>, <code>tier.veteran</code></td>
+</tr>
+</tbody></table>
+<h3>1.2 Shared state vocabulary</h3>
+<p>These words mean the same thing in every machine. A PRD that needs a different meaning must use a different word.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning everywhere</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>draft</code></td>
+<td>Being prepared by its author; not submitted; visible only to the author (and the author&#39;s centre for staff-created drafts)</td>
+</tr>
+<tr>
+<td><code>pending_*</code></td>
+<td>Waiting for a named actor&#39;s decision, with an SLA timer</td>
+</tr>
+<tr>
+<td><code>booked</code></td>
+<td>A capacity slot is reserved for a named person</td>
+</tr>
+<tr>
+<td><code>confirmed</code></td>
+<td>The donor explicitly re-confirmed that they will come (one tap, reply or fresh booking)</td>
+</tr>
+<tr>
+<td><code>checked_in</code></td>
+<td>The desk identified the person at a site and attached the visit; an attendance exists from this moment</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td>Live and usable for its purpose (a request recruiting donors, an account that can be used, a centre that can work, a sanction in force)</td>
+</tr>
+<tr>
+<td><code>completed</code></td>
+<td>The planned activity happened (for an appointment: the visit took place and has an outcome, whatever the medical result)</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>Stopped by a person (or by the platform for invalidity) before it achieved its purpose</td>
+</tr>
+<tr>
+<td><code>expired</code></td>
+<td>Stopped by time: a deadline passed with nothing more happening</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>Ended by a person after it went live, for a coded reason</td>
+</tr>
+<tr>
+<td><code>lapsed</code></td>
+<td>A soft plan or status that passed without action and without blame (no sanction, no reliability event)</td>
+</tr>
+<tr>
+<td><code>no_show</code></td>
+<td>A firm commitment (appointment or pledge) passed without arrival; may feed reliability scoring (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>) unless exempt</td>
+</tr>
+<tr>
+<td><code>withdrawn</code></td>
+<td>The committed person took their own commitment back</td>
+</tr>
+<tr>
+<td><code>released</code></td>
+<td>Ended by the system or a centre without fault of the person; never feeds reliability scoring</td>
+</tr>
+<tr>
+<td><code>revoked</code></td>
+<td>A granted artefact (badge, document, role) was taken back because its basis no longer holds</td>
+</tr>
+<tr>
+<td><code>archived</code></td>
+<td>Retention end state: anonymised or read-only, out of every working list, kept only as aggregates and audit (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+</tbody></table>
+<p>Two words are deliberately split because the inventory uses them in two senses: an <strong>appeal against a decision</strong> is the <code>appeal</code> machine (section 13.3); a <strong>shortage appeal</strong> to donors is a <code>broadcast</code> with purpose <code>shortage_appeal</code> (section 14.3). A PRD must never write &quot;appeal&quot; without saying which one.</p>
+<h3>1.3 Actors used in the &quot;Who or what triggers&quot; columns</h3>
+<p>Actors are written as the role keys of 00-glossary-and-roles.md §4.3, which also holds the permission matrix (§4.6) and the segregation-of-duties safeguards (§4.7); the short actor codes of earlier drafts (<code>registrar</code>, <code>physician</code>, <code>moderator</code>, <code>trust_moderator</code> and others) are retired and mapped in 00-glossary-and-roles.md §4.5 and §2.17. Two actors are not roles: <code>invitee</code> and <code>system</code>. Plain words in a trigger cell (holder, applicant, reporter, appellant, author, approver, declarer, parent, new holder of the number) name an account holder acting in that capacity under the role the feature gives them. <code>family_proxy</code>, <code>team_champion</code>, <code>platform_analyst</code> and the other roles of the catalogue trigger no transition of their own.</p>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Who</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>guest</code></td>
+<td>Visitor without an account (guest request submission with an OTP claim link)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a></td>
+</tr>
+<tr>
+<td><code>donor</code></td>
+<td>The donor acting for themselves; a proxy acting for a dependant uses the donor&#39;s rights on the dependant&#39;s profile as <code>family_proxy</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592">DPR-09</a>, V1)</td>
+<td>DPR, APT, RSP</td>
+</tr>
+<tr>
+<td><code>requester</code></td>
+<td>Patient, relative or legal representative who posted or manages a request, including an accepted delegate</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a></td>
+</tr>
+<tr>
+<td><code>invitee</code> (not a role)</td>
+<td>A person using the family invitation link or short code of a request, as a guest or donor</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a></td>
+</tr>
+<tr>
+<td><code>org_lead</code></td>
+<td>Organisation lead (V1); the inventory&#39;s &quot;organisation coordinator&quot;</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335">ACC-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a></td>
+</tr>
+<tr>
+<td><code>event_volunteer</code></td>
+<td>Event volunteer (V1)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a></td>
+</tr>
+<tr>
+<td><code>hospital_dept_user</code></td>
+<td>Hospital department user (V1)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194">HOS-02</a></td>
+</tr>
+<tr>
+<td><code>centre_registrar</code></td>
+<td>Registrar at the desk</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a></td>
+</tr>
+<tr>
+<td><code>centre_nurse</code></td>
+<td>Screening and collection nurse (proposed role, 00-glossary-and-roles.md §6.2 PR-2); records vitals, collection and outcomes but makes no medical decision</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623">DNR-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641">DNR-04</a></td>
+</tr>
+<tr>
+<td><code>centre_physician</code></td>
+<td>Centre physician, the only role that records medical decisions (rule R-11)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996">DNR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a></td>
+</tr>
+<tr>
+<td><code>centre_lab</code></td>
+<td>Laboratory staff</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a></td>
+</tr>
+<tr>
+<td><code>centre_inventory</code></td>
+<td>Inventory manager</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754193">STK-05</a></td>
+</tr>
+<tr>
+<td><code>centre_moderator</code></td>
+<td>Centre moderator, including the on-call designation of the rota</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a></td>
+</tr>
+<tr>
+<td><code>centre_coordinator</code></td>
+<td>Centre coordinator for outreach, sessions and events</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a></td>
+</tr>
+<tr>
+<td><code>centre_admin</code></td>
+<td>Centre administrator</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a></td>
+</tr>
+<tr>
+<td><code>regional_coordinator</code></td>
+<td>Regional coordinator for one viloyat, Karakalpakstan or Tashkent city (V1)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a></td>
+</tr>
+<tr>
+<td><code>super_admin</code></td>
+<td>Super administrator (proposed): administers the platform roles and grants break-glass access</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a></td>
+</tr>
+<tr>
+<td><code>platform_admin</code></td>
+<td>Platform administrator</td>
+<td>CTR, USR, CFG</td>
+</tr>
+<tr>
+<td><code>platform_moderator</code></td>
+<td>Platform moderator: global moderation queue, national request oversight, the last after-hours step, sanctions and the platform evidence queue; the inventory&#39;s &quot;trust moderator&quot;</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a></td>
+</tr>
+<tr>
+<td><code>support_agent</code></td>
+<td>Support agent</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a></td>
+</tr>
+<tr>
+<td><code>compliance_officer</code></td>
+<td>Compliance officer (proposed); the inventory&#39;s &quot;privacy officer&quot;</td>
+<td>PRA</td>
+</tr>
+<tr>
+<td><code>system</code> (not a role)</td>
+<td>An automatic rule, count or timer</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>1.4 Visibility vocabulary used in the &quot;Visible to whom&quot; columns</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Who sees the object in that state</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public</td>
+<td>Anyone, including guests, on public pages, the request board, share links and regional channels; always anonymised (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>) and never indexed when ended</td>
+</tr>
+<tr>
+<td>Self</td>
+<td>The person the record is about</td>
+</tr>
+<tr>
+<td>Requester</td>
+<td>The request&#39;s author and any accepted delegate</td>
+</tr>
+<tr>
+<td>Invitees</td>
+<td>Holders of the family invitation link or code (status and anonymised card only)</td>
+</tr>
+<tr>
+<td>Matched donors</td>
+<td>Donors the matching engine selected and alerted (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>)</td>
+</tr>
+<tr>
+<td>Pledged donors</td>
+<td>Donors with a pledge on that request</td>
+</tr>
+<tr>
+<td>Centre</td>
+<td>Staff of the responsible centre (moderating, case, site or crediting centre) whose role and site scope cover the object (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281">ACC-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>; 00-glossary-and-roles.md §4.6)</td>
+</tr>
+<tr>
+<td>Other centres</td>
+<td>Staff of other connected centres, only the minimised view a rule allows (for example deferral existence, class and end date, OD-05)</td>
+</tr>
+<tr>
+<td>Hospital</td>
+<td>Hospital department users (V1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194">HOS-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884">HOS-04</a>) for their own department&#39;s requests and cases</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Regional coordinator (V1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>) for centres in their viloyat</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>The organisation lead (<code>org_lead</code>) of the host organisation, or the donor who created the event, for their own event (counts and roster under confidentiality terms, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a>)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Platform roles within their permissions (00-glossary-and-roles.md §4.6): <code>platform_admin</code>, <code>platform_moderator</code>, <code>support_agent</code>, <code>compliance_officer</code>, <code>super_admin</code> and, for aggregates only, <code>platform_analyst</code></td>
+</tr>
+</tbody></table>
+<h3>1.5 Side-effect notation</h3>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notify X [class, T]</td>
+<td>Message to X through the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a> cascade (Telegram first, SMS fallback, in-app inbox), using an <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a> template of sensitivity class public, personal or health; T = transactional, always delivered and outside the contact budget</td>
+</tr>
+<tr>
+<td>Notify X [class, B]</td>
+<td>Budgeted message: counts against the shared contact budget, quiet hours and digest rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>); may be capped, delayed or routed to a staff list instead (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>)</td>
+</tr>
+<tr>
+<td>Ledger</td>
+<td>Creates or changes a record of the verified donation ledger (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>)</td>
+</tr>
+<tr>
+<td>Counter</td>
+<td>Updates a progress counter (request, case, event, team)</td>
+</tr>
+<tr>
+<td>Doc</td>
+<td>Issues or revokes a platform document with a verification code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>)</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>Creates a work item for a named staff role, visible in its queue</td>
+</tr>
+<tr>
+<td>Feed</td>
+<td>Creates, edits or deletes a public card, share image or regional-channel post (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688306">PUB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>)</td>
+</tr>
+</tbody></table>
+<p>Health-class messages carry only &quot;you have a new message&quot; with a link behind login or PIN; SMS never carries health terms (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>). Every transition writes an audit entry (rule R-2), so audit is not repeated in the tables.</p>
+<h3>1.6 Rules that apply to every machine</h3>
+<ol>
+<li><strong>R-1 Single owner.</strong> Each machine has one owner feature (section 2.1). Other features read states and request transitions through the owner&#39;s rules; they never define their own copy of the machine.</li>
+<li><strong>R-2 Audit.</strong> Every transition records actor, role and scope, channel (web, donor bot, mini app, staff bot, desk, system), previous and new state, reason code and timestamp (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a>). Corrections never delete history; they add a reversing transition.</li>
+<li><strong>R-3 Reasons and wording.</strong> Transitions that end, refuse or restrict something carry a <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a> reason code. User-facing text comes from the code; codes flagged internal-only are never shown outside staff screens.</li>
+<li><strong>R-4 Concurrency.</strong> A transition is checked against the state at the moment it is committed. If the state has moved (for example a donor taps &quot;Confirm&quot; on a pledge that was just released), the action is refused with a plain &quot;this is no longer possible&quot; message showing the current status (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527">BOT-02</a> graceful degradation). When two actors act at once, the first committed action wins.</li>
+<li><strong>R-5 Time.</strong> All timers run in Asia/Tashkent (UTC+5, no daylight saving). Date timers fire at 00:00 (start of day) or 23:59 (end of day) local time as stated. &quot;Working hours&quot; and &quot;working days&quot; come from the centre&#39;s moderation hours and opening hours (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>) and the holiday calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a>).</li>
+<li><strong>R-6 Terminal states.</strong> A terminal state changes only through the re-open or correction transitions named in its row. Re-opening never resurrects a compassionate, takedown, fraud or deceased ending.</li>
+<li><strong>R-7 Switches block, they do not move.</strong> Kill switches and regional enablement (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815">CFG-06</a>: public request board, request fan-out, guest submissions, pledging) block the transitions they cover but never move objects between states; when a switch is turned back on, objects continue from where they were.</li>
+<li><strong>R-8 Offline.</strong> Transitions recorded on an offline mobile session (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441">SCH-07</a>) carry device time and a recorded-offline flag, are applied in time order on sync, follow the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441">SCH-07</a> conflict rules, and trigger ledger credits and donor messages only after sync.</li>
+<li><strong>R-9 Messages.</strong> Messages named in a side effect obey the sensitivity classes of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>, consent and preferences (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287">NTF-02</a>) and, when budgeted, the contact budget (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>). The cascades of section 15 (suspension, deletion, death) override every message listed in a machine.</li>
+<li><strong>R-10 Derived states.</strong> Coverage, eligibility, tier and recognition states are recomputed whenever their inputs change, including reversals; staff cannot set them by hand.</li>
+<li><strong>R-11 Medical authority.</strong> Medical states (deferrals, screening outcomes, lab outcomes) are set only by authorised centre roles. Donor self-assessment can reach only the advisory state <code>donor_status.self_deferred</code>; the physician&#39;s decision on the day overrides any platform status (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313">RUL-01</a>).</li>
+<li><strong>R-12 Minimum disclosure.</strong> A state that implies medical information (deferral, lab result, &quot;could not donate&quot;) is shown to requesters, hosts and other centres only in the neutral form defined in its row (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>).</li>
+</ol>
+<h2>2. Lifecycle index and object links</h2>
+<h3>2.1 Index</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lifecycle</th>
+<th>Machine(s)</th>
+<th>Owner feature</th>
+<th>Main readers</th>
+<th>First used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>Blood request</td>
+<td><code>request</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545">RSP-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688306">PUB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410">ANA-01</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pledge (per pledge visit)</td>
+<td><code>pledge</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265">MOD-03</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338">REQ-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Replacement case</td>
+<td><code>replacement_case</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884">HOS-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>6.1</td>
+<td>Appointment</td>
+<td><code>appointment</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754001">APT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527">BOT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Walk-in intent</td>
+<td><code>walk_in_intent</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058">APT-07</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>7.1</td>
+<td>Attendance (visit)</td>
+<td><code>attendance</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641">DNR-04</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623">DNR-03</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463">LCY-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623246">DRV-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153">RSP-04</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>Donation record verification</td>
+<td><code>donation</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753953">DPR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185">GAM-01</a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225">DNR-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>Donation processing (lab and product chain)</td>
+<td><code>donation_processing</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>, updated by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044">DEF-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623218">STK-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754193">STK-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819505">DEF-07</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233">LCY-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688354">ELG-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a></td>
+<td>MVP (<code>collected</code>), V1 (other states)</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>Adverse reaction</td>
+<td><code>adverse_reaction</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202">DNR-05</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819361">ELG-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463">LCY-01</a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td>8.1</td>
+<td>Donor status (composite)</td>
+<td><code>donor_status</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, reading <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>, ACC, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921">RSP-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916">APT-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>Deferral record</td>
+<td><code>deferral</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a> (self-deferral: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026">ELG-01</a>)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201">LCY-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>Identity level</td>
+<td><code>identity_level</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569">USR-02</a></td>
+<td>MVP (levels 0-1), V1 (level 2)</td>
+</tr>
+<tr>
+<td>9.1</td>
+<td>Blood centre</td>
+<td><code>centre</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241">CTR-02</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282">CTR-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>9.2</td>
+<td>Site and mobile unit</td>
+<td><code>site</code>, <code>mobile_unit</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>10.1</td>
+<td>User account</td>
+<td><code>account</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a></td>
+<td>all features</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>10.2</td>
+<td>Phone binding and Telegram link (sub-lifecycles of the account)</td>
+<td><code>phone_verification</code>, <code>telegram_link</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a> (phone) and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a> (Telegram), reading <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705">USR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617">OPS-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074">BOT-01</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>10.3</td>
+<td>Staff role assignment</td>
+<td><code>role_assignment</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513">ACC-08</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097">ONB-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418">USR-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>11.1</td>
+<td>Drive request</td>
+<td><code>drive_request</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td>11.2</td>
+<td>Event, drive and campaign</td>
+<td><code>event</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623246">DRV-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td>12.1</td>
+<td>Badge award</td>
+<td><code>badge_award</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495">GAM-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>12.2</td>
+<td>Tier</td>
+<td><code>tier</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>12.3</td>
+<td>Regular donor status</td>
+<td><code>regular_donor_status</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>12.4</td>
+<td>Faxriy donor progress</td>
+<td><code>faxriy_progress</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010">DPR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a></td>
+<td>MVP (counting), V1 (nomination)</td>
+</tr>
+<tr>
+<td>12.5</td>
+<td>Milestone award delivery</td>
+<td><code>milestone_award</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td>12.6</td>
+<td>Leaderboard period</td>
+<td><code>leaderboard_period</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786737">GMA-07</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196948">GRW-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66383">PUB-09</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>13.1</td>
+<td>Moderation report</td>
+<td><code>report</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>13.2</td>
+<td>Sanction</td>
+<td><code>sanction</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> (ladder), applied by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a></td>
+<td>all donor and requester features</td>
+<td>MVP (mechanics), V1 (ladder)</td>
+</tr>
+<tr>
+<td>13.3</td>
+<td>Appeal against a decision</td>
+<td><code>appeal</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289">USR-07</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>14.1</td>
+<td>Need level</td>
+<td><code>need_level</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>14.2</td>
+<td>Shortage declaration</td>
+<td><code>shortage</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847">GMA-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td>14.3</td>
+<td>Broadcast (including shortage appeals)</td>
+<td><code>broadcast</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671">OUT-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a></td>
+<td>MVP</td>
+</tr>
+</tbody></table>
+<p>Sections 15 to 17 are not lifecycles: section 15 lists the cascades that one machine&#39;s transition causes in the others, section 16 holds the parameters and timer defaults of every machine, and section 17 lists the open items with their owners.</p>
+<h3>2.2 How the objects link</h3>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Cardinality</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Request</td>
+<td>Pledge</td>
+<td>1 to many</td>
+<td>A pledge belongs to exactly one request</td>
+</tr>
+<tr>
+<td>Pledge</td>
+<td>Pledge visit</td>
+<td>1 to many</td>
+<td>Single-visit pledges have one visit; multi-visit pledges (platelets, plasma, granulocytes) have one visit per planned date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121">RSP-03</a>); <code>pledge</code> states apply per visit</td>
+</tr>
+<tr>
+<td>Pledge visit</td>
+<td>Appointment or walk-in intent</td>
+<td>0..1</td>
+<td>A visit may be served by one appointment or one intent; an appointment or intent serves at most one pledge visit</td>
+</tr>
+<tr>
+<td>Request</td>
+<td>Replacement case</td>
+<td>many to 0..1</td>
+<td>A replacement request links exactly one case once the case exists; a case may link several requests for the same patient admission</td>
+</tr>
+<tr>
+<td>Appointment or walk-in intent</td>
+<td>Attendance</td>
+<td>0..1</td>
+<td>An attendance can also exist without either (unplanned walk-in)</td>
+</tr>
+<tr>
+<td>Attendance</td>
+<td>Donation record</td>
+<td>0..1</td>
+<td>Created only for the outcomes <code>completed</code> and <code>under_collected</code></td>
+</tr>
+<tr>
+<td>Donation record</td>
+<td>Request credit, case credit, event attribution</td>
+<td>0..1 each</td>
+<td>One request, one case and one event code at most per donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+</tr>
+<tr>
+<td>Donation record</td>
+<td>Badges, tier, regular status, Faxriy progress, leaderboards, team tallies</td>
+<td>derived</td>
+<td>Only <code>donation.verified</code> records that the counting rules admit (section 7.5)</td>
+</tr>
+<tr>
+<td>Deferral record</td>
+<td>Donor status</td>
+<td>many to 1</td>
+<td>The most restrictive active deferral drives the eligibility dimension</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Appointments, intents, pledges, donations</td>
+<td>1 to many</td>
+<td>Through the event code; one code per booking, intent or pledge</td>
+</tr>
+</tbody></table>
+<h3>2.3 Mapping from inventory and research wording to canonical names</h3>
+<table>
+<thead>
+<tr>
+<th>Term seen in the inventory or research</th>
+<th>Canonical name</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;submitted&quot;, &quot;on moderation&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>); <code>on_moderation</code> (DonorSearch); &quot;Pending&quot; (open-source centre tools)</td>
+<td><code>request.pending_moderation</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;approved/active&quot;, <code>search_in_progress</code> (DonorSearch), &quot;approved (live)&quot;</td>
+<td><code>request.active</code> or <code>request.partially_covered</code></td>
+<td>Split by coverage, section 3.2</td>
+</tr>
+<tr>
+<td>&quot;donors found&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>, DonorSearch <code>donors_found</code>)</td>
+<td><code>request.covered</code></td>
+<td>Pledges cover the target; credits do not yet</td>
+</tr>
+<tr>
+<td>&quot;fulfilled&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>), &quot;search completed&quot; (DonorSearch)</td>
+<td><code>request.fulfilled</code></td>
+<td>Credited donations reached the target</td>
+</tr>
+<tr>
+<td>&quot;partially fulfilled&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>)</td>
+<td>outcome <code>partially_fulfilled</code> of <code>request.closed</code> or <code>request.expired</code></td>
+<td>An outcome, not a state</td>
+</tr>
+<tr>
+<td>&quot;transferred&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>)</td>
+<td>transition &quot;transfer&quot;</td>
+<td>The state is kept and the responsible centre changes</td>
+</tr>
+<tr>
+<td>Brief&#39;s appointment &quot;confirmed&quot;</td>
+<td><code>appointment.booked</code></td>
+<td>Slot reserved and accepted by the system or centre</td>
+</tr>
+<tr>
+<td>Brief&#39;s appointment &quot;confirmed by one-tap&quot;</td>
+<td><code>appointment.confirmed</code></td>
+<td>Same meaning as <code>pledge.confirmed</code></td>
+</tr>
+<tr>
+<td>&quot;DNA&quot;, &quot;not seen&quot; (NHSBT)</td>
+<td><code>appointment.no_show</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;intents become no-shows&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>)</td>
+<td><code>walk_in_intent.lapsed</code></td>
+<td>Intents never create reliability events</td>
+</tr>
+<tr>
+<td>DonorSearch plan <code>done</code> and <code>abort</code></td>
+<td><code>walk_in_intent.arrived</code> and <code>walk_in_intent.cancelled</code></td>
+<td></td>
+</tr>
+<tr>
+<td>NHSBT outcome codes 01 Donated, 02 Low Hb, 03 Samples only, 04 No donation (no numbers), 05 and 06 No donation (numbers issued, pack labelled)</td>
+<td><code>attendance.completed</code>, <code>attendance.deferred_at_screening</code> (reason low Hb), <code>attendance.samples_only</code>, <code>attendance.deferred_at_screening</code> or <code>attendance.left_without_donating</code>, <code>attendance.aborted</code></td>
+<td>Section 7.1</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a> status chain &quot;collected, tested, released, discarded, withdrawn&quot;</td>
+<td><code>donation_processing.collected</code>, <code>.lab_cleared</code> or <code>.lab_reactive</code>, <code>.released</code>, <code>.discarded</code>, <code>.withdrawn</code></td>
+<td>Section 7.3</td>
+</tr>
+<tr>
+<td>DonorSearch &quot;Без справки&quot;, &quot;На модерации&quot;, confirmed, rejected</td>
+<td><code>donation.pending_verification</code> (with or without evidence), <code>donation.verified</code>, <code>donation.rejected</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;unclaimed&quot; legacy records (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521">DNR-07</a>)</td>
+<td><code>donation.unclaimed</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;temporary, indefinite, permanent&quot; deferrals (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>)</td>
+<td><code>donor_status.temporarily_deferred</code>, <code>.deferred_pending_review</code>, <code>.permanently_deferred</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;just donated / in waiting period / eligible&quot; (DRK, Lifeblood)</td>
+<td><code>donor_status.waiting_period</code>, <code>donor_status.eligible</code></td>
+<td>A waiting period is not a deferral</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a> &quot;running&quot;, &quot;closed&quot;</td>
+<td><code>event.in_progress</code>, <code>event.finished</code></td>
+<td></td>
+</tr>
+<tr>
+<td>DonorSearch achievement &quot;received&quot;, &quot;claimed&quot;</td>
+<td><code>badge_award.earned</code>, <code>badge_award.claimed</code></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example tier &quot;regular at 5&quot;</td>
+<td><code>tier.dedicated</code> (proposed display &quot;Dedicated&quot;)</td>
+<td>Renamed so that &quot;regular&quot; only ever means the legal regular-donor status of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a></td>
+</tr>
+<tr>
+<td>Stock traffic light critical / need / no need / unknown (DonorSearch); Green to Red (NHSBT)</td>
+<td><code>need_level.critical</code>, <code>.needed</code>, <code>.sufficient</code>, <code>.unknown</code></td>
+<td></td>
+</tr>
+<tr>
+<td>&quot;urgent appeal&quot;, &quot;shortage appeal&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a>)</td>
+<td><code>shortage</code> plus a <code>broadcast</code> with purpose <code>shortage_appeal</code></td>
+<td>Not the <code>appeal</code> machine</td>
+</tr>
+</tbody></table>
+<h2>Pages of this document</h2>
+<p><em>This document is published as one page per group of sections. Section numbers are unchanged, so citations such as [02 §n] point to the page that holds section n.</em></p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>02 Part 1 — §3–6 Request, pledge, replacement case, appointment and walk-in intent</td>
+<td>§3, §4, §5, §6</td>
+</tr>
+<tr>
+<td>02 Part 2 — §7 Attendance and donation</td>
+<td>§7</td>
+</tr>
+<tr>
+<td>02 Part 3 — §8 Donor status, deferral and identity</td>
+<td>§8</td>
+</tr>
+<tr>
+<td>02 Part 4 — §9–10 Blood centre, sites, accounts and staff</td>
+<td>§9, §10</td>
+</tr>
+<tr>
+<td>02 Part 5 — §11–12 Drives, events and recognition</td>
+<td>§11, §12</td>
+</tr>
+<tr>
+<td>02 Part 6 — §13–14 Trust, moderation, stock, shortage and broadcast</td>
+<td>§13, §14</td>
+</tr>
+<tr>
+<td>02 Part 7 — §15–17 Cross-machine cascades, parameters and timer defaults, open items</td>
+<td>§15, §16, §17</td>
+</tr>
+</tbody></table>
+<div data-type="extension" data-extension-key="children" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"all":{"value":"false"},"depth":{"value":"1"}},"macroMetadata":{"schemaVersion":{"value":"2"},"title":"Child pages"}}'></div>

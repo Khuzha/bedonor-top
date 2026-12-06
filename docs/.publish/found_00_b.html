@@ -1,0 +1,494 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §3]).</em></p>
+<h2>3. Part B — Personas</h2>
+<h3>3.1 How to use the personas</h3>
+<p>Personas are composite portraits of the people Bedonor serves and of the people who run it. They are built from the research reports and <code>03-uzbekistan-context</code>; names, ages and places are illustrative, and a claim about behaviour that the sources do not support carries a marker from section 1.3. A PRD names the personas it serves in its actors section, uses their goals and pain points to justify flows and edge cases, and takes permissions from the role keys of section 4, never from the persona: the persona says who the person is, the role key says what they may do.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Citation</td>
+<td><code>[00 P&lt;n&gt;]</code>, several as <code>[00 P3, P4]</code></td>
+</tr>
+<tr>
+<td>Fixed set</td>
+<td>P1 to P10 are fixed for the PRD phase; adding or changing a persona follows section 1.5</td>
+</tr>
+<tr>
+<td>Merged briefs</td>
+<td>P2 covers the regular donor and the honorary (Faxriy) donor; P6 covers the desk registrar and the centre moderator; P10 covers the platform moderator and the support agent</td>
+</tr>
+<tr>
+<td>Roles without a persona</td>
+<td><code>family_proxy</code>, <code>team_champion</code>, <code>org_lead</code>, <code>event_volunteer</code>, <code>centre_nurse</code>, <code>centre_lab</code>, <code>centre_inventory</code>, <code>centre_coordinator</code>, <code>regional_coordinator</code>, <code>super_admin</code>, <code>platform_analyst</code>, <code>compliance_officer</code>: PRDs for their features work from the role definitions in section 4.3 and may propose a persona</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>Listed by priority; a persona &quot;touches&quot; a feature when it uses the feature or waits for its outcome</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h3>3.2 Persona index</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Persona</th>
+<th>Portal</th>
+<th>Role keys (section 4)</th>
+<th>Main channels</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>Jasur, 19, student first-time donor from a region</td>
+<td>DON</td>
+<td><code>donor</code></td>
+<td>Telegram bot and mini app, desk</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Gulnora, 38, regular donor on the way to the Faxriy title</td>
+<td>DON</td>
+<td><code>donor</code></td>
+<td>Telegram bot, mini app, desk</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Sardor, 34, relative of a patient who needs blood tonight</td>
+<td>DON</td>
+<td><code>guest</code>, then <code>requester</code></td>
+<td>Telegram, web link, SMS, phone</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Malika, 33, mother of a child with thalassaemia</td>
+<td>DON</td>
+<td><code>requester</code>, <code>donor</code></td>
+<td>Telegram, mini app, desk, phone</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Dr Akmal, 52, hospital transfusiologist</td>
+<td>PLT (<code>HOS</code>)</td>
+<td>none at MVP; <code>hospital_dept_user</code> from V1</td>
+<td>Phone, paper, web from V1</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Nodira, 27, desk registrar and centre moderator</td>
+<td>BCP</td>
+<td><code>centre_registrar</code>, <code>centre_moderator</code></td>
+<td>Blood Center Portal, staff bot, phone, paper</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Dr Shoira, 47, examining physician</td>
+<td>BCP</td>
+<td><code>centre_physician</code></td>
+<td>Blood Center Portal, staff bot, paper</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Dr Farhod, 57, director of a regional station</td>
+<td>BCP</td>
+<td><code>centre_admin</code></td>
+<td>Blood Center Portal, Telegram, print</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Aziza, 31, platform administrator</td>
+<td>ADM</td>
+<td><code>platform_admin</code></td>
+<td>Admin Portal</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Timur, 26, platform moderator and support agent</td>
+<td>ADM</td>
+<td><code>platform_moderator</code>, <code>support_agent</code></td>
+<td>Admin Portal, Telegram support chat, phone</td>
+</tr>
+</tbody></table>
+<h3>3.3 P1 — Student first-time donor from a region</h3>
+<p>Jasur, 19, is a second-year student at a university in Samarqand who grew up in a district of Surxondaryo viloyati. He has never donated and does not know his blood group. He lives in a dormitory, uses Telegram all day on a mid-range Android phone with a monthly data package and reads Uzbek in the Latin script.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Find out his blood group; donate once to see what it is like, ideally with classmates; help when a classmate&#39;s relative needs blood; keep the visit clear of lectures and exams; get the document that releases him from classes on the examination and donation days, a release the law gives students too [01 §13]; have something to show (a badge, the blood-group card).</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>In a walk-in country he will most likely walk in or declare a walk-in intent rather than book. First-time rules apply: the first-time questionnaire variant, express typing at the first visit and the blood-group reveal afterwards (section 2.1 First-time donor). He splits the year between the study city and his home district, so his location and nearest station change (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447"><code>RSP-06</code></a>). His family repeats the belief that donating &quot;takes something away&quot; [03 §13]. During Ramadan he may be fasting.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Telegram bot and mini app first; web from a search result, a poster QR code or a classmate&#39;s link; SMS only when a code does not arrive in Telegram; the desk, where he shows his ID card and the QR code on his phone.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Does not know whether a cold, a recent tattoo or his weight rules him out; does not trust bots he has not heard of (look-alike bots, [03 §6]); a long registration that asks for his PINFL before he understands why; not knowing what to bring or how long a visit takes; queues; being turned away in front of friends; data costs; silence after the donation.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210"><code>ACC-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074"><code>BOT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623122"><code>BOT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66319"><code>PUB-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688274"><code>PUB-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089"><code>PUB-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026"><code>ELG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985"><code>APT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058"><code>APT-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042"><code>APT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527"><code>DPR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a> (at the desk), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463"><code>LCY-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201"><code>LCY-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753969"><code>DPR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217"><code>GAM-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377"><code>GAM-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545"><code>RSP-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447"><code>RSP-06</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66719"><code>DRV-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754049"><code>GRW-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609"><code>GRW-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249"><code>GRW-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754033"><code>LCY-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479"><code>APT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196932"><code>APT-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66559"><code>BOT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557559"><code>PUB-06</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196948"><code>GRW-03</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>donor</code>: identity level 0 to register, plan and walk in; level 1 to pledge (section 4.2).</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Ask for each piece of data at the moment it is needed and say why; make the blood-group reveal the reward of the first visit; word a deferral as &quot;not today&quot; with the next date; never show a deferral on a public surface; offer Telegram before SMS.</td>
+</tr>
+</tbody></table>
+<h3>3.4 P2 — Regular donor on the way to the Faxriy title</h3>
+<p>Gulnora, 38, is a schoolteacher in Andijon viloyati. She has given whole blood regularly since her student years, and plasma when the station asks. She holds regular-donor status, which gives her parents and children free blood in hospital [01 §12.1], and she keeps a Donor guvohnomasi issued under her maiden name plus certificates from a station in the region where she studied. She reads Uzbek in both scripts and prefers Cyrillic.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Get her whole history verified and counted once; see honest Faxriy progress with a projected date; never lose regular-donor status by accident; download the employer certificate for the school without asking the station each time; be told when her group is short and otherwise hear little; plan plasma return visits around school holidays.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Women&#39;s intervals are longer [01 §3.2], which slows her path to the Faxriy thresholds. Whole-blood and component donations count on separate counters by default (CNF-54, [01 §12.2]); some older plasma donations were paid and never count (<code>OD-03</code>); whether donations before 2014 count is still with the Ministry of Health (CNF-54, [01 §12.4]). Her surname changed at marriage, so matching needs her previous surname (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753841"><code>LOC-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a>). Once awarded, an honorary donor keeps the awarded-once state and the rights that follow the award [01 §12.2], and often becomes a mentor or ambassador (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754033"><code>LCY-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623138"><code>GRW-07</code></a>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Telegram bot first; mini app for her history and documents; web on the school computer; SMS when Telegram is silent; the desk at every donation.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>History scattered across paper records at several stations; maiden-name mismatches and verification backlogs; employers who want paper; message fatigue from appeals and campaigns; tier names that sound like legal statuses [01 §12.3]; appearing on a top list she never chose.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185"><code>GAM-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a> (as the person waiting for them), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217"><code>GAM-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377"><code>GAM-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527"><code>DPR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753953"><code>DPR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431"><code>DPR-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916"><code>APT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623058"><code>APT-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042"><code>APT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201"><code>LCY-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287"><code>NTF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415"><code>RSP-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66399"><code>DPR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688354"><code>ELG-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639"><code>OUT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671"><code>OUT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233"><code>LCY-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577"><code>GAM-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234"><code>RPT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345"><code>GMA-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623138"><code>GRW-07</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>donor</code> at identity level 1.</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Show every counter with the rule that produced it; treat a verification queue as a promise with a date; let her choose fewer and better messages; keep the words &quot;regular&quot; and &quot;Faxriy&quot; for the legal statuses only.</td>
+</tr>
+</tbody></table>
+<h3>3.5 P3 — Relative of a patient who needs blood tonight</h3>
+<p>Sardor, 34, is a taxi driver in Tashkent. His father was hit by a car this afternoon and is in surgery at a city hospital. The doctor told the family that the blood used must be replaced and that donors of a stated group are needed by tonight. His brothers live in Namangan viloyati. He has Telegram, speaks Uzbek and Russian and has never dealt with the blood service.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Get the right donors to the right place tonight; understand exactly what the hospital asked for (component, groups, how many, where); know when it is enough; let his brothers help from Namangan; keep his father&#39;s name and diagnosis private; thank the people who came.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>It is evening, outside the centre&#39;s moderation hours, so his urgent request follows the after-hours chain (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <code>OD-06</code>). Nothing reaches donors before approval, but the family invitation link lets relatives plan and pledge at once (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>). The hospital&#39;s quota is stored in units and shown to him as donors needed (<code>OD-08</code>); his brothers can donate at their own station and be credited to the case (<code>OD-01</code>). He believes his father gets no blood unless donors come, while transfusion follows clinical need (section 2.2 Replacement donation, [03 §11]).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Telegram bot and mini app; the web form from a link in a group chat; SMS for the code and the claim link if he submits as a guest; phone calls with the centre; the desk where his relatives donate.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Panic and time pressure; terms he does not know (component, Rh); not knowing the department&#39;s name; waiting for approval at night; strangers who call offering to donate and then ask for &quot;transport money&quot;, a scam the research found on platforms in other countries (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>); fear that the request makes his father&#39;s situation public; &quot;one donor could not donate today&quot; with no reason; relatives without Telegram. If his father dies, every message must stop at once (compassionate closure, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>).</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a> (hospital picker), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937"><code>REQ-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a> (the decisions he waits for), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a> (if he goes to the desk instead), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688306"><code>PUB-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527"><code>BOT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a> (family-entitlement teaser). V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66591"><code>BOT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905"><code>NTF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169"><code>REQ-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>guest</code> while he submits without an account; <code>requester</code> once he claims the request (identity level 0; level 1 if he names the patient or accepts a delegation). His brothers act as <code>donor</code> through the invitation link.</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>One question per screen in plain words; show the expected time to decision; tell him early that treatment does not wait for donors; put the scam warning where the phone calls start; never ask for the diagnosis.</td>
+</tr>
+</tbody></table>
+<h3>3.6 P4 — Family of a chronically transfused patient</h3>
+<p>Malika, 33, lives in Buxoro viloyati. Her son, 8, has thalassaemia major and receives red cells every few weeks. She keeps a circle of donors (her husband, her brother, colleagues and neighbours from the mahalla) in a Telegram group and organises them before every transfusion.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>A predictable supply on the child&#39;s schedule without posting a new appeal every time; the same reliable donors returning when they are eligible; phenotype-matched donors when the child&#39;s doctors ask for them; her son&#39;s identity kept private; understanding how regular donation by her or her husband gives the child free blood (PP-348 family entitlement, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>).</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>The hospital may ask the family to replace units for every transfusion (unverified; [03 §11] confirms the practice for surgery, oncology and transplant care). At MVP each new need is a new request and usually a new replacement case, because standing requests arrive only with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721137"><code>REQ-07</code></a> (V2), and the limits on live requests per patient apply (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>). She posts as the legal representative of a minor, so no photo of the child appears on public surfaces (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>). Chronically transfused patients can form antibodies and need phenotype-matched donors (section 2.4 Alloimmunisation), whom the rare-donor registry serves from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Telegram bot and mini app; web now and then; phone calls with the station&#39;s moderators; the desk when she brings donors.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Re-entering the same request and waiting for moderation every cycle; donors tired of alerts while caps and quiet hours apply (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>); donors deferred at the desk; too few matched donors; keeping the diagnosis out of public view; trips to Tashkent for specialist care while her donors stay at home (<code>OD-01</code>).</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937"><code>REQ-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545"><code>RSP-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415"><code>RSP-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431"><code>DPR-08</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169"><code>REQ-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a> (&quot;for a patient&quot; team), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884"><code>HOS-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721137"><code>REQ-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721281"><code>GRW-10</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>requester</code> at identity level 1 as legal representative (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>); <code>donor</code> when she donates herself.</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Treat repeated needs as one relationship rather than a series of emergencies; let her reuse a previous request&#39;s data; show her donors&#39; next-eligible dates without medical detail; present the family entitlement as the long-term alternative to bringing donors.</td>
+</tr>
+</tbody></table>
+<h3>3.7 P5 — Hospital transfusiologist</h3>
+<p>Dr Akmal, 52, is the transfusiologist (transfuziolog / врач-трансфузиолог) of a regional multidisciplinary hospital in Farg&#39;ona viloyati. The hospital has no blood department of its own and is served by the viloyat&#39;s regional station. He states replacement quotas for planned surgery and oncology patients, signs requisitions and is the callback contact that moderators use to verify requests.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Blood on time for his patients; families told the truth (treatment does not wait for donors); fewer fake and duplicate requests in the hospital&#39;s name; fewer verification calls at bad moments; a clear view of which cases are replaced; from V1, posting his department&#39;s requests himself, in weekly batches.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Asking families to replace blood is long-standing hospital practice [03 §11]. At MVP the hospital exists only as a directory entry and acts through its serving centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>); the centre confirms a settled case to him by phone or printout (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>). Families show replacement-donation certificates whose codes he can check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a>). Electronic blood-products accounting under PP-19 is due on 01.03.2027 [03 §1], which <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688242"><code>HOS-05</code></a> will consume rather than duplicate.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Phone (the hospital landline and his mobile as listed callback numbers); paper requisitions and certificates; Telegram; from V1 the department workspace on a hospital computer.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Verification calls during procedures; requests posted in the hospital&#39;s name without his knowledge; relatives bringing paid strangers as donors; no shared view of credited units; several requests for one patient; not knowing which centre serves which department.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a> (as the verifier), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930"><code>HOS-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884"><code>HOS-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754193"><code>STK-05</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688242"><code>HOS-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721137"><code>REQ-07</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>No role at MVP (a directory contact). From V1 <code>hospital_dept_user</code> with the attesting-physician designation (section 4.4).</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Verification takes one short call or one tap; quotas in units, as hospitals state them (<code>OD-08</code>); the department sees its own patients&#39; cases and nothing else.</td>
+</tr>
+</tbody></table>
+<h3>3.8 P6 — Desk registrar and centre moderator</h3>
+<p>Nodira, 27, is a registrar at the regional station of Qashqadaryo viloyati in Qarshi. She wears two hats: she also holds the centre moderator role and is on the after-hours rota one week a month. She works on the shared desk computer and, through the staff bot, on her own phone, in Uzbek and Russian.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>A short morning queue; finding any donor in seconds whatever the spelling or script; attaching intents, pledges, event codes and cases at check-in without mistakes; calm handling of families at the desk; approving genuine requests quickly and stopping fakes; closing the day without hunting for missing outcomes.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Walk-ins on top of planned arrivals; families arriving with hospital quotas; statutory registers still kept on paper (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>); an unstable connection; names in two scripts and maiden names; donors without phones; urgent requests reaching her phone at night (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>); Bedonor is the station&#39;s donor system of record by default (<code>OD-13</code>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Blood Center Portal on the desk computer; staff Telegram bot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370"><code>ONB-06</code></a>); phone calls to hospital callback numbers; paper registers, printouts and short-code slips for families.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Duplicate records and spelling variants; slow searches; the connection dropping in the middle of a check-in; insistent relatives; requests with missing data; being woken at night; fear of approving a scam; entering the same data on paper and on screen.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537"><code>DNR-09</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a> (claims of unclaimed records at the desk), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113"><code>SCH-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625"><code>SCH-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265"><code>MOD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370"><code>ONB-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623170"><code>SCH-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479"><code>APT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196932"><code>APT-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623246"><code>DRV-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>centre_registrar</code> and <code>centre_moderator</code>, scoped to her site; the on-call moderator designation in rota weeks (section 4.4).</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Every desk task a few keystrokes from one search box; script-tolerant search everywhere; a clear &quot;not saved&quot; state and a paper route when the connection drops (section 5.3); a night alert she can act on from the bot.</td>
+</tr>
+</tbody></table>
+<h3>3.9 P7 — Centre physician (screener)</h3>
+<p>Dr Shoira, 47, is an examining physician (shifokor-terapevt) at the regional station of Samarqand viloyati. She screens dozens of donors on busy days, goes out with the mobile team, is physician in charge for the close-out on her days and talks to donors when a result needs a human conversation.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Safe decisions, quickly; questionnaire flags and rule suggestions she can trust; deferral codes whose donor-facing wording needs no rewriting; an override recorded once, with its justification; knowing whether another centre has deferred the donor; never leaking a donor&#39;s medical information.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>The rules engine is advisory and her decision is final ([02 R-11], <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>). Other centres see only the existence, class and end date of a deferral (<code>OD-05</code>). Bookings made on self-declared data arrive flagged &quot;verify at desk&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196916"><code>APT-02</code></a>). Legacy exclusions are imported before public registration opens (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>). Two-stage screening is compulsory from 01.10.2026 (PP-19). Medical secrecy follows Health Law 265-I Art. 45. At a mobile session without connection a donor&#39;s deferral status may be unknown (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Blood Center Portal on the screening-room computer or tablet; the staff bot for quick confirmations; the paper questionnaire when the connection drops; a private conversation in person or by phone for sensitive results.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Rule warnings that fire too often; recording on paper and on screen; unclear histories from other centres; donors arguing with a self-check result; time pressure; sensitive conversations; offline sessions.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996"><code>DNR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623"><code>DNR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537"><code>DNR-09</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186"><code>DEF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557511"><code>RUL-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622994"><code>RUL-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543"><code>RUL-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721201"><code>LCY-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623202"><code>DNR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012"><code>DEF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721313"><code>DEF-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044"><code>DEF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819505"><code>DEF-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197124"><code>DEF-10</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819361"><code>ELG-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66399"><code>DPR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66479"><code>APT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623266"><code>DEF-09</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>centre_physician</code>, scoped to her site; the physician-in-charge designation (section 4.4).</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Every suggestion shows its source rule and never acts silently; one decision block per visit; confidential wording chosen by the deferral reason&#39;s class (section 5.1); offline status in plain words.</td>
+</tr>
+</tbody></table>
+<h3>3.10 P8 — Director of a regional station</h3>
+<p>Dr Farhod, 57, is director of the regional station of Namangan viloyati and is accountable to the Ministry of Health and the RBTC for collection, testing and issue in the region. He signs the platform agreement for the station and shares the centre administrator role with his deputy, who does the daily administration.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Reaching the region&#39;s share of the PP-19 targets; less dependence on replacement donors; stable stock; staff who actually use the system; numbers he can defend at the Ministry; no scandal (a leak, a scam, an angry family on social media); a predictable SMS bill.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Digital maturity in the network is low [03 §2]; paper registers continue. The station is probably Bedonor&#39;s donor system of record (<code>OD-13</code>) and the operator of its medical records (<code>OD-14</code>), while the form of consent and cross-centre visibility are still open (<code>OD-09</code>, <code>OD-05</code>). Comparison tables reach the Ministry from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436"><code>ANA-03</code></a>), and a regional coordinator sits above him from V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Blood Center Portal on his office computer; Telegram for summaries and escalations; meetings, phone and printed reports.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Double work during the transition; staff resistance; being compared on incomplete data; onboarding effort (exclusions first, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>); the SMS budget; legal exposure as an operator of medical data.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543"><code>ONB-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623090"><code>ONB-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393"><code>ONB-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607"><code>ONB-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735"><code>CTR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065"><code>SCH-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145"><code>STK-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655"><code>STK-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473"><code>OUT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819489"><code>RPT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234"><code>RPT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639"><code>OUT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671"><code>OUT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66575"><code>SCH-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154"><code>SCH-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161"><code>DRV-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436"><code>ANA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425"><code>PRA-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345"><code>GMA-04</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197092"><code>RPT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688242"><code>HOS-05</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>centre_admin</code> for the whole centre; the authorised-signatory designation (section 4.4).</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Show the freshness and completeness of the data next to every number; delegate without losing oversight; onboarding as a checklist with a go-live gate.</td>
+</tr>
+</tbody></table>
+<h3>3.11 P9 — Platform administrator</h3>
+<p>Aziza, 31, is a platform administrator in the operator&#39;s Tashkent team. She onboards centres region by region, keeps configuration and reference data current and runs the regional rollout. She works in English and Russian and reads Uzbek.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Onboarding centres without errors; every configuration change versioned, approved and dated; acting quickly when abuse calls for a kill switch; current legal constants (BRV, minimum wage) and holiday calendars; an audit trail that satisfies regulators and partners.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>At MVP the rule profile and translations are seeded from files and their editors arrive at V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623346"><code>CFG-04</code></a>). Medical values change only after the sign-off named in the confirmation register [01 §17]. Rollout is enabled per region (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>). Many stakeholders (RBTC, Ministry, centres, legal) and a small team.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Admin Portal on a laptop; Telegram for alerts; email with partners.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Waiting for external confirmations; seeded configuration without editors; the harm a wrong threshold does to donors; role juggling at small centres; data imports.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282"><code>CTR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241"><code>CTR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735"><code>CTR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623314"><code>CFG-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623362"><code>CFG-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418"><code>USR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257"><code>GMA-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329"><code>GMA-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172"><code>GMA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754273"><code>CNT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66767"><code>CNT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617"><code>OPS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479"><code>PRV-03</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623346"><code>CFG-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553"><code>CTR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751"><code>USR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783"><code>CNT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361"><code>CNT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345"><code>GMA-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847"><code>GMA-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786737"><code>GMA-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753873"><code>LOC-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786753"><code>OPS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623426"><code>OPS-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786769"><code>OPS-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66863"><code>OPS-05</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66799"><code>GMA-05</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>platform_admin</code>, national scope.</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>Every editor shows the diff, the approver and the effective date; simulation before publishing where it exists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786689"><code>CFG-01</code></a>); a kill switch is two clicks away and asks for a reason.</td>
+</tr>
+</tbody></table>
+<h3>3.12 P10 — Platform moderator and support agent</h3>
+<p>Timur, 26, works evening and night shifts on the operator&#39;s moderation and support desk. He holds both the platform moderator and the support agent roles and is the last after-hours escalation step for urgent requests.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goals</td>
+<td>Clearing queues within their SLAs; stopping scams and impersonation quickly; approving genuine urgent requests at night with confidence; solving account problems (lost phone, recycled number, a code that does not arrive) in one contact; explaining decisions politely in the user&#39;s language.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>At night hospital callback numbers may not answer, and the on-call centre moderator (and, from V1, the regional coordinator) has not acted (<code>OD-06</code>). Scam patterns repeat and look-alike bots appear [03 §6]; numbers are reissued after inactivity [03 §5]. By design he sees no medical data (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447"><code>PRV-02</code></a>).</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Admin Portal; Telegram support chat; email and web-form tickets; phone calls to centres and hospitals.</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Approving on a centre&#39;s behalf without the centre; angry families; tickets in three languages and two scripts; repetitive account recovery; identity merges and appeals; reports of deceased users.</td>
+</tr>
+<tr>
+<td>Features touched</td>
+<td>MVP: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330"><code>TRS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073"><code>SAF-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322"><code>SAF-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688402"><code>USR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819569"><code>USR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140"><code>USR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786705"><code>USR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172"><code>GMA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617"><code>OPS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>. V1: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188"><code>TRS-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529"><code>SAF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289"><code>USR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434"><code>USR-09</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>. V2: <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754305"><code>TRS-05</code></a>.</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>platform_moderator</code> and <code>support_agent</code>, national scope.</td>
+</tr>
+<tr>
+<td>Design cues</td>
+<td>A night-approval screen that shows everything the centre would have checked; canned replies in every donor language; every act on behalf recorded with its reason.</td>
+</tr>
+</tbody></table>

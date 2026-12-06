@@ -1,0 +1,694 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §13]).</em></p>
+<h2>13. Trust and moderation</h2>
+<p>The trust chain runs from detection or a report (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>) through triage in the global moderation queue (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>) to action (edit, hide, remove, warn, or a sanction applied through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>) and, if contested, one appeal route (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>). Section 13.1 is the queue item, 13.2 the sanction and 13.3 the appeal against a decision. Centre moderation of blood requests is section 3, not this section; personal block lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a>) take effect at once between two accounts and are not reports; medical decisions are never moderated or appealed here (R-11). MVP; the reliability ladder (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>) and fraud investigation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>) are V1.</p>
+<h3>13.1 Moderation report (<code>report</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>)</h3>
+<p>A report is one item in the global moderation queue about one subject: a request, an account or donor profile, profile text or a photo, an organisation, a team name, an event or campaign page, a relayed message, or a Telegram channel or bot that may be impersonating Bedonor. Sources: a user report with a reason code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a>) and evidence (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a>); an auto-hold (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>); a pattern detector (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>: one phone on many requests, cloned stories, repeated &quot;unknown relation&quot; replacement donors); a capped resubmission of a rejected request (section 3); an access-anomaly alert (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>, V1); or a referral by staff. Reports about a subject that already has an open item attach to it and raise its count. Happy path: <code>pending_review → in_review → actioned</code>, or <code>dismissed</code>. MVP.</p>
+<h4>13.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pending review / <code>pending_review</code></td>
+<td>In the queue, waiting for a moderator: urgent priority for scams, safety, impersonation, harassment and photos of minors, standard priority for the rest. Auto-held content stays hidden while it waits (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>); a reported subject stays visible unless a moderator hides it at once (interim hide).</td>
+<td>Self (the reporter sees &quot;received&quot;); Centre (read-only, for reports about a request or event of that centre); Platform (platform moderators)</td>
+<td>→ <code>in_review</code>: a moderator takes the item. → <code>cancelled</code>: the reporter withdraws a user report before review. → <code>dismissed</code>: closed as a duplicate of an item already decided.</td>
+<td>reporter (a signed-in user; a guest only where <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a> allows reporting from public pages, rate-limited by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>), <code>system</code>, <code>platform_moderator</code></td>
+<td>Notify reporter &quot;received&quot; [personal, T] for user reports; SLA starts</td>
+</tr>
+<tr>
+<td>In review / <code>in_review</code></td>
+<td>A moderator is working the item; reviewer notes accumulate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>).</td>
+<td>As <code>pending_review</code></td>
+<td>→ <code>actioned</code>. → <code>dismissed</code>. → <code>escalated</code>: handed to a specialist owner. → <code>pending_review</code>: released back to the queue.</td>
+<td><code>platform_moderator</code>, <code>compliance_officer</code> (access anomalies)</td>
+<td>Interim actions allowed: hide the subject, or hold a request (<code>on_hold</code>, section 3)</td>
+</tr>
+<tr>
+<td>Escalated / <code>escalated</code></td>
+<td>Waiting for a specialist owner: a fraud case (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>, V1), the compliance officer (an incident under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721409">PRA-05</a> or an access anomaly under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425">PRA-06</a>), legal (an impersonation takedown), or the responsible centre for request facts.</td>
+<td>Platform; Centre (when the centre is asked)</td>
+<td>→ <code>actioned</code> or <code>dismissed</code>, with the owner&#39;s outcome.</td>
+<td><code>platform_moderator</code>, <code>compliance_officer</code></td>
+<td>Task for the owner, with SLA</td>
+</tr>
+<tr>
+<td>Actioned / <code>actioned</code></td>
+<td>Upheld, with one or more recorded actions and reasons: content edited or hidden, a request removed (<code>request.cancelled</code>, reason <code>invalid_or_fraud</code>), an auto-hold confirmed, a warning, a sanction (13.2), a phone or device blocklisted (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>), or a takedown asked of Telegram for a look-alike channel.</td>
+<td>Self (the reporter: a generic outcome where appropriate; the reported person: only the actions taken against them, with reason and appeal route, never the reporter&#39;s identity); Centre (for its requests and events); Platform</td>
+<td>→ <code>dismissed</code>: an appeal against the action is upheld (13.3) and the action reversed. → <code>archived</code>: after retention.</td>
+<td><code>platform_moderator</code>, <code>system</code> (appeal outcome)</td>
+<td>Notify reporter of a generic outcome [personal, T]; Notify the reported person of each action with reason and appeal route [personal, T]; Feed: hidden or removed content leaves public surfaces and channel posts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>); scam findings add safety warnings for the users affected (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>)</td>
+</tr>
+<tr>
+<td>Dismissed / <code>dismissed</code></td>
+<td>Not upheld: no breach found, not enough evidence, or a duplicate. For an auto-hold, the hold is cleared and the content is published (or the request may be approved).</td>
+<td>Self (the reporter: a generic outcome where appropriate); Centre; Platform</td>
+<td>→ <code>in_review</code>: re-opened when new evidence arrives within the re-open window. → <code>archived</code>: after retention.</td>
+<td><code>platform_moderator</code>, <code>system</code></td>
+<td>Notify reporter [personal, T] where appropriate; repeated unfounded reports from one account feed <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a> abuse signals</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>The reporter took a user report back before review. Auto-holds and detector items cannot be cancelled this way.</td>
+<td>Self; Platform</td>
+<td>None (terminal); a moderator may open a new item if the content still looks harmful.</td>
+<td>reporter</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: the reporter&#39;s identity and the evidence removed or anonymised; outcome codes kept for KPIs; items under legal hold or in a fraud case file are kept (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h4>13.1.2 Invariants</h4>
+<ol>
+<li>The reported person never learns who reported (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a>), and the reporter never learns the details of a sanction.</li>
+<li>One open item per subject; new reports attach to it, and moderators see the count and the reasons.</li>
+<li>Auto-held content is never public while its item is open (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>; flag <code>on_hold</code> in section 3).</li>
+<li>Nobody reviews an item in which they are the subject, the reporter or the author of the content or decision in question.</li>
+<li>Every action carries a reason code (R-3) and an appeal route (13.3). The <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> KPIs come from these records: reports per 1,000 requests, scam reports, time to action, appeal reversal rate.</li>
+<li>Request facts (hospital, patient need) are decided by the responsible centre (section 3); the queue decides on content, safety and abuse.</li>
+<li>Personal blocks (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329">SAF-02</a>) are immediate, need no item, and stop contact and matching between the two accounts only.</li>
+</ol>
+<h4>13.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Review SLA (<code>report.review_sla_hours</code>)</td>
+<td>urgent 4 hours at any time; standard 2 working days (proposed)</td>
+<td>Breach escalates to the platform admin</td>
+</tr>
+<tr>
+<td>Escalation follow-up (<code>report.escalation_followup_working_days</code>)</td>
+<td>10 working days (proposed)</td>
+<td>Reminder Task to the owner</td>
+</tr>
+<tr>
+<td>Re-open window (<code>report.reopen_window_days</code>)</td>
+<td>30 days after <code>dismissed</code> (proposed)</td>
+<td>Later evidence opens a new item</td>
+</tr>
+<tr>
+<td>Archive (<code>report.archive_after_days</code>)</td>
+<td>1 year after the end state, unless on legal hold (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>
+<h3>13.2 Sanction (<code>sanction</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>, applied by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>)</h3>
+<p>A sanction is one restriction on one account. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> defines the single model and the ladder; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a> apply it, and nothing else defines sanctions. Types: <code>warning</code> (recorded, restricts nothing), <code>cooling_off</code> (named actions such as pledging or posting requests blocked for a period; account flag <code>restricted</code>), <code>suspension</code> (<code>account.suspended</code>) and <code>ban</code> (<code>account.banned</code>, permanent). Ladder inputs (V1) are reliability events (<code>pledge.no_show</code>, late <code>pledge.withdrawn</code>, <code>appointment.no_show</code>, late <code>appointment.cancelled_by_donor</code> and the <code>stale</code> flag on requests; sections 3, 4 and 6) and moderation findings (13.1); centre-side cancellations, medical deferrals and pregnancy are exempt (section 4.2, invariant 8; section 6.3, invariant 8). Happy path of a reliability case: a warning, <code>active → expired</code>. MVP for sanctions applied by staff (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>); V1 for the ladder and reliability scoring.</p>
+<h4>13.2.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pending review / <code>pending_review</code></td>
+<td>Proposed but not in force: the ladder proposed a suspension (a suspension comes only after review, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>), or a moderator proposed a suspension or ban that needs a second reviewer.</td>
+<td>Platform. The person sees nothing until a decision.</td>
+<td>→ <code>active</code>: a platform moderator other than the proposer confirms. → <code>cancelled</code>: rejected; the inputs stay on record.</td>
+<td><code>system</code>, <code>platform_moderator</code></td>
+<td>Task in the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a> queue, with SLA</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>In force from its start to its end date (a ban has none). A warning restricts nothing but counts on the ladder for its memory period.</td>
+<td>Self (type, reason text unless internal-only, start and end, what is blocked, appeal route, and their own reliability standing, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>); Centre (only the account state for suspensions and bans, 10.1); Platform</td>
+<td>→ <code>expired</code>: the end date is reached. → <code>lifted</code>: ended early by a person, including when a stronger sanction replaces it (reason <code>superseded</code>). → <code>overturned</code>: an appeal is upheld (13.3), or its basis is corrected (for example a no-show that becomes <code>pledge.credited</code> through a retroactive claim).</td>
+<td><code>system</code> (warnings and cooling-off from the ladder, V1), <code>platform_moderator</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>)</td>
+<td>Notify the person with type, reason, duration, effects and appeal route [personal, T]; account state and flags recomputed (10.1); suspensions and bans trigger the cascade of section 15 and hide leaderboard rows and the public profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>)</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Ended by time; stays in the history; a warning stops counting on the ladder at the end of its memory period.</td>
+<td>Self; Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Notify the person that the restriction ended [personal, T] (not for warnings); account state recomputed; hidden rows return (12.6)</td>
+</tr>
+<tr>
+<td>Lifted / <code>lifted</code></td>
+<td>Ended early by a person (for example a hardship circumstance shown later, or replacement by a stronger sanction); stays in the history and on the ladder.</td>
+<td>Self; Platform</td>
+<td>None (terminal).</td>
+<td><code>platform_moderator</code></td>
+<td>As for <code>expired</code></td>
+</tr>
+<tr>
+<td>Overturned / <code>overturned</code></td>
+<td>Found unjustified on appeal, or its basis was corrected; removed from the ladder count and from everything but the platform&#39;s audit.</td>
+<td>Self; Platform</td>
+<td>None (terminal).</td>
+<td><code>platform_moderator</code> (appeal), <code>system</code> (basis corrected)</td>
+<td>Notify the person [personal, T]; account state recomputed; objects the cascade ended stay ended (R-6), and the person is told how to start again</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>A proposal rejected on review; never in force.</td>
+<td>Platform</td>
+<td>None (terminal).</td>
+<td><code>platform_moderator</code></td>
+<td>None</td>
+</tr>
+</tbody></table>
+<h4>13.2.2 Invariants</h4>
+<ol>
+<li>One model: every restriction on an account is a sanction in this machine; the account states <code>suspended</code> and <code>banned</code> and the flag <code>restricted</code> are derived from it (10.1).</li>
+<li>Graduated by default: warning, then cooling-off, then suspension after review (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>). A ban, or a suspension outside the ladder (fraud, scams, impersonation, harassment, ban evasion), always needs a second reviewer.</li>
+<li>Exemptions: centre-side cancellations, medical deferrals, pregnancy and anything <code>released</code> never feed the ladder, and lapsed walk-in intents never do (sections 4.2 and 6.3).</li>
+<li>Every sanction has a reason code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378">CFG-07</a>), a scope of blocked actions, a start and, except a ban, an end; the person always sees what is blocked and until when.</li>
+<li>A sanction restricts platform features, never donation at a centre (10.1, invariant 4).</li>
+<li>Sanctions are personal: they never appear on public profiles, requests or leaderboards, and requesters and hosts never see them.</li>
+<li>The reliability standing shown to the person (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a>) uses the same events and windows as the ladder.</li>
+</ol>
+<h4>13.2.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Proposal review SLA (<code>sanction.review_sla_working_days</code>)</td>
+<td>2 working days (proposed)</td>
+<td>Breach escalates to the platform admin</td>
+</tr>
+<tr>
+<td>Ladder window (<code>sanction.ladder_window_days</code>)</td>
+<td>rolling 180 days (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> sets the thresholds)</td>
+<td>Older reliability events stop counting</td>
+</tr>
+<tr>
+<td>Warning memory (<code>sanction.warning_memory_days</code>)</td>
+<td>180 days (proposed)</td>
+<td>Warning → <code>expired</code></td>
+</tr>
+<tr>
+<td>Cooling-off (<code>sanction.cooling_off_days</code>)</td>
+<td>14 days (proposed)</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Suspension (<code>sanction.suspension_days</code>)</td>
+<td>30 days by default, set per reason code (proposed)</td>
+<td>→ <code>expired</code></td>
+</tr>
+</tbody></table>
+<h3>13.3 Appeal against a decision (<code>appeal</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786529">SAF-04</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>)</h3>
+<p>An appeal asks for one decision against the appellant to be reviewed by someone who did not take it. Appealable decisions: a request rejection (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>) or the removal of a request as invalid; a content action taken on a report (13.1); a sanction (13.2); and a recognition exclusion after anti-gaming review, or a leaderboard exclusion (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>). Not appealable here: medical decisions (deferrals, screening and laboratory outcomes), which stay with the issuing centre (R-11), and complaints about a service, which use the complaint route (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289">USR-07</a>, V1). An appeal is never a shortage appeal to donors (14.3; section 1.2). Reviewers: for request decisions, the regional coordinator for centres in their viloyat (V1, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>), otherwise a platform moderator under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>; for content actions and sanctions, a platform moderator other than the one who decided; for recognition exclusions, a platform moderator other than the reviewer who excluded (00-glossary-and-roles.md §4.6, M45 and M53). Happy path: <code>pending_review → in_review → upheld</code> or <code>dismissed</code>. MVP.</p>
+<h4>13.3.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pending review / <code>pending_review</code></td>
+<td>Lodged within the appeal window with the appellant&#39;s statement and any evidence; acknowledged at once; waiting for a reviewer. The original decision stays in force.</td>
+<td>Self (appellant); Centre (the deciding centre, for request appeals); Region (V1, for appeals the regional coordinator decides); Platform</td>
+<td>→ <code>in_review</code>: a reviewer takes it. → <code>cancelled</code>: the appellant withdraws, or the subject ended through the appellant&#39;s own action (for example the requester closed or resubmitted the request).</td>
+<td>appellant (<code>requester</code>, <code>donor</code> or another account holder), <code>system</code></td>
+<td>Notify appellant &quot;received&quot;, with the expected decision time [personal, T]</td>
+</tr>
+<tr>
+<td>In review / <code>in_review</code></td>
+<td>Assigned to an eligible reviewer.</td>
+<td>As <code>pending_review</code></td>
+<td>→ <code>upheld</code>. → <code>dismissed</code>. → <code>needs_info</code>: the reviewer asks the appellant or the deciding centre for information.</td>
+<td><code>regional_coordinator</code>, <code>platform_moderator</code></td>
+<td>The deciding centre sees the appeal and may add a note</td>
+</tr>
+<tr>
+<td>Needs info / <code>needs_info</code></td>
+<td>The reviewer asked for information; the decision clock pauses.</td>
+<td>As <code>pending_review</code></td>
+<td>→ <code>in_review</code>: answered. → <code>expired</code>: not answered within the timeout.</td>
+<td>appellant, deciding centre, <code>system</code></td>
+<td>Notify the person asked [personal, T]; one reminder at half the timeout [personal, T]</td>
+</tr>
+<tr>
+<td>Upheld / <code>upheld</code></td>
+<td>The decision is overturned or changed: a rejected request becomes <code>request.active</code> (approval on the centre&#39;s behalf, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>; section 3), a request removed as invalid is restored within its re-open window (section 3) or, after it, the requester is helped to post it again, removed content is restored and its report becomes <code>dismissed</code>, a sanction becomes <code>overturned</code> or is replaced by a lighter one, a recognition exclusion is reversed.</td>
+<td>Self; Centre; Region; Platform</td>
+<td>None (terminal).</td>
+<td>the reviewer</td>
+<td>Notify appellant [personal, T] and the deciding centre or moderator [personal, T]; counted in the appeal reversal rate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330">TRS-01</a>)</td>
+</tr>
+<tr>
+<td>Dismissed / <code>dismissed</code></td>
+<td>The decision stands; the reasoned answer is final on the platform.</td>
+<td>Self; Centre; Region; Platform</td>
+<td>None (terminal).</td>
+<td>the reviewer</td>
+<td>Notify appellant with the reasons and the complaint route (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754289">USR-07</a>) [personal, T]</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped before a decision: withdrawn by the appellant, or moot because the appellant ended the subject.</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal).</td>
+<td>appellant, <code>system</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>The information asked for did not arrive in time; the decision stands.</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Notify appellant [personal, T]</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: statement and evidence removed or anonymised; outcome codes kept (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table>
+<h4>13.3.2 Invariants</h4>
+<ol>
+<li>One appeal per decision; the reviewer never took the decision (four-eyes) and, for request decisions, never works for the deciding centre.</li>
+<li>The decision stays in force during the appeal; an upheld appeal reverses it with a new audited transition (R-2), never by deleting history.</li>
+<li>For a rejected request, resubmission (section 3) and appeal are alternatives: resubmitting while an appeal is open cancels the appeal.</li>
+<li>Statements and evidence are seen only by the reviewer, the deciding centre (for request appeals) and the platform; R-12 applies to anything medical in them.</li>
+<li>An upheld appeal against a sanction removes it from the ladder (13.2); against a content action, it turns the report to <code>dismissed</code> (13.1).</li>
+<li>The statutory terms for complaints and appeals that apply to the operator are open decision OD-12; the defaults below are its seed of NHSBT-style values.</li>
+</ol>
+<h4>13.3.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lodging window, request decisions (<code>appeal.request_window_days</code>)</td>
+<td>7 days after the rejection or removal (aligned with the resubmission window, section 3.5)</td>
+<td>Later appeals refused</td>
+</tr>
+<tr>
+<td>Lodging window, other decisions (<code>appeal.window_days</code>)</td>
+<td>30 days after the decision notice (proposed)</td>
+<td>Later appeals refused</td>
+</tr>
+<tr>
+<td>Decision, request decisions (<code>appeal.request_decision_hours</code>)</td>
+<td>urgent requests 2 hours at any time; standard requests 2 working days (proposed)</td>
+<td>Breach escalates to the platform admin (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585">TRS-02</a>)</td>
+</tr>
+<tr>
+<td>Acknowledgement and decision, other decisions (<code>appeal.decision_working_days</code>)</td>
+<td>acknowledgement at once (within 3 working days at the latest); decision within 18 working days (OD-12 default, NHSBT values)</td>
+<td>Breach escalates to the platform admin</td>
+</tr>
+<tr>
+<td>Needs-info timeout (<code>appeal.needs_info_timeout_hours</code>)</td>
+<td>168 hours (7 days); 6 hours for urgent requests (proposed)</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Archive (<code>appeal.archive_after_days</code>)</td>
+<td>1 year after the end state (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>
+<h2>14. Stock, shortage and broadcast</h2>
+<p>Supply signals move from a passive indicator to an active ask. The need level (14.1) is the per-group traffic light every visitor sees; a shortage declaration (14.2) is a decision by a centre, a region or the platform that the need is acute; a broadcast (14.3) is any message sent to a segment of donors, including shortage appeals and request alerts. A need level never messages donors by itself: only broadcasts do, under the contact budget (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>).</p>
+<h3>14.1 Need level (<code>need_level</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>)</h3>
+<p>One need level per site and blood group (ABO and RhD), derived from the available-stock bucket of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a> by bands in days of supply that the centre configures, or set by staff in the portal or with one tap in the staff bot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>), and always shown with its last-updated time. Raw counts never leave the centre. A level is published only for facilities whose capability policy allows a public need indicator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>); private plasma centres have none unless licensed for recruitment (OD-04). The traffic-light words of the inventory and DonorSearch map to <code>critical</code>, <code>needed</code>, <code>sufficient</code> and <code>unknown</code> (section 2.3). MVP.</p>
+<h4>14.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unknown / <code>unknown</code></td>
+<td>No usable data: stock not set up, the last update older than the freshness window, or a manual level expired without fresh stock data. Never shown in a colour that suggests sufficiency.</td>
+<td>Public, Centre, Region and Platform, on the same surfaces as the other levels, shown as &quot;no current information&quot;</td>
+<td>→ <code>sufficient</code>, <code>needed</code> or <code>critical</code>: a fresh stock update (automatic mode) or a manual setting.</td>
+<td><code>system</code>, <code>centre_inventory</code>, <code>centre_admin</code></td>
+<td>Reminder to inventory staff (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>); stale stock listed in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a> oversight (V1)</td>
+</tr>
+<tr>
+<td>Sufficient / <code>sufficient</code></td>
+<td>Available stock for the group is above the upper band, or staff set this level.</td>
+<td>Public (centre and venue pages, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753985">APT-01</a>, and every donor&#39;s dashboard, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>); Centre (stock context in the moderation inbox, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>); Region (V1); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410">ANA-01</a>, V1)</td>
+<td>→ <code>needed</code> or <code>critical</code>: a band crossed or a manual setting. → <code>unknown</code>: the freshness window passed.</td>
+<td><code>system</code>, <code>centre_inventory</code>, <code>centre_admin</code></td>
+<td>Feed: indicator and its time updated</td>
+</tr>
+<tr>
+<td>Needed / <code>needed</code></td>
+<td>Between the bands: donors of the group are welcome.</td>
+<td>As <code>sufficient</code>, plus the needs feed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545">RSP-02</a>)</td>
+<td>→ <code>sufficient</code> or <code>critical</code>: a band crossed or a manual setting. → <code>unknown</code>: the freshness window passed.</td>
+<td><code>system</code>, <code>centre_inventory</code>, <code>centre_admin</code></td>
+<td>Feed; listed in the weekly needs digest of the regional channels (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>, V1)</td>
+</tr>
+<tr>
+<td>Critical / <code>critical</code></td>
+<td>Below the lower band, or set by staff: the group is especially needed.</td>
+<td>As <code>needed</code>, plus the &quot;especially needed&quot; list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>)</td>
+<td>→ <code>needed</code> or <code>sufficient</code>: a band crossed or a manual setting. → <code>unknown</code>: the freshness window passed.</td>
+<td><code>system</code>, <code>centre_inventory</code>, <code>centre_admin</code></td>
+<td>Feed: &quot;especially needed&quot; list; Task to the centre coordinator to consider a shortage declaration (14.2, V1); the moderation inbox shows the level beside requests for the group, with a &quot;convert to appeal&quot; link (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>)</td>
+</tr>
+</tbody></table>
+<h4>14.1.2 Invariants</h4>
+<ol>
+<li>Derived only from the available-stock bucket (never untested, quarantined, reserved or issued units; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>), by the bands the centre configures per site and group (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>).</li>
+<li>Manual levels are allowed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>), each with a reason, an author and an expiry; while one is in force, stock updates refresh the freshness clock but do not override it. This is the only exception to R-10 in this machine.</li>
+<li>Every display shows the last-updated time; stale data shows <code>unknown</code>, never the last colour.</li>
+<li>A need level never sends a message; donor messages come only from shortage declarations (14.2) and broadcasts (14.3).</li>
+<li>While a shortage declaration is active for a group at a site (14.2), the level for that group is never shown as <code>sufficient</code>: the declaration sets a manual floor of <code>needed</code> (proposed).</li>
+<li>Published only where the capability policy allows (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>, OD-04); regional and national views show the per-site levels and never a merged colour of their own, except for a declared national alert (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>).</li>
+<li>Every change is audited with its source: automatic, portal or staff bot (R-2).</li>
+</ol>
+<h4>14.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Freshness window (<code>need_level.stale_after_hours</code>)</td>
+<td>72 hours without a stock update (proposed; covers a Friday-to-Monday gap)</td>
+<td>→ <code>unknown</code></td>
+</tr>
+<tr>
+<td>Stale reminder (<code>need_level.stale_reminder_hours</code>)</td>
+<td>48 hours after the last update (proposed)</td>
+<td>Reminder to inventory staff (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>)</td>
+</tr>
+<tr>
+<td>Manual level validity (<code>need_level.manual_valid_hours</code>)</td>
+<td>72 hours, renewable (proposed)</td>
+<td>Back to the derived level, or <code>unknown</code> without fresh data</td>
+</tr>
+</tbody></table>
+<h3>14.2 Shortage declaration (<code>shortage</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>)</h3>
+<p>A shortage declaration states that one or more blood groups or components are acutely short in an area, with a level and an expiry. Scopes: <code>centre</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a>), <code>regional</code> (by the regional coordinator, V1) and <code>national</code> (the national shortage alert of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>); the type <code>mass_casualty</code> is a declared regional emergency (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>). Levels come from a scale configured with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a> (proposed seed: three levels modelled on the NHSBT Pre-Amber, Amber and Red statuses described in the research report nhs-give-blood, §2.13). A declaration proposes capacity (extra slots or walk-in bands, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>), publishes banners, starts capped appeals as broadcasts of purpose <code>shortage_appeal</code> (14.3), opens any attached badge windows (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847">GMA-06</a>) and tracks outcomes. A &quot;shortage appeal&quot; is a broadcast, never the <code>appeal</code> machine (section 1.2). Happy path: <code>draft → active → closed</code>. V1.</p>
+<h4>14.2.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>Being prepared: scope, groups or components, level, area, expiry, proposed capacity changes, appeal template and audience.</td>
+<td>Centre (the author&#39;s centre); Region (regional drafts); Platform (national drafts)</td>
+<td>→ <code>pending_approval</code>: submitted where the centre&#39;s outreach approval rule or the scope needs a second person. → <code>active</code>: declared directly where no approval is needed. → <code>cancelled</code>: discarded.</td>
+<td><code>centre_inventory</code>, <code>centre_coordinator</code>, <code>centre_admin</code>, <code>regional_coordinator</code>, <code>platform_admin</code></td>
+<td>Stock and need-level context shown (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>)</td>
+</tr>
+<tr>
+<td>Pending approval / <code>pending_approval</code></td>
+<td>Waiting for a second person: the centre admin under the per-centre rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>), or two-person approval for national scope and mass-casualty emergencies (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>).</td>
+<td>As <code>draft</code></td>
+<td>→ <code>active</code>: approved. → <code>draft</code>: returned with comments. → <code>cancelled</code>: refused, or not decided within the approval SLA.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>system</code></td>
+<td>Task for the approvers, with SLA</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>Declared and in force until it is closed or expires. The level may be raised or lowered (<code>active → active</code>, audited); escalation to a higher scope creates a linked declaration there and sets the flag <code>escalated</code> here.</td>
+<td>Public (banner on the pages of the covered sites and in regional channels, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>; donor dashboards and needs feed, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545">RSP-02</a>; live challenge, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>; national alerts and mass-casualty emergencies also on a public status page, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>); Centre; Region; Hospital (the pre-agreed hospital actions of national alerts and emergencies, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>); Platform</td>
+<td>→ <code>closed</code>: cleared by a person with a coded reason. → <code>expired</code>: the expiry passes without renewal. → <code>active</code>: level change, renewal (under the same approval rule) or escalation.</td>
+<td><code>system</code>, the declarers and approvers named above</td>
+<td>Feed: banners and channel posts; Task: confirm the proposed extra slots or walk-in bands (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>); broadcast of purpose <code>shortage_appeal</code> created for the area and groups (14.3), capped by the contact budget with own-group opt-in donors exempt (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>); attached badge windows open (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847">GMA-06</a>); need-level floor (14.1, invariant 5); mass-casualty only: logged emergency override lifting caps for the named groups (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>), staggered call-ups by group and district as broadcast stages, queue tickets (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196932">APT-08</a>) and &quot;do not all come at once, pick a time window&quot; messaging (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>)</td>
+</tr>
+<tr>
+<td>Closed / <code>closed</code></td>
+<td>Cleared by a person: stock recovered, superseded by a broader declaration, declared in error, or stood down after an emergency.</td>
+<td>Centre; Region; Platform; Public (banner removed; the status page shows &quot;stood down&quot; after an emergency)</td>
+<td>→ <code>active</code>: re-opened within the re-open window when closed in error. Otherwise terminal.</td>
+<td>the declarers, <code>platform_admin</code></td>
+<td>Feed: banners removed and channel posts edited; <code>shortage_appeal</code> broadcasts not yet sending → <code>broadcast.cancelled</code> (reason <code>shortage_ended</code>), sending ones stop after the current stage; thank-you to responders [personal, B], or the stand-down message after an emergency [personal, T] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>); badge windows close and their claim deadlines run (12.1); unused extra capacity → Task to review (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>); outcome tracking starts</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>The expiry passed without renewal or closure.</td>
+<td>As <code>closed</code></td>
+<td>→ <code>active</code>: renewed within the re-open window. Otherwise terminal.</td>
+<td><code>system</code></td>
+<td>As for <code>closed</code>; Notify the declarer [personal, T]</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Never went live: a discarded draft, or a refused or unanswered approval.</td>
+<td>Centre; Region; Platform</td>
+<td>None (terminal).</td>
+<td>the declarer, the approver, <code>system</code></td>
+<td>None</td>
+</tr>
+</tbody></table>
+<h4>14.2.2 Invariants</h4>
+<ol>
+<li>A declaration is a human decision: no stock level declares one automatically (a <code>critical</code> need level only creates a Task, 14.1).</li>
+<li>Every declaration has an expiry no later than its scope&#39;s maximum; a renewal repeats the approval rule.</li>
+<li>Appeals under a declaration are broadcasts (14.3) and obey the contact budget; the only cap exemptions are donors who opted in for their own group (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287">NTF-02</a>) and the logged override of a mass-casualty emergency (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>).</li>
+<li>Overlapping declarations (a centre shortage and a national alert for the same group and area) stay separate objects; the contact budget keeps one donor from receiving both appeals.</li>
+<li>Appeals reach only donors of the named groups or components in the area whose next eligible date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>) lets them come while the declaration lasts.</li>
+<li>A mass-casualty emergency is declared only by the platform admin on the instruction of the responsible health authority (the RBTC or the regional health administration), with two-person approval (proposed), and it ends with a stand-down message and a report of donors mobilised against units needed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>).</li>
+<li>Copy is non-emotive by default and says what to do: book, come in a given time window, or wait to be contacted (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>).</li>
+<li>A private plasma centre declares only when licensed for recruitment (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>, OD-04).</li>
+</ol>
+<h4>14.2.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Approval SLA (<code>shortage.approval_sla_hours</code>)</td>
+<td>centre and regional scope 2 working hours; national scope and mass-casualty 2 hours at any time (proposed)</td>
+<td>Unanswered → <code>cancelled</code></td>
+</tr>
+<tr>
+<td>Maximum duration (<code>shortage.max_duration_days</code>)</td>
+<td>centre 7 days, regional 14 days, national 30 days, mass-casualty 3 days (proposed)</td>
+<td>→ <code>expired</code> unless renewed</td>
+</tr>
+<tr>
+<td>Expiry reminder (<code>shortage.expiry_reminder_hours</code>)</td>
+<td>24 hours before the expiry</td>
+<td>Notify the declarer [personal, T]</td>
+</tr>
+<tr>
+<td>Escalation prompt (<code>shortage.escalation_prompt_hours</code>)</td>
+<td>48 hours at the highest level with responses below the target (proposed)</td>
+<td>Task to the regional coordinator (V1) or the platform admin</td>
+</tr>
+<tr>
+<td>Re-open window (<code>shortage.reopen_window_hours</code>)</td>
+<td>72 hours (proposed)</td>
+<td>After it a new declaration is needed</td>
+</tr>
+<tr>
+<td>Outcome tracking (<code>shortage.outcome_window_days</code>)</td>
+<td>14 days after the end (aligned with the attribution window, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+<td>Outcome report final</td>
+</tr>
+</tbody></table>
+<h3>14.3 Broadcast, including shortage appeals (<code>broadcast</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>)</h3>
+<p>A broadcast is one send of one message to an audience built in the only audience builder (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>): a saved or ad-hoc segment by blood group and Rh, phenotype, region or district, eligibility date, last donation, donation types, programme qualification, consent and availability. Purposes, each with its contact-budget class (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>): <code>request_alert</code> (urgent request alerts; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>), <code>shortage_appeal</code> (shortage appeals; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66639">OUT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721361">CNT-05</a>), <code>recall</code> (recall: lapsed donors, eligible again, plasma retest due, type-specific call-ups and rare-donor calls; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671">OUT-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209">DEF-08</a>) and <code>campaign</code> (promotional: national campaigns and event invitations; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>). Centres compose in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>; regional coordinators and platform admins in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>. Each fan-out stage of an approved request is a system broadcast of purpose <code>request_alert</code> that starts in <code>sending</code> without composition or approval (section 3). Happy path: <code>draft → pending_approval → scheduled → sending → completed → archived</code>. MVP.</p>
+<h4>14.3.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>Being composed: purpose, linked object (request, shortage, event, recall campaign, national campaign), audience, an approved template in four languages with its sensitivity class (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>), channels and schedule. A test send to the seed list is allowed (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>).</td>
+<td>Centre (outreach staff and approvers of the author&#39;s centre); Region (regional broadcasts, V1); Platform (national broadcasts). Recipients never see the audience.</td>
+<td>→ <code>pending_approval</code>: submitted where an approval rule applies. → <code>scheduled</code>: no approval needed. → <code>cancelled</code>: discarded.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code>, <code>regional_coordinator</code>, <code>platform_admin</code>, <code>system</code> (linked objects)</td>
+<td>Audience size and budget forecast shown (reachable, capped, exempt)</td>
+</tr>
+<tr>
+<td>Pending approval / <code>pending_approval</code></td>
+<td>Waiting for a second person: the per-centre approval rule (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>), recipients above the two-person threshold or national scope (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>), or an emergency override (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>). The approver is never the author.</td>
+<td>As <code>draft</code></td>
+<td>→ <code>scheduled</code>: approved. → <code>draft</code>: returned with comments. → <code>rejected</code>. → <code>expired</code>: not decided by the approval deadline or the latest send time. → <code>cancelled</code>: withdrawn by the author, or the linked object ended.</td>
+<td><code>centre_admin</code>, <code>platform_admin</code>, <code>system</code></td>
+<td>Task for the approvers</td>
+</tr>
+<tr>
+<td>Scheduled / <code>scheduled</code></td>
+<td>Approved and waiting for its send time, or for the end of quiet hours (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>). The audience is evaluated again at send time.</td>
+<td>As <code>draft</code></td>
+<td>→ <code>sending</code>: the send time arrives. → <code>cancelled</code>: withdrawn, or the linked object ended. → <code>expired</code>: the latest send time passed (for example while a kill switch or a gateway outage held it).</td>
+<td><code>system</code>, author, approver</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Sending / <code>sending</code></td>
+<td>Staged delivery: a first stage, a pause to check delivery, failure, complaint and response rates, then the next stages. For each recipient the contact budget applies (caps, quiet hours, digest, exemptions) and the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a> cascade delivers. Request alerts add stages as the radius widens (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415">RSP-05</a>).</td>
+<td>As <code>draft</code>, with live counts</td>
+<td>→ <code>completed</code>: all stages delivered or attempted. → <code>paused</code>: the author or approver pauses, or the system pauses at a failure threshold or on a gateway outage (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617">OPS-02</a>). → <code>cancelled</code>: aborted, or the linked object ended (a request leaving the live states, a shortage ending, an event cancelled).</td>
+<td><code>system</code>, author, approver, <code>platform_admin</code></td>
+<td>Messages [class, B] per purpose (transactional parts excepted); capped request-alert matches go to the centre&#39;s outreach list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197028">OUT-02</a>); SMS fallback stops when the centre&#39;s monthly SMS budget is spent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819617">OPS-02</a>); audit event with audience definition and counts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a>)</td>
+</tr>
+<tr>
+<td>Paused / <code>paused</code></td>
+<td>Delivery halted between stages.</td>
+<td>As <code>draft</code></td>
+<td>→ <code>sending</code>: resumed. → <code>cancelled</code>: aborted. → <code>expired</code>: not resumed before the latest send time.</td>
+<td>author, approver, <code>system</code></td>
+<td>Notify author and approver [personal, T]</td>
+</tr>
+<tr>
+<td>Completed / <code>completed</code></td>
+<td>All stages delivered or attempted. Responses (bookings, intents, pledges, answers to call-ups) are attributed during the response window and written to the donor contact log (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473">OUT-01</a>).</td>
+<td>Centre; Region; Platform</td>
+<td>→ <code>archived</code>: after retention.</td>
+<td><code>system</code></td>
+<td>Report: delivered, failed, capped, responded; &quot;answered call-up&quot; behaviour input for badges (12.1); outcomes feed the linked shortage or request</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped by a person, or by the system because the linked object ended, before or during delivery. Messages already delivered stay delivered and their counts are kept.</td>
+<td>As <code>draft</code></td>
+<td>None (terminal).</td>
+<td>author, approver, <code>system</code></td>
+<td>Audit entry with partial counts</td>
+</tr>
+<tr>
+<td>Rejected / <code>rejected</code></td>
+<td>The approver refused, with a reason.</td>
+<td>As <code>draft</code></td>
+<td>None (terminal).</td>
+<td>approver</td>
+<td>Notify author [personal, T]</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Not approved, started or resumed before its latest send time.</td>
+<td>As <code>draft</code></td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Notify author [personal, T]</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: recipient-level delivery records reduced to aggregates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>); the audit entry with audience definition and counts stays (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479">PRV-03</a>).</td>
+<td>Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table>
+<h4>14.3.2 Invariants</h4>
+<ol>
+<li><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a> is the only audience builder and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a> the only cap rule; no feature sends to a segment outside a broadcast.</li>
+<li>Two-person rule: above the recipient threshold, for national scope and for any emergency override, the approver is not the author (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258">NTF-05</a>). A <code>shortage_appeal</code> created by an approved declaration needs no further approval unless this rule applies.</li>
+<li>Every recipient is checked at send time: consent and preferences (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287">NTF-02</a>); account and phone state (nothing to <code>deleted</code>, <code>deceased</code>, <code>merged</code>, <code>suspended</code> or <code>banned</code> accounts, only public-class content where the binding is <code>dormant</code>, nothing to numbers <code>marked_foreign</code>; sections 10.1 and 10.2); eligibility where the purpose needs it (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>); and the budget.</li>
+<li>Health-class content never appears in a message body and SMS never carries health terms (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>); a message never reveals one donor&#39;s data to another.</li>
+<li>Kill switches (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815">CFG-06</a>) block the transitions they cover without moving broadcasts between states: with request fan-out switched off, <code>request_alert</code> broadcasts neither start nor send further stages, and they continue where they were when it is switched back on (R-7).</li>
+<li>When the linked object leaves its live state, the broadcast stops at once (section 3.4, invariant 8).</li>
+<li>Templates are approved and versioned in four languages, with GSM-7-safe SMS variants (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623362">CFG-05</a>).</li>
+<li>A response is attributed once, to the latest broadcast whose link the donor used within the response window.</li>
+</ol>
+<h4>14.3.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Approval deadline (<code>broadcast.approval_timeout_hours</code>)</td>
+<td>24 hours; 2 hours for shortage appeals and call-ups (proposed)</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Stages (<code>broadcast.first_stage_percent</code>, <code>broadcast.stage_interval_minutes</code>)</td>
+<td>first stage 10 % of the audience, then a stage every 30 minutes (proposed)</td>
+<td>Next stage starts</td>
+</tr>
+<tr>
+<td>Quiet hours and caps</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a> values (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623362">CFG-05</a>)</td>
+<td>Delivery deferred or capped</td>
+</tr>
+<tr>
+<td>Latest send time (<code>broadcast.latest_send_hours</code>)</td>
+<td>24 hours after the scheduled time unless the author sets an earlier one; a request alert ends with the request&#39;s live states (proposed)</td>
+<td><code>scheduled</code> or <code>paused</code> → <code>expired</code></td>
+</tr>
+<tr>
+<td>Response window (<code>broadcast.response_window_days</code>)</td>
+<td>14 days (aligned with the attribution window, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+<td>Attribution closes</td>
+</tr>
+<tr>
+<td>Archive (<code>broadcast.archive_after_days</code>)</td>
+<td>180 days after <code>completed</code> (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>

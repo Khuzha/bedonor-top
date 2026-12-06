@@ -1,0 +1,575 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §7.4]).</em></p>
+<h2>7. Index of shared names</h2>
+<p>This section lists every shared name of the foundation set in one place, so that a PRD author can look a name up before using it: the rule-profile parameters of <code>01-domain-rules</code> with their defaults (7.1), the machines and states of <code>02-lifecycles</code> (7.2), the lifecycle timers and limits of <code>02-lifecycles</code> (7.3), the roles and designations of section 4 (7.4), the message sensitivity classes and the classes that sit next to them (7.5), the rows of <code>04-open-decisions-register</code> (7.6) and the other code families (7.7). The index repeats names and defaults for lookup only: the document and section named in each part are authoritative, a PRD cites them and not this index, and any change to a name or default is made there first and copied here in the same edit (section 1.5).</p>
+<h3>7.4 Roles, designations and other actors (section 4)</h3>
+<p>Every role key with its working names, the portal group of section 4.3 and the release from which it matters. Cite a role as <code>[00 role &lt;role_key&gt;]</code>; its scope, minimum identity level and grantor are in section 4.3, its rights in section 4.6 and the safeguards in section 4.7. Personas P1 to P10 are in section 3.2.</p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Name (uz-Latn / ru)</th>
+<th>Portal group</th>
+<th>Source</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>guest</code></td>
+<td>Guest (mehmon / гость)</td>
+<td>DON and partner</td>
+<td>Default for visitors (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <code>PUB-*</code>)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>donor</code></td>
+<td>Donor (donor / донор)</td>
+<td>DON and partner</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>requester</code></td>
+<td>Requester (so&#39;rov muallifi / автор запроса)</td>
+<td>DON and partner</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>family_proxy</code></td>
+<td>Proxy (ishonchli vakil / доверенное лицо)</td>
+<td>DON and partner</td>
+<td>Contextual (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a>)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>team_champion</code></td>
+<td>Team champion (jamoa sardori / капитан команды)</td>
+<td>DON and partner</td>
+<td>Contextual (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>org_lead</code></td>
+<td>Organisation lead (tashkilot rahbari / руководитель организации на платформе)</td>
+<td>DON and partner</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> (&quot;organisation coordinator&quot;)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>event_volunteer</code></td>
+<td>Event volunteer (tadbir ko&#39;ngillisi / волонтёр акции)</td>
+<td>DON and partner</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>hospital_dept_user</code></td>
+<td>Hospital department user (shifoxona bo&#39;limi foydalanuvchisi / пользователь отделения больницы)</td>
+<td>DON and partner</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>centre_registrar</code></td>
+<td>Registrar (registrator / регистратор)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_nurse</code></td>
+<td>Screening and collection nurse (hamshira / медицинская сестра)</td>
+<td>BCP</td>
+<td>Proposed split of &quot;screener/physician&quot; (PR-2)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_physician</code></td>
+<td>Centre physician (markaz shifokori; shifokor-terapevt (legal) / врач-терапевт)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a> (&quot;screener/physician&quot;)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_lab</code></td>
+<td>Laboratory staff (laboratoriya xodimi / сотрудник лаборатории)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a></td>
+<td>MVP (assignable), V1 (main use)</td>
+</tr>
+<tr>
+<td><code>centre_inventory</code></td>
+<td>Inventory manager (zaxira mas&#39;uli / ответственный за запас компонентов)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_moderator</code></td>
+<td>Centre moderator (so&#39;rovlar moderatori / модератор запросов центра)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a> (&quot;request moderator&quot;)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_coordinator</code></td>
+<td>Centre coordinator (markaz koordinatori / координатор центра)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a> (&quot;coordinator&quot;)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_admin</code></td>
+<td>Centre administrator (markaz administratori / администратор центра)</td>
+<td>BCP</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>regional_coordinator</code></td>
+<td>Regional coordinator (hududiy koordinator / региональный координатор)</td>
+<td>Regional</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a></td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>super_admin</code></td>
+<td>Super administrator (bosh administrator / главный администратор)</td>
+<td>ADM</td>
+<td>Proposed split of &quot;platform admin&quot; (PR-3)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_admin</code></td>
+<td>Platform administrator (platforma administratori / администратор платформы)</td>
+<td>ADM</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_moderator</code></td>
+<td>Platform moderator (platforma moderatori / модератор платформы)</td>
+<td>ADM</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> (&quot;trust moderator&quot;)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>support_agent</code></td>
+<td>Support agent (qo&#39;llab-quvvatlash xodimi / специалист поддержки)</td>
+<td>ADM</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> (&quot;support&quot;)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_analyst</code></td>
+<td>Analyst (tahlilchi / аналитик)</td>
+<td>ADM</td>
+<td>Proposed, new (PR-4)</td>
+<td>V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410"><code>ANA-01</code></a>); before that <code>platform_admin</code> exports the national counters of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a></td>
+</tr>
+<tr>
+<td><code>compliance_officer</code></td>
+<td>Compliance officer (muvofiqlik mas&#39;uli / комплаенс-офицер)</td>
+<td>ADM</td>
+<td>Proposed key for &quot;privacy officer&quot; (PR-5)</td>
+<td>MVP (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786721"><code>PRA-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>), V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377"><code>PRA-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721393"><code>PRA-04</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425"><code>PRA-06</code></a>)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<table>
+<thead>
+<tr>
+<th>Designation (section 4.4)</th>
+<th>Held on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physician in charge (mas&#39;ul shifokor / ответственный врач смены)</td>
+<td><code>centre_physician</code></td>
+</tr>
+<tr>
+<td>On-call moderator (navbatchi moderator / дежурный модератор)</td>
+<td><code>centre_moderator</code></td>
+</tr>
+<tr>
+<td>First centre administrator</td>
+<td><code>centre_admin</code></td>
+</tr>
+<tr>
+<td>Authorised signatory</td>
+<td><code>centre_admin</code></td>
+</tr>
+<tr>
+<td>Second approver</td>
+<td><code>centre_admin</code> or <code>centre_physician</code>, never the person who made the entry</td>
+</tr>
+<tr>
+<td>Outreach approver</td>
+<td><code>centre_admin</code></td>
+</tr>
+<tr>
+<td>Mobile team member</td>
+<td>Any centre role</td>
+</tr>
+<tr>
+<td>Attesting physician</td>
+<td><code>hospital_dept_user</code></td>
+</tr>
+<tr>
+<td>Broadcast co-approver</td>
+<td><code>platform_admin</code></td>
+</tr>
+<tr>
+<td>Evidence reviewer</td>
+<td><code>platform_moderator</code></td>
+</tr>
+<tr>
+<td>Disclosure approvers</td>
+<td><code>compliance_officer</code> with a second approver from <code>super_admin</code> or <code>platform_admin</code> (proposed)</td>
+</tr>
+<tr>
+<td>Ambassador</td>
+<td><code>donor</code></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Other actor</th>
+<th>Meaning</th>
+<th>Defined in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>invitee</code></td>
+<td>A holder of a request&#39;s family invitation link or code acting as <code>guest</code> or <code>donor</code>; not a role</td>
+<td>Section 4.5, [02 §1.3]</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td>An automatic rule, count or timer; not a role</td>
+<td>Section 4.5, [02 §1.3]</td>
+</tr>
+<tr>
+<td>Retired names and codes</td>
+<td><code>trust_moderator</code>, <code>privacy_officer</code>, <code>org_coordinator</code>, <code>registrar</code>, <code>physician</code>, <code>lab</code>, <code>inventory</code>, <code>moderator</code>, <code>hospital_user</code>, <code>volunteer</code>, <code>support</code>; &quot;organisation coordinator&quot;, &quot;screener/physician&quot; and the other inventory names</td>
+<td>Sections 4.5, 2.17</td>
+</tr>
+</tbody></table>
+<h3>7.5 Message sensitivity classes and related classes</h3>
+<p>The three message sensitivity classes and the classes that a PRD names next to them in its message table (section 5.1).</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Defined in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>public</code></td>
+<td>Message sensitivity class</td>
+<td>Content meant for anyone; says nothing about the recipient</td>
+<td>Section 5.1</td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td>Message sensitivity class</td>
+<td>Content about the recipient or their own activity, with no health information about anyone</td>
+<td>Section 5.1</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>Message sensitivity class</td>
+<td>Content that states or implies the recipient&#39;s medical status, a medical decision about them or their results; carried only behind sign-in, while bot, SMS, email and voice carry a neutral notice with a deep link</td>
+<td>Section 5.1</td>
+</tr>
+<tr>
+<td>Human contact only</td>
+<td>Content rule, not a class</td>
+<td>Reactive, indeterminate or confirmed positive infection results, a blood-group discrepancy result, class C deferral reasons and the reasons behind a look-back recall never travel in an automated message</td>
+<td>Section 5.1; [01 §8.3] N-01, N-02</td>
+</tr>
+<tr>
+<td>T (transactional)</td>
+<td>Delivery type</td>
+<td>Always delivered, outside the contact budget</td>
+<td>Section 5.1 MS-2; [02 §1.5]</td>
+</tr>
+<tr>
+<td>B (budgeted)</td>
+<td>Delivery type</td>
+<td>Counts against the contact budget in one budget class</td>
+<td>Section 5.1 MS-2; [02 §1.5]</td>
+</tr>
+<tr>
+<td>Urgent request alerts; shortage appeals; recall; promotional</td>
+<td>Budget classes</td>
+<td>The four caps of the contact budget</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a>; section 2.11 Contact budget</td>
+</tr>
+<tr>
+<td><code>request_alert</code>, <code>shortage_appeal</code>, <code>recall</code>, <code>campaign</code></td>
+<td>Broadcast purposes</td>
+<td>Purposes of a <code>broadcast</code>, mapped in that order to the four budget classes</td>
+<td>[02 §14.3]</td>
+</tr>
+<tr>
+<td>A Routine; B Confidential; C Restricted</td>
+<td>Confidentiality classes of deferral reasons</td>
+<td>A and B deferral notices are <code>health</code>-class messages (A with the reason, B without it); C is human contact only</td>
+<td>[01 §5.4]; section 5.1</td>
+</tr>
+</tbody></table>
+<h3>7.6 Open decisions (<code>04-open-decisions-register</code>)</h3>
+<p>Every row of the register with its decision as title and its owner. A PRD quotes the default exactly as the register words it (section 5.5 RF-1).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OD-01</code></td>
+<td>Cross-centre crediting of replacement donations (relative donates at the regional station for a patient treated in Tashkent)</td>
+<td>Ministry of Health / Republican Blood Transfusion Center</td>
+</tr>
+<tr>
+<td><code>OD-02</code></td>
+<td>Whether replacement (relative) donations count toward regular-donor status (3 in 12 months) and its family entitlement</td>
+<td>Ministry / RBTC</td>
+</tr>
+<tr>
+<td><code>OD-03</code></td>
+<td>Paid donations in tiers, leaderboards and honorary counts</td>
+<td>Ministry / RBTC / product</td>
+</tr>
+<tr>
+<td><code>OD-04</code></td>
+<td>Private plasma centres on a platform aligned with voluntary-donation policy</td>
+<td>Ministry / RBTC</td>
+</tr>
+<tr>
+<td><code>OD-05</code></td>
+<td>Legal basis and payload for cross-centre deferral visibility</td>
+<td>Ministry / State Personalization Center</td>
+</tr>
+<tr>
+<td><code>OD-06</code></td>
+<td>Who may approve an urgent request when the centre is closed</td>
+<td>RBTC with each centre</td>
+</tr>
+<tr>
+<td><code>OD-07</code></td>
+<td>Auto-approval for desk-authored and verified-department requests</td>
+<td>RBTC / product</td>
+</tr>
+<tr>
+<td><code>OD-08</code></td>
+<td>Hospital quota semantics: units versus donors per component</td>
+<td>Ministry / RBTC with hospitals</td>
+</tr>
+<tr>
+<td><code>OD-09</code></td>
+<td>Legal form of electronic consent for health data (checkbox plus OTP versus e-signature)</td>
+<td>Legal / State Personalization Center</td>
+</tr>
+<tr>
+<td><code>OD-10</code></td>
+<td>Plasma quarantine duration and donor recall schedule for Uzbekistan</td>
+<td>RBTC</td>
+</tr>
+<tr>
+<td><code>OD-11</code></td>
+<td>Single map provider at launch</td>
+<td>Product</td>
+</tr>
+<tr>
+<td><code>OD-12</code></td>
+<td>Statutory complaint and appeal response terms that apply to the operator entity</td>
+<td>Legal</td>
+</tr>
+<tr>
+<td><code>OD-13</code></td>
+<td>Whether Bedonor is the donor system of record per centre type</td>
+<td>RBTC with each centre</td>
+</tr>
+<tr>
+<td><code>OD-14</code></td>
+<td>Operator and processor roles for each data set and the processors list</td>
+<td>Legal</td>
+</tr>
+</tbody></table>
+<h3>7.7 Other code families</h3>
+<p>Codes that PRDs cite next to the names above, with the place that defines each family.</p>
+<table>
+<thead>
+<tr>
+<th>Code family</th>
+<th>Example</th>
+<th>Defined in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CNF-nn, confirmation items</td>
+<td>CNF-53</td>
+<td>[01 §17]</td>
+</tr>
+<tr>
+<td>TD-nn, statutory temporary deferrals</td>
+<td>TD-07</td>
+<td>[01 §5.2]</td>
+</tr>
+<tr>
+<td>TS-nn, screening, laboratory and process deferrals</td>
+<td>TS-01</td>
+<td>[01 §5.3]</td>
+</tr>
+<tr>
+<td>PD-nn, statutory permanent deferrals</td>
+<td>PD-06</td>
+<td>[01 §6.1]</td>
+</tr>
+<tr>
+<td>PL-nn, laboratory-driven permanent and indefinite deferrals</td>
+<td>PL-01</td>
+<td>[01 §6.2]</td>
+</tr>
+<tr>
+<td>Q-nn, Q-Hn, Q-On, Q-Wn, Q-Pn and D-01, official questionnaire codes</td>
+<td>Q-20</td>
+<td>[01 §7.2], [01 §7.3]</td>
+</tr>
+<tr>
+<td>PQ-nn, Bedonor pre-check questions</td>
+<td>PQ-12</td>
+<td>[01 §7.4]</td>
+</tr>
+<tr>
+<td>R-01 to R-14, laboratory result codes</td>
+<td>R-04</td>
+<td>[01 §8.2]</td>
+</tr>
+<tr>
+<td>N-01 to N-08, donor notification rules</td>
+<td>N-02</td>
+<td>[01 §8.3]</td>
+</tr>
+<tr>
+<td>M-01 to M-08, matching and copy rules</td>
+<td>M-07</td>
+<td>[01 §10.6]</td>
+</tr>
+<tr>
+<td>R-DATE, R-OVR, R-CAT, R-VOL, R-INT, R-CLR, R-SCR, R-DEF, R-PRM, R-QST, R-GRP, R-QUA, R-SHL, R-ADV, R-BEN, rule families of the rule profile</td>
+<td>R-INT-03</td>
+<td>[01 §1.4] to [01 §14.4]</td>
+</tr>
+<tr>
+<td>L1 to L4, rule strength</td>
+<td>L4</td>
+<td>[01 §1.5]</td>
+</tr>
+<tr>
+<td>A to F, adverse-reaction categories</td>
+<td>B (vasovagal)</td>
+<td>[01 §14.1]</td>
+</tr>
+<tr>
+<td>WB, PL, PLT, RC1, RC2, GRN, MCA, AUT, donation-type codes</td>
+<td>PLT</td>
+<td>[01 §2.1]</td>
+</tr>
+<tr>
+<td>R-1 to R-12, rules for every machine</td>
+<td>R-11</td>
+<td>[02 §1.6]</td>
+</tr>
+<tr>
+<td>C-1 to C-12, counting rules</td>
+<td>C-4</td>
+<td>[02 §7.5]</td>
+</tr>
+<tr>
+<td>CS-1 to CS-8, cascade rules</td>
+<td>CS-4</td>
+<td>[02 §15.1]</td>
+</tr>
+<tr>
+<td>OI-01 to OI-25, open items of the lifecycles</td>
+<td>OI-09</td>
+<td>[02 §17]</td>
+</tr>
+<tr>
+<td>M01 to M60, permission-matrix rows</td>
+<td>M29</td>
+<td>Section 4.6</td>
+</tr>
+<tr>
+<td>SG-1 to SG-13, segregation-of-duties safeguards</td>
+<td>SG-2</td>
+<td>Section 4.7</td>
+</tr>
+<tr>
+<td>MS-1 to MS-8, message rules</td>
+<td>MS-3</td>
+<td>Section 5.1</td>
+</tr>
+<tr>
+<td>OL-1 to OL-6, offline and low-literacy questions</td>
+<td>OL-2</td>
+<td>Section 5.2</td>
+</tr>
+<tr>
+<td>DP-1 to DP-10, degraded-connection rules</td>
+<td>DP-6</td>
+<td>Section 5.3</td>
+</tr>
+<tr>
+<td>LC-1 to LC-8, legal-citation rules</td>
+<td>LC-4</td>
+<td>Section 5.4</td>
+</tr>
+<tr>
+<td>RF-1 to RF-5, reference rules</td>
+<td>RF-2</td>
+<td>Section 5.5</td>
+</tr>
+<tr>
+<td>WR-1 to WR-11, wording rules</td>
+<td>WR-11</td>
+<td>Section 5.6</td>
+</tr>
+<tr>
+<td>UV-1 to UV-12, unverified items of this document</td>
+<td>UV-2</td>
+<td>Section 6.1</td>
+</tr>
+<tr>
+<td>PR-1 to PR-10, proposed items of this document</td>
+<td>PR-1</td>
+<td>Section 6.2</td>
+</tr>
+<tr>
+<td>U1 to U15, unverified Uzbekistan facts</td>
+<td>[03 U5]</td>
+<td>[03 §14]</td>
+</tr>
+<tr>
+<td>P1 to P10, personas</td>
+<td>[00 P3]</td>
+<td>Section 3.2</td>
+</tr>
+<tr>
+<td>AREA-NN, features</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297">MOD-07</a></td>
+<td><code>docs/research/00-feature-inventory.md</code></td>
+</tr>
+<tr>
+<td>OD-nn, open decisions</td>
+<td><code>OD-06</code></td>
+<td><code>04-open-decisions-register</code>; 7.6</td>
+</tr>
+</tbody></table>

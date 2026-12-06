@@ -1,0 +1,126 @@
+<p>Bedonor is a planned national blood-donation platform for Uzbekistan: a donor and recipient portal (web, mobile and Telegram), a portal for blood transfusion centres and hospital blood departments, and an administration portal for the platform operator. This workspace holds the complete product definition before any architecture work: research into existing services, the shared foundations every document relies on, and one Product Requirement Document (PRD) per feature, written so that each feature can be implemented on its own.</p>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Status</td>
+<td>Product definition complete; architecture is a separate task</td>
+</tr>
+<tr>
+<td>Last revision</td>
+<td>13 October 2026</td>
+</tr>
+<tr>
+<td>Features</td>
+<td>226 in 36 areas across 4 portals</td>
+</tr>
+<tr>
+<td>Priorities</td>
+<td>125 MVP, 85 V1, 16 V2</td>
+</tr>
+<tr>
+<td>Foundation documents</td>
+<td>6, plus the PRD template</td>
+</tr>
+<tr>
+<td>Research reports</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Open policy decisions</td>
+<td>14 (OD-01 to OD-14) and a confirmation register (CNF rows) for rule values</td>
+</tr>
+</tbody></table>
+<h2>How the workspace is organised</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it holds</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/65915">01 Foundations</a></td>
+<td>The shared vocabulary, personas, roles and permission matrix; the medical and legal rule profile; the canonical lifecycles (state machines); the Uzbekistan context; the open decisions register; the feature inventory; the PRD template</td>
+<td>The feature inventory, then the glossary</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/65932">02 Research</a></td>
+<td>What DonorSearch, NHS Give Blood, the American Red Cross, other national services and peer-to-peer matching platforms do, how blood centres operate, how gamification and drives work, and the Uzbekistan legal and operational context</td>
+<td>The competitive research summary</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/65948">03 Platform (PLT)</a></td>
+<td>57 cross-cutting capabilities the three sites share: accounts and identity, shared domain objects, hospitals, notifications, localisation, privacy, trust and safety, public pages, the eligibility rules engine</td>
+<td>The portal overview</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/491521">04 Donor and Recipient Portal (DON)</a></td>
+<td>60 features: donor profile and home, blood requests, donor response, appointments, eligibility, donor lifecycle, recognition and gamification, growth, the Telegram bot</td>
+<td>The portal overview</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/524289">05 Blood Center Portal (BCP)</a></td>
+<td>56 features: centre onboarding, scheduling, request moderation and replacement cases, donor records and donation recording, deferrals and laboratory, outreach, stock, drives, reports</td>
+<td>The portal overview</td>
+</tr>
+<tr>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/65964">06 Admin Portal (ADM)</a></td>
+<td>53 features: centre network, user administration, rules and configuration, gamification administration, content, trust and moderation, privacy and compliance, analytics, operations</td>
+<td>The portal overview</td>
+</tr>
+</tbody></table>
+<p>The three top-level sites the product owner asked for are the Donor and Recipient Portal, the Blood Center Portal and the Admin Portal. The Platform section exists so that capabilities all three share (an account, a notification, a rule) are specified once and built once.</p>
+<h2>Feature IDs, priorities and dependencies</h2>
+<ul>
+<li>Every feature has a stable ID of the form <code>AREA-NN</code>, for example <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a> (Blood requests, feature 1). Area codes are listed on each portal page. IDs never change; names may.</li>
+<li><strong>MVP</strong> features form the first public release. <strong>V1</strong> features complete the service in the first year. <strong>V2</strong> features are later extensions. The release sequence is on each portal page and in the feature inventory.</li>
+<li>Each PRD names the features it depends on. Build dependencies first; the dependency graph is acyclic.</li>
+<li>Each PRD cites the foundation documents by section (for example <code>[02 §7.1]</code> is section 7.1 of the lifecycles document) instead of restating them. Rule values are dotted parameter names (<code>interval.whole_blood_to_whole_blood_days</code>) defined in the domain rules.</li>
+<li>Policy unknowns are rows of the open decisions register (<code>OD-nn</code>) and of the confirmation register in the domain rules (<code>CNF-nn</code>). Each PRD assumes the stated default until the owner decides.</li>
+</ul>
+<h2>Anatomy of a PRD</h2>
+<p>Every feature page follows the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/425995">PRD template</a>: a metadata table (ID, portal, area, priority, dependencies, sources), then 14 numbered sections: summary; goals and non-goals; users and roles; user stories; how it works (main flow, alternative flows, states, screens and messages, channels); business rules with numbered rules <code>BR-n</code> and a table of configurable parameters; data; edge cases and how business logic handles each; notifications and integrations; permissions and privacy; localisation; analytics; acceptance criteria in Given/When/Then form; open questions with recommended defaults.</p>
+<p>Donor-facing PRDs carry a channel matrix (web, Telegram bot, Telegram mini app, SMS, desk) and an offline and low-literacy note. Blood-centre PRDs carry a degraded-connection and paper-fallback plan. Every outbound message states its sensitivity class, and every personal or medical data item states its legal basis.</p>
+<h2>Implementing a feature with Claude Code</h2>
+<ol>
+<li>Pick the next task from the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/11206661">implementation plan</a>: the highest-ranked open task of the Jira project <code>BEDONOR</code>, once every task it depends on is done. Tasks follow the feature inventory&#39;s suggested implementation order, after the engineering foundations.</li>
+<li>Open the feature&#39;s PRD and the PRDs it depends on. Read the foundation sections the PRD cites: the lifecycle machine it uses, the rule parameters, the roles and permission rows. If the task is labelled <code>prd-missing</code>, write the PRD from the template first.</li>
+<li>Before any code, Claude Code grills you on the task (/grill-me): the PRD&#39;s open questions, the open decisions that apply, assumptions inherited from dependency PRDs, UX and tech choices.</li>
+<li>Record the answers so the next feature inherits them: in the PRD, in the open decisions register, or as an ADR under <code>docs/architecture/</code>, and summarise them in a comment on the Jira task.</li>
+<li>Give Claude Code the PRD file (the local copy under <code>docs/prd/</code>) and the cited foundation sections. Business rules <code>BR-n</code> and the Given/When/Then acceptance criteria are written to become tests.</li>
+</ol>
+<h2>Local folder structure</h2>
+<p>The Confluence space and this folder mirror each other one to one. Every folder README is also the overview page of the matching Confluence section.</p>
+<pre><code class="language-text">docs/
+├── README.md                      this page (the Bedonor landing page)
+├── PRD-TEMPLATE.md                the 14-section template every PRD follows
+├── foundations/                   01 Foundations
+│   ├── README.md
+│   ├── 00-glossary-and-roles.md   terms, personas, roles, permission matrix, shared conventions, index of names
+│   ├── 01-domain-rules.md         medical and legal rule profile (parameters, deferrals, questionnaire, laboratory)
+│   ├── 02-lifecycles.md           canonical state machines, timers, cascades
+│   ├── 03-uzbekistan-context.md   law, blood service, regions, identity, phones, Telegram, language, calendar
+│   ├── 04-open-decisions-register.md
+│   └── 05-feature-inventory.md    all 226 features with priorities and dependencies
+├── research/                      02 Research: 11 reports plus the master inventory and feature-inventory.json
+├── prd/
+│   ├── plan.json                  machine-readable map of portals, areas, features and file paths
+│   ├── 01-platform/               03 Platform (PLT): README.md + one folder per area
+│   │   └── 01-ACC-accounts-identity-and-access/
+│   │       ├── README.md          area overview
+│   │       └── ACC-01-phone-first-registration-and-otp-login.md
+│   ├── 02-donor-and-recipient-portal/   04 DON
+│   ├── 03-blood-center-portal/          05 BCP
+│   └── 04-admin-portal/                 06 ADM
+└── .confluence-ids.json           Confluence page map used by the publishing tools
+</code></pre>
+<p>Feature files are named <code>&lt;ID&gt;-&lt;slug&gt;.md</code> and area folders <code>&lt;NN&gt;-&lt;CODE&gt;-&lt;slug&gt;</code>, so a directory listing reads in the same order as the Confluence tree. The <code>tools/</code> folder at the repository root holds the scripts that convert these Markdown files to Confluence pages and republish them.</p>
+<h2>Project plans</h2><p data-local-id="dbb1e52f6062" style="text-align: end">
+    <span data-local-id="42e73f52-1b01-4db1-ac42-8698a28f5da1" data-type="inline-extension" data-extension-key="create-from-template" data-extension-type="com.atlassian.confluence.macro.core" data-parameters="{&quot;macroParams&quot;:{&quot;contentBlueprintId&quot;:{&quot;value&quot;:&quot;64d63b02-9902-43f2-b84b-29c9acee6b11&quot;},&quot;blueprintModuleCompleteKey&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints:projectplan-blueprint&quot;},&quot;templateName&quot;:{&quot;value&quot;:&quot;64d63b02-9902-43f2-b84b-29c9acee6b11&quot;},&quot;createButtonLabel&quot;:{&quot;value&quot;:&quot;Create project plan&quot;}},&quot;macroMetadata&quot;:{&quot;macroId&quot;:{&quot;value&quot;:&quot;5843b21f-bd0d-4610-b9cc-7bb4d461477f&quot;},&quot;schemaVersion&quot;:{&quot;value&quot;:&quot;1&quot;},&quot;placeholder&quot;:[{&quot;type&quot;:&quot;icon&quot;,&quot;data&quot;:{&quot;url&quot;:&quot;https://sardorkhuja.atlassian.net/wiki/download/resources/com.atlassian.confluence.plugins.confluence-create-content-plugin/images/icon-macro-createfromtemplate-80.png&quot;}}],&quot;title&quot;:&quot;Create from Template&quot;}}"></span>
+</p><div data-local-id="6b440841-eb4c-4800-a3b8-1dd4d8d94d62" data-type="extension" data-extension-key="detailssummary" data-extension-type="com.atlassian.confluence.macro.core" data-layout="full-width" data-parameters="{&quot;macroParams&quot;:{&quot;contentBlueprintId&quot;:{&quot;value&quot;:&quot;64d63b02-9902-43f2-b84b-29c9acee6b11&quot;},&quot;blueprintModuleCompleteKey&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints:projectplan-blueprint&quot;},&quot;blankDescription&quot;:{&quot;value&quot;:&quot;Define, scope, and plan milestones for your next project.&quot;},&quot;firstcolumn&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints.projectplan-blueprint.first-column&quot;},&quot;blankTitle&quot;:{&quot;value&quot;:&quot;Project Plan&quot;},&quot;spaces&quot;:{&quot;value&quot;:&quot;~62e957511323922c61e1ad94&quot;},&quot;headings&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints.projectplan-blueprint.headings&quot;},&quot;label&quot;:{&quot;value&quot;:&quot;projectplan&quot;},&quot;createButtonLabel&quot;:{&quot;value&quot;:&quot;Create project plan&quot;},&quot;cql&quot;:{&quot;value&quot;:&quot;label = \&quot;projectplan\&quot; and space = \&quot;~62e957511323922c61e1ad94\&quot;&quot;}},&quot;macroMetadata&quot;:{&quot;macroId&quot;:{&quot;value&quot;:&quot;1d10af8a-86fe-4021-9dfd-ecaad1bbf907&quot;},&quot;schemaVersion&quot;:{&quot;value&quot;:&quot;3&quot;},&quot;title&quot;:&quot;Page Properties Report&quot;}}"></div><div data-local-id="ac542954-7526-400d-9507-51cbfe2fc0f9" data-type="extension" data-extension-key="detailssummary" data-extension-type="com.atlassian.confluence.macro.core" data-layout="full-width" data-parameters="{&quot;macroParams&quot;:{&quot;contentBlueprintId&quot;:{&quot;value&quot;:&quot;64d63b02-9902-43f2-b84b-29c9acee6b11&quot;},&quot;blueprintModuleCompleteKey&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints:projectplan-blueprint&quot;},&quot;blankDescription&quot;:{&quot;value&quot;:&quot;Define, scope, and plan milestones for your next project.&quot;},&quot;firstcolumn&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints.projectplan-blueprint.first-column&quot;},&quot;blankTitle&quot;:{&quot;value&quot;:&quot;Project Plan&quot;},&quot;spaces&quot;:{&quot;value&quot;:&quot;~62e957511323922c61e1ad94&quot;},&quot;headings&quot;:{&quot;value&quot;:&quot;com.atlassian.confluence.plugins.confluence-business-blueprints.projectplan-blueprint.headings&quot;},&quot;label&quot;:{&quot;value&quot;:&quot;projectplan&quot;},&quot;createButtonLabel&quot;:{&quot;value&quot;:&quot;Create project plan&quot;},&quot;cql&quot;:{&quot;value&quot;:&quot;label = \&quot;projectplan\&quot; and space = \&quot;~62e957511323922c61e1ad94\&quot;&quot;}},&quot;macroMetadata&quot;:{&quot;macroId&quot;:{&quot;value&quot;:&quot;3da47cd2-6d85-46e0-9521-52030356f110&quot;},&quot;schemaVersion&quot;:{&quot;value&quot;:&quot;3&quot;},&quot;title&quot;:&quot;Page Properties Report&quot;}}"></div>

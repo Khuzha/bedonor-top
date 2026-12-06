@@ -1,0 +1,733 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §2.1]).</em></p>
+<h2>2. Part A — Glossary</h2>
+<p>Each table gives the English term in bold with the Uzbek (Latin) and Russian equivalents in parentheses, a definition that PRDs use verbatim, and the inventory features, research reports or legal acts the term comes from. Terms are grouped by domain. Numbers are given only where they are part of a legal definition and are then repeated in <code>01-domain-rules</code> with a parameter name; a PRD always uses the parameter, never the number in this table.</p>
+<h3>2.1 People and parties</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>User</strong> (foydalanuvchi / пользователь)</td>
+<td>Any person with a Bedonor account. PRDs use the specific role or party instead (donor, requester, staff member) except when describing account mechanics that apply to everyone.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, section 4</td>
+</tr>
+<tr>
+<td><strong>Guest</strong> (mehmon / гость)</td>
+<td>A person using Bedonor without signing in: public web pages, the public request board, the eligibility self-check, regional Telegram channels and the bot before linking. A guest can submit a blood request with a verified phone and claim it later (guest request).</td>
+<td><code>PUB-*</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623026"><code>ELG-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, role <code>guest</code></td>
+</tr>
+<tr>
+<td><strong>Donor</strong> (donor / донор)</td>
+<td>A person who gives or intends to give blood or blood components voluntarily for medical use and holds a donor profile on Bedonor. The legal definition is &quot;a natural person who voluntarily gives part of his or her blood and its components for medical needs&quot; (Law 402-II Art. 2). Donor registration is blocked under 18.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>; Law 402-II Arts. 2, 9</td>
+</tr>
+<tr>
+<td><strong>Prospective donor</strong> (bo&#39;lajak donor / потенциальный донор)</td>
+<td>A registered donor with no verified donation in the ledger yet. Shown as the &quot;never donated&quot; home state and the lowest tier.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527"><code>DPR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217"><code>GAM-02</code></a></td>
+</tr>
+<tr>
+<td><strong>First-time donor</strong> (birinchi marta topshiruvchi donor / первичный донор)</td>
+<td>A donor attending to donate who has no verified donation in the ledger and declared none made before joining. First-time rules apply: the first-time questionnaire variant, first-time age caps, over-60 first-timers only at fixed sites, express ABO/Rh typing at the first visit, and the blood-group reveal afterwards.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622994"><code>RUL-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543"><code>RUL-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623"><code>DNR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753969"><code>DPR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754033"><code>LCY-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Repeat donor</strong> (takroriy donor / повторный донор)</td>
+<td>A donor with at least one previous verified donation. Uses the regular (&quot;since your last donation&quot;) questionnaire variant unless lapsed.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543"><code>RUL-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Lapsed donor</strong> (uzoq vaqt topshirmagan donor / выбывший донор)</td>
+<td>A repeat donor whose last verified donation is older than the lapse threshold in <code>01-domain-rules</code> (<code>eligibility.lapsed_after_months</code> [01 §4.1]; the donor-status flag <code>lapsed</code> in <code>02-lifecycles</code>). Treated like a first-time donor for the questionnaire variant and targeted by win-back and recall campaigns.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754033"><code>LCY-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66671"><code>OUT-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543"><code>RUL-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Active donor (statistic)</strong> (faol donor, statistika / активный донор, статистика)</td>
+<td>A donor with at least one verified donation in the last 12 months, used only in reports and analytics. Not the same as the Regulation 2556 donor category &quot;active&quot; (see 2.3).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819489"><code>RPT-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410"><code>ANA-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Regular donor</strong> (doimiy donor / регулярный донор)</td>
+<td>A status, not a category: granted when the donor&#39;s free donations reach the regular-donor threshold within the counting window (three in 12 months by default: <code>recognition.regular_donor.min_donations_count</code>, <code>recognition.regular_donor.window</code> [01 §12.1]) and lapsing when they drop below it. It carries the PP-348 entitlement of free blood for the donor and close relatives during inpatient treatment. Whether replacement donations count is open decision <code>OD-02</code> (default: they count). Bedonor counts a rolling window by default (CNF-53); whether PP-348 means a rolling 12 months or a calendar year is (unverified). Its states are <code>regular_donor_status</code> in <code>02-lifecycles</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, <code>OD-02</code>; PP-348</td>
+</tr>
+<tr>
+<td><strong>Faxriy donor</strong> (O&#39;zbekiston Respublikasi faxriy donori (legal) / Почётный донор Республики Узбекистан)</td>
+<td>The state title &quot;Honorary donor of the Republic of Uzbekistan&quot;, awarded once by order of the Minister of Health, usually presented on 14 June, to a person with at least 40 free whole-blood donations or at least 60 free component donations. Paid donations never count. Bedonor tracks progress and supports nomination; it does not award the title. Also called honorary donor; PRDs write &quot;Faxriy donor&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234"><code>RPT-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345"><code>GMA-04</code></a>; Law 402-II Art. 21; Resolution 202; ZRU-1041</td>
+</tr>
+<tr>
+<td><strong>Replacement donor</strong> (qarindosh donor (research) / замещающий донор)</td>
+<td>A donor who donates for a replacement case, recorded at check-in with a relation to the patient (relative, acquaintance or unknown). A replacement donation is a free donation unless the centre records otherwise.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Rare donor</strong> (noyob fenotipli donor / донор редкого фенотипа)</td>
+<td>A donor in the rare phenotype registry because of a rare antigen profile (for example Rh-negative and Kell-negative together, rare antigen combinations, HLA-typed platelet donors) who consented to emergency call-ups.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Dependant</strong> (qaramog&#39;idagi shaxs / подопечный)</td>
+<td>A person without a smartphone (for example an elderly parent) whose donor profile is created and managed by a verified relative. The profile is keyed on the dependant&#39;s own PINFL or document; the dependant presents their own document at the desk and can later claim the profile.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong> (ishonchli vakil / доверенное лицо)</td>
+<td>The verified account that manages a dependant&#39;s profile: books, receives reminders, documents and recognition messages on the dependant&#39;s behalf. The proxy&#39;s own ledger and the dependant&#39;s ledger stay separate.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a> (V1), role <code>family_proxy</code></td>
+</tr>
+<tr>
+<td><strong>Pre-member</strong> (bo&#39;lajak donor a&#39;zo / предучастник)</td>
+<td>A 16-17-year-old with a minimal account created with parental written consent: no health data, no leaderboards, a countdown to eligibility at 18, then conversion to a donor account with fresh consent.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786561"><code>LCY-05</code></a> (V2)</td>
+</tr>
+<tr>
+<td><strong>Patient</strong> (bemor / пациент)</td>
+<td>The person under treatment for whom a blood request or a replacement case exists. Bedonor identifies the patient by an anonymised patient ID; a name or photo appears only with explicit consent (see 2.12 Publication consent). Diagnosis is never required.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Recipient</strong> (retsipiyent / реципиент)</td>
+<td>A person who receives a transfusion. Bedonor does not record transfusions; in PRDs &quot;recipient&quot; appears only in the portal name and in donor-facing explanations. For the person a request is about, write &quot;patient&quot;; for the person who manages the request, write &quot;requester&quot;.</td>
+<td>Portal name; <code>donorsearch</code></td>
+</tr>
+<tr>
+<td><strong>Requester</strong> (so&#39;rov muallifi / автор запроса)</td>
+<td>The person or unit that creates and manages a blood request: the patient, a relative, a legal representative, an organisation whose type allows request authoring, centre staff at the desk, or (V1) a verified hospital department. A guest who claims a submitted request becomes its requester.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930"><code>HOS-03</code></a>, role <code>requester</code></td>
+</tr>
+<tr>
+<td><strong>Representative of the patient</strong> (bemor vakili / представитель пациента)</td>
+<td>A requester acting for a patient on one of the legal bases in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>: the patient&#39;s own consent (confirmed by a one-time code to the patient&#39;s phone), legal representation of a minor or an incapacitated adult, or authoring by a verified hospital department. The requester attests to the basis and is told the consequences of a false statement.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Legal representative</strong> (qonuniy vakil / законный представитель)</td>
+<td>A parent, guardian or other person who represents a minor or an incapacitated adult by law. A legal representative may post a request and consent to the publication of a name or photo, never of a minor&#39;s photo on public surfaces.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>; Health Law 265-I</td>
+</tr>
+<tr>
+<td><strong>Relative</strong> (qarindosh / родственник)</td>
+<td>A family member of the patient or donor. Used for the relation recorded for replacement donors and for invitees. For the PP-348 free-blood entitlement the close relatives are the parents, spouse, children, brothers and sisters and the spouse&#39;s parents (PP-348 item 4(в); <code>recognition.regular_donor.relatives</code> [01 §12.1]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a></td>
+</tr>
+<tr>
+<td><strong>Contact person</strong> (aloqa uchun shaxs / контактное лицо)</td>
+<td>The person named on a request whom the centre may call; recorded with relationship and legal basis. Donors never see the contact person&#39;s number until the contact rules of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a> allow it.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Delegate</strong> (vakolat berilgan qarindosh / доверенный родственник)</td>
+<td>Another relative to whom the requester hands over the management of a request; the delegate must accept at identity level 1.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Invitee</strong> (taklif qilingan shaxs / приглашённый)</td>
+<td>A person who opened a family invitation link or short code for a request. Invitees can plan or pledge before public fan-out; after closure they enter the requester conversion journey.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169"><code>REQ-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Organisation</strong> (tashkilot / организация)</td>
+<td>A company, university, college, mahalla committee, NGO, Red Crescent branch, military unit or sports club with a profile, a verified status and members. The organisation type decides which features it may use: teams, drives, volunteer pools, request authoring.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335"><code>ACC-09</code></a> (V1), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751"><code>USR-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Organisation lead</strong> (tashkilot rahbari / руководитель организации на платформе)</td>
+<td>The person who runs an organisation&#39;s presence on Bedonor: manages members, requests drives and, under a confidentiality undertaking, sees the roster for its events. The inventory calls this person &quot;organisation coordinator&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335"><code>ACC-09</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161"><code>DRV-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703"><code>DRV-04</code></a>, role <code>org_lead</code></td>
+</tr>
+<tr>
+<td><strong>Team champion</strong> (jamoa sardori / капитан команды)</td>
+<td>The donor who creates and manages a team.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a> (V1), role <code>team_champion</code></td>
+</tr>
+<tr>
+<td><strong>Event volunteer</strong> (tadbir ko&#39;ngillisi / волонтёр акции)</td>
+<td>A person who works a shift at a mobile session or drive (registration desk, navigation, refreshments, photo, Telegram outreach) without medical tasks.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298"><code>DRV-08</code></a> (V1), role <code>event_volunteer</code></td>
+</tr>
+<tr>
+<td><strong>Ambassador</strong> (elchi / амбассадор)</td>
+<td>A donor enrolled in the ambassador programme who runs recruitment initiatives (lectures, meetups, mentoring) and reports &quot;people brought&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623138"><code>GRW-07</code></a> (V2)</td>
+</tr>
+<tr>
+<td><strong>Centre staff</strong> (markaz xodimi / сотрудник центра)</td>
+<td>A person holding at least one centre role (section 4) at a blood centre or one of its sites. Staff accounts are invited, accept a confidentiality undertaking and always use a second factor.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Registrar</strong> (registrator / регистратор)</td>
+<td>The centre staff member at the desk who identifies donors, checks them in, records category and relation, creates walk-in records and desk requests. Also called desk operator.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>, role <code>centre_registrar</code></td>
+</tr>
+<tr>
+<td><strong>Centre physician</strong> (markaz shifokori / врач центра)</td>
+<td>The licensed physician who makes the medical decisions of a visit: accept, defer, refer, override a rule with justification, reinstate. The rules engine is advisory until the physician records a decision.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196996"><code>DNR-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186"><code>DEF-01</code></a>, <code>RUL-*</code>, role <code>centre_physician</code></td>
+</tr>
+<tr>
+<td><strong>Physician in charge</strong> (mas&#39;ul shifokor / ответственный врач смены)</td>
+<td>The centre physician designated to sign off a site&#39;s daily close-out. A designation, not a separate role.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>, section 4.4</td>
+</tr>
+<tr>
+<td><strong>Moderator</strong> (moderator / модератор)</td>
+<td>Ambiguous on its own; PRDs always qualify it. A centre moderator reviews blood requests addressed to the centre (role <code>centre_moderator</code>); a platform moderator works the operator&#39;s global moderation queue, oversees requests nationally and is the last after-hours escalation step (role <code>platform_moderator</code>).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623330"><code>TRS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a></td>
+</tr>
+<tr>
+<td><strong>On-call moderator</strong> (navbatchi moderator / дежурный модератор)</td>
+<td>A centre moderator on the centre&#39;s after-hours rota who receives escalated urgent requests first. A designation on the role assignment.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <code>OD-06</code></td>
+</tr>
+<tr>
+<td><strong>Regional coordinator</strong> (hududiy koordinator / региональный координатор)</td>
+<td>A person with an aggregated view of all centres in one viloyat who acts as the second after-hours escalation step, hears appeals of centre rejections and coordinates cross-centre cases.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a> (V1), role <code>regional_coordinator</code></td>
+</tr>
+<tr>
+<td><strong>Hospital transfusiologist</strong> (transfuziolog / врач-трансфузиолог)</td>
+<td>A hospital physician responsible for transfusion in a hospital; states the replacement quota, verifies cases by phone and, from V1, may act as a hospital department user. Not a platform role by itself.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884"><code>HOS-04</code></a>, persona P5</td>
+</tr>
+<tr>
+<td><strong>Treating physician</strong> (davolovchi shifokor / лечащий врач)</td>
+<td>The physician responsible for the patient&#39;s care. Moderators may call the treating physician&#39;s callback number from the hospital directory to verify a request; from V1 the treating physician can attest a department request.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217"><code>HOS-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Hospital department user</strong> (shifoxona bo&#39;limi foydalanuvchisi / пользователь отделения больницы)</td>
+<td>A verified representative of a clinical department with an account (V1): posts and manages the department&#39;s requests, confirms that a patient case exists and follows credited units and remaining quota.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884"><code>HOS-04</code></a>, role <code>hospital_dept_user</code></td>
+</tr>
+<tr>
+<td><strong>Platform operator</strong> (platforma operatori / оператор платформы)</td>
+<td>The legal entity that runs Bedonor, employs the platform roles of section 4 and is the operator of the account, request, pledge and recognition data sets by default (<code>OD-14</code>). Its legal name and form are not settled in the research (unverified).</td>
+<td><code>OD-12</code>, <code>OD-14</code>, <code>PRA-*</code></td>
+</tr>
+<tr>
+<td><strong>Partner</strong> (hamkor / партнёр)</td>
+<td>A business or institution that provides non-cash offers to donors or funds transport for donors. Partners never receive donor health data.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196964"><code>GRW-06</code></a> (V1), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721281"><code>GRW-10</code></a> (V2), <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66799"><code>GMA-05</code></a></td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h3>2.2 Blood requests, pledges and replacement donation</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blood request</strong> (qon so&#39;rovi; colloquially &quot;qon kerak&quot; (research) / запрос на кровь (заявка на поиск доноров))</td>
+<td>A structured, moderated appeal for donors for a specific patient at a specific hospital: anonymised patient reference, hospital and department, component, accepted groups, units or donors needed, needed-by, search-until, replacement flag, instructions and contact person. Nothing reaches donors before a centre approves it. Its states are defined in <code>02-lifecycles</code> (request lifecycle, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Replacement request</strong> (o&#39;rnini to&#39;ldirish so&#39;rovi / запрос на замещающую донацию)</td>
+<td>A blood request with the replacement flag set and a linked replacement case. It accepts any blood group by default unless the centre sets a need profile, because the donated blood goes to general supply.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Group-specific request</strong> (guruhga xos so&#39;rov / запрос под конкретную группу)</td>
+<td>A blood request whose donors must be compatible with the patient (for example platelets or granulocytes for a named patient, or phenotype-matched red cells). Matching prefers centre-confirmed blood groups and warns donors whose group is self-declared.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Guest request</strong> (mehmon so&#39;rovi / гостевой запрос)</td>
+<td>A request submitted without an account, using a verified phone; the submitter receives a one-time claim link by Telegram or SMS.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Desk-originated request</strong> (qabulxonada yaratilgan so&#39;rov / запрос, созданный в регистратуре)</td>
+<td>A request plus replacement case created by a registrar or centre moderator for a family at the desk or on the phone. It is approved on creation (<code>OD-07</code> default); the family receives a printed short code, QR code and Telegram deep link to claim it.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>, <code>OD-07</code></td>
+</tr>
+<tr>
+<td><strong>Department-authored request</strong> (bo&#39;lim tomonidan yaratilgan so&#39;rov / запрос от отделения)</td>
+<td>A request posted directly by a verified hospital department, with lighter moderation or per-centre auto-approval (<code>OD-07</code>); includes weekly batch posting with one card per blood group.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930"><code>HOS-03</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Standing request</strong> (doimiy so&#39;rov / постоянный запрос)</td>
+<td>A recurring need of a chronic patient (for example thalassemia) with a schedule and subscribed donors, so the same donors return on cadence without re-posting.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721137"><code>REQ-07</code></a> (V2), persona P4</td>
+</tr>
+<tr>
+<td><strong>Public request card</strong> (ommaviy so&#39;rov kartasi / публичная карточка запроса)</td>
+<td>The anonymised public view of an approved request: progress, centre details and hours, replacement explainer, scam warning, share link and QR. Closed or expired cards render their final state.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937"><code>REQ-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688306"><code>PUB-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Accepted groups and components</strong> (qabul qilinadigan guruhlar va komponentlar / допустимые группы и компоненты)</td>
+<td>The blood groups and components a centre moderator accepts for a request, set independently of the patient&#39;s own group. Matching uses these, never the patient&#39;s group directly.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Units needed</strong> (kerakli dozalar / требуемые дозы)</td>
+<td>The hospital-stated need in units of a component. The family sees donors needed, derived by the per-component unit-to-donor conversion in the catalogue (<code>OD-08</code> default: quota stored in units).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <code>OD-08</code></td>
+</tr>
+<tr>
+<td><strong>Donors needed</strong> (kerakli donorlar soni / требуемое число доноров)</td>
+<td>The number of donors the request asks for, shown to donors and the family; derived from units needed or set directly when a centre prefers.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <code>OD-08</code></td>
+</tr>
+<tr>
+<td><strong>Needed-by</strong> (kerak bo&#39;lgan muddat / нужно к)</td>
+<td>The date and time of day by which the blood is needed, with an urgency level; &quot;urgent (hours)&quot; is the highest level and drives after-hours escalation.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a></td>
+</tr>
+<tr>
+<td><strong>Search-until</strong> (qidiruv muddati / поиск до)</td>
+<td>The date until which the request recruits donors; the request expires after it unless extended. &quot;Still needed?&quot; nudges go to the requester before expiry.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Request moderation</strong> (so&#39;rovni moderatsiya qilish / модерация запроса)</td>
+<td>The centre&#39;s review of a request before publication: verification through the hospital directory callback and the requisition, a PII checklist, then approve, reject with a coded reason, transfer to another centre or ask for more information. Measured against a moderation SLA.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a></td>
+</tr>
+<tr>
+<td><strong>Requisition</strong> (talabnoma / требование на кровь)</td>
+<td>A hospital document stating the patient&#39;s transfusion need, optionally uploaded by the requester and visible only to moderators; deleted after closure under the retention rules.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889"><code>PRV-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Transfer</strong> (boshqa markazga o&#39;tkazish / передача в другой центр)</td>
+<td>Moving a live request to another centre&#39;s moderation without closing it; the requester is notified. National routing is owned by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819585"><code>TRS-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Material change</strong> (muhim o&#39;zgarish / существенное изменение)</td>
+<td>An edit after approval to the contact person, phone, hospital, component, accepted groups or a lower target that sends the request back to moderation (<code>request: active → pending_moderation</code> and the same from the other live states), hides the card, pauses fan-out and notifies pledged donors ([02 §3.4]); <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a> names the first three.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Closing reason</strong> (yopish sababi / причина закрытия)</td>
+<td>A coded reason from the reason-code catalogue recorded whenever a request closes, including &quot;covered from stock&quot; and the compassionate closure.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623378"><code>CFG-07</code></a></td>
+</tr>
+<tr>
+<td><strong>Compassionate closure</strong> (hamdardlik bilan yopish / деликатное закрытие)</td>
+<td>Closure because the patient died: special wording, immediate stop of all nudges and alerts, no celebration, thanks to pledged donors without stating a reason, and an option to hide the card.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Covered from stock</strong> (zaxiradan ta&#39;minlandi / покрыто из запаса)</td>
+<td>Closure because the centre or hospital covered the need from stock; the family is told no further donors are needed.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857"><code>SHD-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Request alert</strong> (so&#39;rov bildirishnomasi / оповещение о запросе)</td>
+<td>The message that tells a matched donor about an approved request (fan-out). Subject to the contact budget, quiet hours and staged widening of the radius.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66415"><code>RSP-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497"><code>SHD-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Matching</strong> (moslashtirish / подбор доноров)</td>
+<td>The filter chain that selects donors for an approved request: accepted groups and components, compatibility, location or adaptive radius, next-eligible date before needed-by, availability, identity level, programme qualification, remaining contact budget; ranked by affinity, distance and reliability with an explanation per match.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Affinity</strong> (yaqinlik / связь с запросом)</td>
+<td>A ranking signal that prefers donors connected to the request: same organisation, team or mahalla, prior donation for the same case or requester.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Needs feed</strong> (ehtiyojlar lentasi / лента потребностей)</td>
+<td>The donor&#39;s list of approved requests and centre shortages for their group near them, with save and subscribe; saved and subscribed requests are exempt from alert caps.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786545"><code>RSP-02</code></a></td>
+</tr>
+<tr>
+<td><strong>Pledge</strong> (va&#39;da / отклик (обязательство прийти))</td>
+<td>A donor&#39;s commitment to donate for a specific request on a chosen date or slot, or over N planned visits for platelet and plasma needs. A pledge becomes an appointment, a walk-in intent or an expected arrival; its states are in <code>02-lifecycles</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Multi-visit pledge</strong> (ko&#39;p tashrifli va&#39;da / многократный отклик)</td>
+<td>A pledge with several planned visits, each credited separately (platelets, plasma, granulocytes).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Pledge withdrawal</strong> (va&#39;dadan voz kechish / отказ от отклика)</td>
+<td>The donor cancels a pledge; the requester only ever sees a generic &quot;cannot come&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721121"><code>RSP-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Crediting</strong> (hisobga olish / зачёт донации)</td>
+<td>Linking a recorded donation to a request and, for replacement, to a replacement case so it counts toward the target. Done by centre staff at check-in or afterwards; one case per donation.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265"><code>MOD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Retroactive claim</strong> (keyinroq bog&#39;lash / последующая привязка)</td>
+<td>A donor&#39;s or requester&#39;s claim that an already recorded donation was for a case, made within the claim window (<code>pledge.retro_claim_window_days</code> and <code>replacement_case.claim_window_days</code> [02 §16]) and confirmed by staff with one tap.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721265"><code>MOD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Replacement donation</strong> (qarindosh donorligi (research), o&#39;rnini to&#39;ldiruvchi donorlik / замещающее (родственное) донорство)</td>
+<td>A donation made because a hospital asked a patient&#39;s family to replace the blood the patient uses. The blood goes to general supply; the patient is transfused according to clinical need regardless of whether donors are found. Bedonor records the donation as credited to the patient&#39;s replacement case. Relatives give half or more of the donations in Uzbekistan today, 50 to 70 % depending on the source ([03 §11], [03 U13]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>; <code>uzbekistan-context</code></td>
+</tr>
+<tr>
+<td><strong>Directed donation</strong> (yo&#39;naltirilgan donatsiya / направленная донация)</td>
+<td>A donation whose unit is reserved for a named patient. Bedonor does not offer directed donation and its copy must never promise that a donor&#39;s blood goes to the patient; allocation of units is the centre&#39;s clinical decision outside Bedonor. A patient-specific apheresis need (for example granulocytes) is still modelled as a group-specific request.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <code>donorsearch</code></td>
+</tr>
+<tr>
+<td><strong>Replacement case</strong> (o&#39;rnini to&#39;ldirish ishi / случай замещения)</td>
+<td>The patient-case object that links hospital, family, centre and donors: anonymised patient ID, hospital and department, component, hospital-stated quota, needed-by, linked requests, each donor&#39;s relation and the credited units. Its states are in <code>02-lifecycles</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196884"><code>HOS-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Anonymised patient ID</strong> (bemorning anonim identifikatori / обезличенный идентификатор пациента)</td>
+<td>The case reference used instead of the patient&#39;s name everywhere outside the moderator&#39;s view.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Hospital-stated quota</strong> (shifoxona belgilagan kvota / квота замещения)</td>
+<td>The number of units the hospital asks the family to replace for a case; stored in units (<code>OD-08</code>).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <code>OD-08</code></td>
+</tr>
+<tr>
+<td><strong>Credited counter</strong> (hisobga olinganlar hisoblagichi / счётчик зачтённых донаций)</td>
+<td>The family-facing count of donations credited to the case against the quota.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Case centre and crediting centre</strong> (ish markazi va hisobga olgan markaz / центр случая и зачитывающий центр)</td>
+<td>The case centre holds the replacement case; the crediting centre recorded the donation. They differ when a relative donates elsewhere: cross-centre crediting is allowed with hospital consent, the crediting centre is recorded on the ledger and the case centre is notified (<code>OD-01</code> default).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721153"><code>RSP-04</code></a>, <code>OD-01</code></td>
+</tr>
+<tr>
+<td><strong>Relation to patient</strong> (bemorga aloqadorligi / отношение к пациенту)</td>
+<td>The replacement donor&#39;s declared relation recorded at check-in: relative, acquaintance or unknown. Repeated &quot;unknown&quot; donors feed scam-pattern detection.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297"><code>SAF-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Family invitation link</strong> (oila taklif havolasi / семейная ссылка-приглашение)</td>
+<td>A link and short code issued at request submission so the family&#39;s own donors can plan or pledge immediately while public fan-out waits for approval; invitees are told if the request is rejected.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Need profile</strong> (ehtiyoj profili / профиль потребности)</td>
+<td>Groups or components a centre wants from replacement donors when it does not accept any group; set per centre or per case.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265"><code>SHD-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607"><code>ONB-05</code></a></td>
+</tr>
+<tr>
+<td><strong>&quot;Could not donate today&quot; notice</strong> (&quot;bugun topshira olmadi&quot; xabari / уведомление «сегодня не смог сдать»)</td>
+<td>The neutral message a requester or family receives when a pledged or invited donor was deferred at the desk; it never carries a medical reason.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>, section 5.1</td>
+</tr>
+</tbody></table>
+<h3>2.3 Donations, donation types, products and documents</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Attendance</strong> (tashrif / явка)</td>
+<td>A donor&#39;s visit to a venue that reaches check-in, whatever its result. Every attendance ends with an attendance outcome; only some produce a donation. At close-out, booked appointments and pledge visits that never reached check-in become no-shows and walk-in intents lapse ([02 §6.2]). Its states are <code>attendance</code> in <code>02-lifecycles</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113"><code>SCH-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Attendance outcome</strong> (tashrif natijasi / исход явки)</td>
+<td>The coded result of an attendance: donated, low haemoglobin, samples only, and the no-donation variants (for example deferred at screening, aborted collection). Outcome codes make no-show, deferral and conversion rates computable. The code list lives in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>; the outcomes are the states <code>attendance.completed</code>, <code>attendance.under_collected</code>, <code>attendance.aborted</code>, <code>attendance.samples_only</code>, <code>attendance.deferred_at_screening</code> and <code>attendance.left_without_donating</code>, onto which the NHSBT codes map ([02 §2.3], [02 §7.1]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <code>center-operations</code></td>
+</tr>
+<tr>
+<td><strong>Donation</strong> (donatsiya, qon topshirish / донация)</td>
+<td>One collection of blood or a blood component from a donor, recorded by centre staff with type, date, site or session, Regulation 2556 category, free or paid basis, optional replacement case and event code. Recording a donation writes one record to the verified donation ledger.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Attempted donation</strong> (urinilgan donatsiya / попытка донации)</td>
+<td>An attendance in which screening or collection took place but no full donation resulted: <code>attendance.deferred_at_screening</code>, <code>attendance.aborted</code> or <code>attendance.under_collected</code> ([02 §7.5] C-9; a person who left without donating does not qualify). It may earn behavioural recognition (the &quot;attempted donation&quot; badge) but never counts toward tiers, leaderboards, Faxriy or regular-donor counts.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Under-collection</strong> (to&#39;liq olinmagan donatsiya / недобор)</td>
+<td>A collection stopped below the minimum volume, or an apheresis procedure interrupted after venepuncture (<code>attendance.under_collected</code>). It starts intervals and counts toward caps (<code>interval.undercollected_counts_as_donation</code> [01 §3.3], CNF-12) but counts for no recognition except the attempted-donation badge.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978"><code>RUL-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Verified donation ledger</strong> (tasdiqlangan donatsiyalar reyestri / реестр подтверждённых донаций)</td>
+<td>The single record of donations that every mechanic, document and report reads. Only verified records count anywhere; recognition counts are unaffected by test results unless the donor is excluded; autologous donations never count. Abbreviated &quot;ledger&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Verified donation</strong> (tasdiqlangan donatsiya / подтверждённая донация)</td>
+<td>A ledger record with one of three verification sources: centre-recorded (entered by the centre that collected it), certificate-verified (a self-reported donation accepted by a centre or the platform queue) or legacy import (loaded from a centre&#39;s legacy registry).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185"><code>GAM-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Self-reported donation</strong> (donor bildirgan donatsiya / донация со слов донора)</td>
+<td>A donation the donor adds (made before joining or at a centre not on Bedonor) with a certificate or photo. It is pending until verified and counts nowhere before that; self-reported donations extend the next-eligible date conservatively for alerts but never hard-block booking.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185"><code>GAM-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978"><code>RUL-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Ledger record status</strong> (yozuv holati / статус записи)</td>
+<td>The two status dimensions of a ledger record, both defined in <code>02-lifecycles</code>: its verification (<code>donation</code>: pending verification, verified, rejected, withdrawn, unclaimed, reversed, archived), which decides whether it counts, and its processing after collection (<code>donation_processing</code>: collected, laboratory cleared, not cleared by laboratory, released, discarded, withdrawn). The inventory&#39;s chain &quot;collected, tested, released, discarded, withdrawn&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>) maps onto the processing states ([02 §2.3]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754193"><code>STK-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819505"><code>DEF-07</code></a>, [02 §7.2], [02 §7.3]</td>
+</tr>
+<tr>
+<td><strong>Reversal</strong> (bekor qilish / сторнирование)</td>
+<td>Withdrawal of a ledger record entered in error (<code>donation: verified → reversed</code>). It needs a reason, a second approval after the day&#39;s close-out, recalculates tiers and counters and revokes issued documents.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a></td>
+</tr>
+<tr>
+<td><strong>Weighting</strong> (vazn / вес донации)</td>
+<td>A ledger attribute that says how much a donation counts in mechanics that weigh donation types differently. The weights are configuration, not hard-coded.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257"><code>GMA-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Donation type</strong> (donatsiya turi / вид донации)</td>
+<td>The procedure the donor undergoes: whole blood, plasma apheresis, platelet apheresis, red-cell apheresis, granulocyte apheresis or autologous donation. Each type has its own volume, chair time, interval and prerequisites. A donation type is what a donor books; a component is what a request asks for.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <code>01-domain-rules</code></td>
+</tr>
+<tr>
+<td><strong>Whole blood</strong> (yaxlit qon (research) / цельная кровь)</td>
+<td>A donation of whole blood, later separated into components at the centre.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Apheresis</strong> (aferez / аферез)</td>
+<td>A donation in which a machine collects one component and returns the rest to the donor. Apheresis donation types need programme qualification.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Plasma donation</strong> (plazmaferez / плазмаферез (донация плазмы))</td>
+<td>Apheresis collection of plasma. Plasma from a donation is quarantined until the donor is retested.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044"><code>DEF-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Platelet donation</strong> (trombotsitaferez / тромбоцитаферез)</td>
+<td>Apheresis collection of platelets; one collection can give more than one adult dose.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Red-cell apheresis</strong> (eritrotsitaferez / эритроцитаферез)</td>
+<td>Apheresis collection of red cells, single or double unit; called erythrocyte apheresis in the inventory.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Granulocyte apheresis</strong> (granulotsitaferez / гранулоцитаферез)</td>
+<td>Apheresis collection of granulocytes for a specific patient, usually after donor preparation and over several visits; the component must be transfused within about a day.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Autologous donation</strong> (autodonorlik (legal) / аутодонорство)</td>
+<td>A patient&#39;s donation of their own blood before surgery, at the operating hospital. Recorded in the ledger for completeness, never counted for recognition. A separate 2026 procedure governs it; whether that act replaces parts of Regulation 2556 is (unverified).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Component</strong> (qon komponenti, qonning tarkibiy qismi (legal) / компонент крови)</td>
+<td>What is made from donations, stocked and issued: red cells (including frozen and washed red cells), plasma, cryoprecipitate, platelets, granulocytes. Requests and stock are expressed in components. Albumin and immunoglobulin are plasma-derived medicinal products made by the production enterprise, not components a centre issues from a single donation.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145"><code>STK-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Red cells</strong> (eritrotsitlar, eritrotsit massasi (research) / эритроциты, эритроцитная масса)</td>
+<td>The red-cell component, the most common transfusion need and the basis of most replacement quotas.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Plasma</strong> (qon plazmasi / плазма)</td>
+<td>The plasma component, stored frozen (fresh frozen plasma) and released only after quarantine.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197044"><code>DEF-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Platelets</strong> (trombotsitlar / тромбоциты)</td>
+<td>The platelet component; shortest shelf life, so platelet needs are the most time-critical.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623218"><code>STK-04</code></a></td>
+</tr>
+<tr>
+<td><strong>Cryoprecipitate</strong> (krioprecipitat / криопреципитат)</td>
+<td>A plasma-derived component rich in clotting factors, stored frozen.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Unit</strong> (doza / доза)</td>
+<td>One labelled bag of a component prepared from one donation or one apheresis collection. Requests, quotas and stock count units.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <code>OD-08</code></td>
+</tr>
+<tr>
+<td><strong>Dose</strong> (terapevtik doza / лечебная доза)</td>
+<td>The amount a patient receives at one time. An adult platelet dose may come from one apheresis collection or from several whole-blood donations, which is why the catalogue holds a per-component unit-to-donor conversion.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <code>OD-08</code></td>
+</tr>
+<tr>
+<td><strong>Unit number and sample number</strong> (doza raqami, namuna raqami / номер дозы, номер образца)</td>
+<td>Identifiers optionally recorded with a donation to link lab results and stock; site-scoped and never shown on public or donor surfaces.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012"><code>DEF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754193"><code>STK-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Donor category (Regulation 2556)</strong> (donor toifasi / категория донора)</td>
+<td>The category the centre records for each donation. The current text of Regulation 2556 groups donors by basis into free and paid donors, where &quot;active&quot; is a synonym of paid (Art. 1), and by type into whole-blood, plasma (immune, isoimmune) and blood-cell donors (Arts. 11, 15); autologous donation is allowed by Law 402-II Art. 8. &quot;Reserve&quot; and &quot;replacement&quot;, which the inventory lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>), are absent from the current text and stay practice tags until the Ministry decides (CNF-05); replacement is recorded as a link to a replacement case, not as a basis. The official Uzbek wording of each category is (unverified).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>; Regulation 2556 Arts. 1, 11, 15; [01 §2.3]</td>
+</tr>
+<tr>
+<td><strong>Free donation</strong> (beg&#39;araz donatsiya (legal) / безвозмездная донация)</td>
+<td>A donation for which the donor is not paid. Statutory guarantees (meal allowance, paid days off) do not make a donation paid. Only free donations count toward Faxriy and regular-donor status.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106"><code>GAM-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>; Law 402-II Art. 8</td>
+</tr>
+<tr>
+<td><strong>Paid donation</strong> (pulli donatsiya (legal) / платная донация)</td>
+<td>A donation for which the blood service pays the donor under a programme the centre is authorised to run. No money moves through Bedonor. Paid donations enter the ledger with a &quot;paid&quot; chip and are excluded from leaderboards and Faxriy counts (<code>OD-03</code> default).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197124"><code>DEF-10</code></a>, <code>OD-03</code></td>
+</tr>
+<tr>
+<td><strong>Immune plasma donor</strong> (immun plazma donori / донор иммунной плазмы)</td>
+<td>A paid-programme donor immunised to produce plasma with specific antibodies, tracked with immunisation schedules and antibody titres.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197124"><code>DEF-10</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Donation programme</strong> (donorlik dasturi / донорская программа)</td>
+<td>A centre-run programme with its own membership and qualification: plasma, platelets, double red cells, granulocytes, immune plasma; paid programmes only where the facility type allows.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197124"><code>DEF-10</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735"><code>CTR-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Programme qualification</strong> (dasturga ruxsat / допуск к программе)</td>
+<td>A donor&#39;s time-limited eligibility for an apheresis programme: qualification steps, lab thresholds, periodic clearances and physician approval with a validity date. Expired qualification hides that donation type in booking.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819345"><code>RUL-06</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Periodic clearance</strong> (davriy tibbiy ko&#39;rik / периодическое обследование)</td>
+<td>A time-limited medical clearance a programme donor needs, such as the six-monthly certificate on hepatitis contacts from the sanitary-epidemiological service or the annual chest X-ray and ECG under Regulation 2556 Arts. 30-33 (the inventory&#39;s &quot;paragraph 46&quot; is the plasma volume cap). Validity windows are the <code>clearance.*</code> parameters [01 §4.3].</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819345"><code>RUL-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>; Regulation 2556 Arts. 30-33</td>
+</tr>
+<tr>
+<td><strong>Statutory donor guarantees</strong> (donor kafolatlari / гарантии донору)</td>
+<td>What the law gives a donor for a donation: release from work or study with average pay on the examination day and the donation day, one additional paid rest day, a free meal or meal allowance, and no hazardous work on the donation day and the next. Amounts and rules are in <code>01-domain-rules</code>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>; Law 402-II Arts. 17, 20; Labor Code Art. 283; PP-348</td>
+</tr>
+<tr>
+<td><strong>Meal allowance</strong> (ovqatlanish kompensatsiyasi / компенсация питания)</td>
+<td>The meal money paid to a free donor, set as a percentage of the minimum wage (MROT).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156"><code>CFG-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a>; PP-348</td>
+</tr>
+<tr>
+<td><strong>Employer certificate</strong> (ma&#39;lumotnoma (research) / справка для работодателя)</td>
+<td>The centre-signed document the donor gives the employer or school for the paid examination and donation days and the extra rest day, with the no-hazardous-work clause and a verification code.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010"><code>DPR-06</code></a> (V1)</td>
+</tr>
+<tr>
+<td><strong>Deferred-attendance document</strong> (vaqt sarflangani haqida hujjat / справка о явке)</td>
+<td>The document given to a person rejected at screening that records the time spent at the centre.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>; Regulation 2556 Art. 42</td>
+</tr>
+<tr>
+<td><strong>Donor guvohnomasi</strong> (Donor guvohnomasi (legal) / удостоверение донора)</td>
+<td>The donor certificate signed by the facility director that a centre issues after a repeat donation and that lists donations; it can serve as evidence for many historical donations at once.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185"><code>GAM-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225"><code>DNR-08</code></a>; Regulation 2556 Art. 40</td>
+</tr>
+<tr>
+<td><strong>Donation confirmation</strong> (donatsiya tasdiqnomasi / подтверждение донации)</td>
+<td>The per-donation document in the donor&#39;s history with its verification code.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753953"><code>DPR-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Blood-group certificate</strong> (qon guruhi sertifikati / справка о группе крови)</td>
+<td>The downloadable certificate issued after the first centre typing, stating group and Rh and whether they were express-typed or lab-confirmed.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753969"><code>DPR-05</code></a></td>
+</tr>
+<tr>
+<td><strong>Replacement-donation certificate</strong> (o&#39;rnini to&#39;ldirish sertifikati / справка о замещающей донации)</td>
+<td>The certificate naming the case ID and credited units, with a verification QR, that the family or hospital uses to show the quota was replaced.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425"><code>MOD-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Regular-donor proof</strong> (doimiy donor maqomi hujjati / подтверждение статуса регулярного донора)</td>
+<td>The document a regular donor or a close relative shows to a hospital to claim the PP-348 free-blood entitlement.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081"><code>GAM-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a></td>
+</tr>
+<tr>
+<td><strong>Verification code</strong> (tekshirish kodi / код проверки подлинности)</td>
+<td>The code and QR printed on every platform-issued document; a public page confirms the document type, issuing centre, issue date and status without revealing other personal data. Documents are revoked when the underlying record is reversed.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900"><code>PUB-10</code></a></td>
+</tr>
+</tbody></table>
+<h3>2.4 Blood groups, phenotypes and compatibility</h3>
+<table>
+<thead>
+<tr>
+<th>Term (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Source and related</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blood group (ABO)</strong> (qon guruhi / группа крови (система AB0))</td>
+<td>The ABO group: O, A, B or AB. Russian-language practice adds the I to IV notation, for example &quot;B(III) Rh−&quot; (research); the display format per locale is decided in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688178"><code>LOC-01</code></a>.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Rh(D)</strong> (rezus omil / резус-фактор (RhD))</td>
+<td>The RhD antigen, positive or negative; written together with ABO as the blood group, for example &quot;O Rh−&quot;. &quot;Rh&quot; in Bedonor always means RhD.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Kell (K)</strong> (Kell antigeni / антиген Kell)</td>
+<td>A red-cell antigen recorded as K-positive or K-negative. K-negative red cells matter for emergency stock and for women of child-bearing age; Kell is part of the donor card QR payload.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721105"><code>DPR-03</code></a>, <code>medical-rules</code></td>
+</tr>
+<tr>
+<td><strong>Phenotype</strong> (fenotip / фенотип)</td>
+<td>The donor&#39;s extended red-cell antigen profile beyond ABO and RhD (for example C, c, E, e, K), recorded from lab results. Used for chronically transfused patients and the rare phenotype registry.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012"><code>DEF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Group confirmation level</strong> (guruh tasdiqlanganlik darajasi / уровень подтверждения группы)</td>
+<td>How the donor&#39;s blood group is known: self-declared (typed by the donor), express-typed (rapid test at a centre or typing event) or lab-confirmed (confirmed by the centre laboratory); for extended antigens, phenotype established after two matching laboratory typings on different donations [01 §8.4]. Only lab-confirmed sets the confirmed-group badge; matching prefers confirmed groups for group-specific requests.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753969"><code>DPR-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Express typing</strong> (tezkor guruh aniqlash / экспресс-типирование)</td>
+<td>A rapid ABO and Rh test at the first visit or at a typing event; the result is written to the profile as &quot;express-typed, not donation-confirmed&quot;.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66623"><code>DNR-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66719"><code>DRV-07</code></a></td>
+</tr>
+<tr>
+<td><strong>Group discrepancy</strong> (guruh nomuvofiqligi / расхождение группы крови)</td>
+<td>A lab result that contradicts the recorded group. Units are held, the donor is deferred until retyped (deferral TS-11 [01 §5.3]), the physician is tasked, and the result is never notified automatically (result R-12 [01 §8.2]); the deferral notice, which never gives the reason, goes out only after the physician confirms ([02 §8.3]).</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012"><code>DEF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Compatibility</strong> (moslik / совместимость)</td>
+<td>Whether a donor&#39;s component can be given to a patient. Bedonor holds separate compatibility matrices for red cells, plasma and platelets (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, values in <code>01-domain-rules</code>) and uses them only to match donors to group-specific requests; transfusion compatibility testing stays with the hospital.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753921"><code>RSP-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Compatible-group expansion</strong> (mos guruhlarni qo&#39;shish / подбор совместимых групп)</td>
+<td>The request-form step that turns the patient&#39;s group into the list of donor groups that can help, or &quot;any&quot; for replacement requests.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980"><code>MOD-01</code></a></td>
+</tr>
+<tr>
+<td><strong>Universal donor</strong> (universal donor / универсальный донор)</td>
+<td>Shorthand for donors whose component suits the most patients: O Rh-negative (preferably K-negative) for red cells and AB for plasma. Used in segment badges and appeals, never as a medical instruction.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557463"><code>SHD-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495"><code>GAM-03</code></a></td>
+</tr>
+<tr>
+<td><strong>Rh-negative donor</strong> (rezus-manfiy donor / резус-отрицательный донор)</td>
+<td>A donor whose RhD is negative; a scarce segment for appeals, recall and the rare registry.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473"><code>OUT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a></td>
+</tr>
+<tr>
+<td><strong>Alloimmunisation</strong> (alloimmunizatsiya / аллоиммунизация)</td>
+<td>Antibodies a patient (or donor) forms against foreign blood-group antigens after transfusion or pregnancy. Alloimmunised chronic patients need phenotype-matched donors; alloantibodies in a donor are a deferral code.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557511"><code>RUL-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721137"><code>REQ-07</code></a></td>
+</tr>
+<tr>
+<td><strong>HLA and HNA typing</strong> (HLA va HNA tiplash / HLA- и HNA-типирование)</td>
+<td>Tissue and neutrophil antigen typing for platelet and granulocyte donors and antibody screening of apheresis donors where applicable.</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197076"><code>DEF-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754209"><code>DEF-08</code></a></td>
+</tr>
+</tbody></table>

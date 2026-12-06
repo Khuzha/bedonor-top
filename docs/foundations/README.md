@@ -1,0 +1,23 @@
+# Foundations — overview
+
+The foundation documents hold everything that more than one PRD needs: the words, the people, the roles, the rule values, the state machines and the local facts. PRDs cite them by section instead of restating them, so a rule or a state is defined in exactly one place and can be changed in one place. Read the inventory first, then the glossary; open the others when a PRD cites them.
+
+| Document | What it holds | Open it when |
+|---|---|---|
+| [00 Glossary, personas, roles and conventions](00-glossary-and-roles.md) | Part A: the glossary (Uzbek, Russian and English working terms). Part B: ten personas. Part C: identity levels, the role catalogue, designations and the permission matrix (rows M01–M60). Part D: the shared conventions for PRDs (message sensitivity classes, channel matrix, degraded-connection and paper fallback, citing legal sources, referencing rules, wording rules). Part E: unverified and proposed items and the index of every shared name | A PRD uses a term, a role key, a persona, a permission row or a convention you need defined |
+| [01 Domain rules](01-domain-rules.md) | The Uzbekistan default rule profile: donation types and volumes, minimum intervals and annual limits, eligibility thresholds, temporary and permanent deferrals, the pre-donation questionnaire, laboratory screening and result handling, plasma quarantine, compatibility, shelf lives, regular and honorary donor rules, donor guarantees, adverse reactions, preparation advice; a map of which feature uses which rule and a confirmation register (CNF rows) for every value that medical or legal review must confirm | A PRD cites a dotted parameter name or a section such as `[01 §3.2]` |
+| [02 Lifecycles](02-lifecycles.md) | The canonical state machines: blood request, pledge, replacement case, appointment and walk-in intent, attendance and donation, donor status and deferral, identity level, blood centre and site, account and verification, staff roles, drives and events, recognition (badges, tiers, regular and honorary status, awards, leaderboards), moderation reports, sanctions and appeals, need level, shortage and broadcast; cross-machine cascades; every timer and limit with its default; open items | A PRD names a state, a transition, a timer or a cascade |
+| [03 Uzbekistan context](03-uzbekistan-context.md) | Legal basis and product implications, the national blood service, regions as reference data, identity (PINFL, OneID, MyID), phone numbers and SMS, Telegram, maps, language and script, dates and numbers, holidays and donor days, replacement donation today, existing services, cultural notes, unverified facts | A PRD touches law, regions, identity, phones, language or the calendar |
+| [04 Open decisions register](04-open-decisions-register.md) | The fourteen policy decisions (OD-01 to OD-14) that belong to the Ministry of Health, the Republican Blood Transfusion Center, legal counsel or the product owner, each with the default the PRDs assume and the features it affects | A PRD cites an OD row, or a decision has been taken and the PRDs must follow it |
+| [05 Feature inventory](05-feature-inventory.md) | All 226 features by portal and area with priority, dependencies and a one-line summary; the dependency overview; the suggested implementation order; the ID changes made in this revision | Planning a release, choosing the next feature, checking what depends on what |
+| [PRD template](../PRD-TEMPLATE.md) | The 14-section structure every feature page follows | Writing or reviewing a PRD |
+
+## How the documents fit together
+
+1. The **inventory** (05) names the features and their dependencies; every PRD is one row of it.
+2. The **glossary** (00) fixes the words and the roles; the **lifecycles** (02) fix the states those words move through; the **domain rules** (01) fix the numbers that decide the transitions. The glossary's index of shared names (Part E) lists every parameter, machine, state, timer, role and class with the section that defines it.
+3. The **Uzbekistan context** (03) and the **open decisions register** (04) hold the facts and the unknowns the other documents rely on. Markers: `(unverified)` means the fact still needs a source; `(proposed)` means the design needs confirmation; `CNF-nn` means a medical or legal owner must confirm the value; `OD-nn` means a policy owner must decide.
+
+## Status
+
+All six documents are drafts for the PRD phase. The domain rules await review by the Republican Blood Transfusion Center, the Ministry of Health and legal counsel; the glossary's Uzbek and Russian working terms await native-speaker and legal review. Changing a shared value means changing it in the foundation document and letting the PRDs that cite it inherit the change.

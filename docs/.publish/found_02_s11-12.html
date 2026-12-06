@@ -1,0 +1,934 @@
+<p><em>Part of <strong>02 Lifecycles (canonical state machines)</strong>. Section numbers are those of the full document 02-lifecycles.md; cite them as before (for example [02 §11]).</em></p>
+<h2>11. Drives and events</h2>
+<p>Organised collection is owned by the centre and built on one Event object (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>). An organisation asks for a donor day with a drive request (11.1); every event type then runs through one lifecycle (11.2). Teams (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>) are standing groups, not events, and entries of the national campaign calendar (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>) are not events either, although an event may be attached to one. V1; at MVP a mobile session is announced only as a centre notice (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623090">ONB-02</a>).</p>
+<h3>11.1 Drive request (<code>drive_request</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>)</h3>
+<p>A drive request is a verified organisation&#39;s application for a donor day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>): the type (an on-site mobile session, a group visit to the centre, or an awareness or typing event), a size band, preferred dates, the venue and a contact. It goes to the serving centre for the venue&#39;s district, taken from the routing data of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>, which reviews it within an SLA. Approval creates the event (11.2) in <code>draft</code>; from then on the event carries the work and the drive request keeps the history. Happy path: <code>draft → pending_review → approved</code>. V1.</p>
+<h4>11.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>Being prepared by an organisation lead.</td>
+<td>Self (author); Host (the organisation&#39;s other organisation leads)</td>
+<td>→ <code>pending_review</code>: submitted with the required fields, preferred dates inside the lead-time limits and an organisation verified for hosting drives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751">USR-05</a>). Discard, or purge after the draft retention (no state kept).</td>
+<td><code>org_lead</code></td>
+<td>On submit: reference issued; review SLA starts; Notify the organisation lead &quot;received, expected time to decision&quot; [personal, T]</td>
+</tr>
+<tr>
+<td>Pending review / <code>pending_review</code></td>
+<td>Waiting for the centre&#39;s decision. The centre checks the dates against mobile-team and vehicle availability (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>), the size band against the minimum it runs, the venue and the incentive plan (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a>).</td>
+<td>Host; Centre (centre coordinators and centre admins); Region (V1); Platform (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a> backlog)</td>
+<td>→ <code>approved</code>. → <code>needs_changes</code>. → <code>rejected</code>. → <code>pending_review</code>: transfer to another centre (SLA restarts). → <code>cancelled</code>: withdrawn by the organisation, or removed by the platform as invalid. → <code>expired</code>: no decision by the latest decision date.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code>, <code>org_lead</code>, <code>platform_admin</code>, <code>system</code></td>
+<td>SLA breach nudges the centre and appears in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a> oversight; Notify the organisation lead of a transfer [personal, T]</td>
+</tr>
+<tr>
+<td>Needs changes / <code>needs_changes</code></td>
+<td>The centre asked for other dates, another venue, a different size or more detail; the response clock runs.</td>
+<td>Host; Centre; Platform</td>
+<td>→ <code>pending_review</code>: the organisation lead answers (SLA restarts). → <code>rejected</code>. → <code>cancelled</code>. → <code>expired</code>: no answer within the timeout, or the latest decision date passed.</td>
+<td><code>org_lead</code>, <code>centre_coordinator</code>, <code>system</code></td>
+<td>Notify the organisation lead with the question [personal, T]; one reminder at half the timeout [personal, T]</td>
+</tr>
+<tr>
+<td>Approved / <code>approved</code></td>
+<td>The centre accepted: the event is created in <code>event.draft</code> with the host, type, venue, dates, a goal proposal from the size band and the assigned centre coordinator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>). Team, vehicle, slots and the final goal are set on the event.</td>
+<td>Host; Centre; Platform</td>
+<td>None (terminal); later changes, postponement and cancellation are event transitions (11.2).</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code></td>
+<td>Event created and linked; Notify the organisation lead with the planning checklist [personal, T]; host and centre tasks created from the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a> timeline template</td>
+</tr>
+<tr>
+<td>Rejected / <code>rejected</code></td>
+<td>The centre declined with a coded reason (below the minimum size, no team or vehicle on any proposed date, unsuitable venue, outside the centre&#39;s area, incentive not acceptable), offering an alternative where it can (a group visit to the centre, other dates).</td>
+<td>Host (reason text); Centre; Platform</td>
+<td>→ <code>pending_review</code>: the organisation lead resubmits with changes within the resubmission window. Otherwise terminal.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code></td>
+<td>Notify the organisation lead with the reason and alternatives [personal, T]</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped before a decision: withdrawn by the organisation, or removed by the platform as invalid (organisation no longer verified, duplicate).</td>
+<td>Host; Centre; Platform</td>
+<td>None (terminal).</td>
+<td><code>org_lead</code>, <code>platform_admin</code></td>
+<td>Notify the centre when it was reviewing [personal, T]</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Nothing happened in time: the earliest proposed date can no longer be met with the minimum lead time.</td>
+<td>Host; Centre; Platform</td>
+<td>→ <code>pending_review</code>: resubmitted with new dates within the resubmission window. Otherwise terminal.</td>
+<td><code>system</code></td>
+<td>Notify the organisation lead with a resubmit link [personal, T]; counted as an SLA breach when the centre never decided (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a>)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<h4>11.1.2 Invariants</h4>
+<ol>
+<li>Only verified organisations whose type allows hosting drives may submit (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335">ACC-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751">USR-05</a>). A drive request is never a blood request and never reaches donors.</li>
+<li>One responsible centre at a time; a transfer keeps <code>pending_review</code>, restarts the SLA and notifies the coordinator.</li>
+<li>Approval needs a date that respects the minimum lead time, a mobile team and vehicle for an on-site drive or capacity for a group visit, and an incentive plan that follows the incentive rule (a gift goes to every attendee and needs centre approval; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a>).</li>
+<li>The size band only proposes the goal; the centre sets the final goal on the event (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>).</li>
+<li>The organisation sees no donor data through a drive request; roster access starts on the event under the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a> confidentiality undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>).</li>
+<li>A drive request leads to at most one event, which may hold several sessions; a later donor day is a new request.</li>
+</ol>
+<h4>11.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft purge (<code>drive_request.draft_retention_days</code>)</td>
+<td>30 days after the last edit (proposed)</td>
+<td>Draft deleted</td>
+</tr>
+<tr>
+<td>Review SLA (<code>drive_request.review_sla_working_days</code>)</td>
+<td>5 working days (proposed)</td>
+<td>Breach nudges the centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819553">CTR-03</a>)</td>
+</tr>
+<tr>
+<td>Needs-changes timeout (<code>drive_request.needs_changes_timeout_days</code>)</td>
+<td>10 days (proposed)</td>
+<td>→ <code>expired</code></td>
+</tr>
+<tr>
+<td>Minimum lead time (<code>drive_request.min_lead_days</code>)</td>
+<td>28 days for an on-site drive, 7 days for a group visit to the centre (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a> recommends planning 8 to 12 weeks ahead)</td>
+<td>Closer dates refused at submission; the latest decision date is the earliest proposed date minus this lead, after which → <code>expired</code></td>
+</tr>
+<tr>
+<td>Resubmission window (<code>drive_request.resubmit_window_days</code>)</td>
+<td>30 days (proposed)</td>
+<td>After it a new request is needed</td>
+</tr>
+</tbody></table>
+<h3>11.2 Event, drive and campaign (<code>event</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</h3>
+<p>An event is the single object for organised donation and awareness (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>). Types: <code>mobile_session</code> (an on-site collection at a workplace, university, mahalla, market or military unit; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>), <code>centre_drive</code> (a group visit to a centre), <code>awareness</code> and <code>typing</code> (express ABO and RhD typing as donor acquisition; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66719">DRV-07</a>), <code>virtual_campaign</code> (an &quot;in honour of&quot; or occasion campaign; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>) and <code>joint_donation</code> (friends donating together; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>). Each has a host, an optional partner organisation, a venue or &quot;virtual&quot;, one or more session dates, a goal, requirements, an incentive rule, a visibility (public or private link-only), volunteer shifts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a>) and one attribution code (short code, link and QR). Centre types are created by the centre, from an approved drive request (11.1) or directly; virtual campaigns by any donor with an account (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>); joint donations by a donor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>). The inventory&#39;s states map as draft → <code>draft</code>, published → <code>published</code>, running → <code>in_progress</code>, closed → <code>finished</code>, reported → <code>reported</code> (section 2.3). Happy path: <code>draft → published → in_progress → finished → reported → archived</code>. V1.</p>
+<h4>11.2.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft / <code>draft</code></td>
+<td>Being set up: sessions and dates, venue, team and vehicle (mobile sessions), capacity and slots or walk-in mode (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>), goal, requirements, incentive, visibility and volunteer shifts. Texts and images of donor-created events pass the auto-hold (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a>).</td>
+<td>Centre (the creating centre); for donor-created events, Self (the author); Platform</td>
+<td>→ <code>published</code>: required fields complete, any incentive approved by the centre, not <code>on_hold</code>, and for centre types the slots or walk-in band published (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>). → <code>cancelled</code>: discarded.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code>, <code>donor</code> (virtual campaign, joint donation), <code>platform_moderator</code> (clears a hold), <code>system</code></td>
+<td>Attribution code, link and QR issued (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+</tr>
+<tr>
+<td>Published / <code>published</code></td>
+<td>Visible and recruiting: appointments, walk-in intents, event registrations and campaign pledges may carry the code; the counter shows registrations against the goal. Changes of date, venue or capacity are made in this state with notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>).</td>
+<td>Public (public events: calendar and event page, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>; venue page, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721089">PUB-03</a>; regional channels, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>), link holders only for private events; Host (counter; roster for organisation leads under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a> terms; a donor host sees campaign pledges as counts and aliases, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>); Centre; Platform</td>
+<td>→ <code>in_progress</code>: start of the first session, or 00:00 of the campaign start date. → <code>draft</code>: unpublished while nothing carries the code. → <code>cancelled</code>.</td>
+<td><code>system</code>, <code>centre_coordinator</code>, <code>centre_admin</code>, <code>donor</code> (own campaign or joint donation)</td>
+<td>Feed: event page, calendar entry and channel post (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>); bookings and intents follow section 6; Notify host per campaign pledge [personal, B] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>); invitations to donors go only as broadcasts (14.3) or as the organisation lead&#39;s templated reminders (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a>)</td>
+</tr>
+<tr>
+<td>In progress / <code>in_progress</code></td>
+<td>Collection or the campaign window is running, from the start of the first session to the end of the last. Check-in reuses <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a> and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754113">SCH-03</a> filtered by the code, and the host sees a live counter (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623246">DRV-05</a>). Mobile sessions may run offline (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441">SCH-07</a>, R-8).</td>
+<td>As <code>published</code>; the host counter shows counts only (registered, arrived, donated)</td>
+<td>→ <code>finished</code>: end of the last session, or 23:59 of the campaign end date; the centre may end it early (reason <code>ended_early</code>). → <code>cancelled</code>: stopped before any check-in.</td>
+<td><code>system</code>, <code>centre_coordinator</code>, <code>centre_admin</code></td>
+<td>Counter; reminders for later sessions continue (section 6.4); walk-ins who give the code at the desk are attributed at check-in</td>
+</tr>
+<tr>
+<td>Finished / <code>finished</code></td>
+<td>Collection is over. The attribution window runs: staff may attribute a donation to the event, and donors may use the post-event &quot;add my donation&quot; link (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>); the host has a provisional summary from the close-outs.</td>
+<td>Host (provisional summary); Centre; Platform; the public page shows &quot;finished, thank you&quot; with counts</td>
+<td>→ <code>reported</code>: the attribution window has ended and every session&#39;s close-out is complete (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>).</td>
+<td><code>system</code></td>
+<td>Feed: event page and channel post edited to the final state (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>); campaign pledges that never became an appointment or intent lapse; thanks to donors come from the visit itself (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66463">LCY-01</a>), not from the event</td>
+</tr>
+<tr>
+<td>Reported / <code>reported</code></td>
+<td>The post-event report is issued (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623246">DRV-05</a>): registered, arrived, donated, deferred (aggregate only), volume, new donors and lives helped, with photos and certificates for the organisation and its organisation lead; counts feed team tallies and awards.</td>
+<td>Host; Centre; Platform; Public (counts only)</td>
+<td>→ <code>archived</code>: after retention. A later reversal adds a correction line to the report and updates tallies (R-10) without leaving this state.</td>
+<td><code>system</code></td>
+<td>Doc: certificates for the organisation and its organisation lead (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>); Notify the host&#39;s organisation leads [personal, T]; team tallies (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>) and event badges (12.1) final; volunteer-hours certificates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a>)</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped before it achieved its purpose, with a coded reason: by the centre (team, vehicle, weather, safety, low registration), by the host, or by the platform for an invalid or abusive campaign.</td>
+<td>Host; Centre; Platform; registrants; the public page shows &quot;cancelled&quot; with alternatives</td>
+<td>→ the previous state: restored by the centre within the re-open window when cancelled in error and the dates are still ahead; appointments and intents the cancellation ended are not restored (R-6), and registrants are invited to book again. Otherwise terminal.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code>, <code>donor</code> (own campaign or joint donation), <code>platform_moderator</code>, <code>platform_admin</code></td>
+<td>Centre types: appointments carrying the code → <code>appointment.cancelled_by_centre</code> and intents → <code>walk_in_intent.cancelled</code>, with alternatives (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a>) [personal, T]; donor-created types: only the code is dropped and the donors&#39; own appointments and intents stay; volunteer shifts cancelled with notice; Feed: page and channel post edited</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: rosters and registration lists anonymised; the report, aggregates and certificates remain (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Centre; Platform; Host (report only)</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table>
+<p><strong>Flags on an event.</strong> <code>on_hold</code>: content held by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688322">SAF-05</a> until a platform moderator clears it (13.1). <code>private</code>: link-only visibility. <code>attached_campaign</code>: linked to one national campaign entry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>).</p>
+<h4>11.2.2 Invariants</h4>
+<ol>
+<li>One code per appointment, intent, pledge or event registration (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>). A donation counts for an event only when it is <code>donation.verified</code> and carries the code from its appointment, intent or pledge, or staff attributed it within the attribution window; a donation counts for one event at most.</li>
+<li>A campaign pledge (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786593">GRW-04</a>) is a counter entry, not a <code>pledge</code> (a <code>pledge</code> always belongs to a request): it counts as pledged until it becomes an appointment or intent carrying the code, and it lapses at <code>finished</code>.</li>
+<li>Registrations for events without collection (awareness, typing) are attendance-list entries with reminders, not appointments, and never create reliability events.</li>
+<li>Hosts and coordinators see per person only registered and arrived; donated, deferred and volume appear only as aggregates with cell-size suppression (R-12, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721436">ANA-03</a>), and rosters only under the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66703">DRV-04</a> undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394">PRA-03</a>).</li>
+<li>Incentive rule: any gift goes to every attendee, donors and volunteers alike, and needs centre approval before publication (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754177">DRV-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>).</li>
+<li>Changes after publication never drop bookings silently: they go through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786625">SCH-04</a> with notices (section 6.3, invariant 5).</li>
+<li>Private events are never listed, posted or indexed; anyone with the link or code can register.</li>
+<li>Only centre types create capacity at a venue; virtual campaigns and joint donations send donors to ordinary venues.</li>
+<li>Joint donations keep separate appointments that cancel independently; the team badge is granted only when every participant&#39;s donation is verified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>).</li>
+<li>Attaching an event to a national campaign entry (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>) never changes its state; badge windows read the attachment (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847">GMA-06</a>).</li>
+</ol>
+<h4>11.2.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft purge (<code>event.draft_retention_days</code>)</td>
+<td>60 days after the last edit (proposed)</td>
+<td>Draft deleted</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>start time of the first session, or 00:00 of the campaign start date</td>
+<td><code>published → in_progress</code></td>
+</tr>
+<tr>
+<td>End</td>
+<td>end time of the last session, or 23:59 of the campaign end date</td>
+<td><code>in_progress → finished</code></td>
+</tr>
+<tr>
+<td>Attribution window (<code>event.attribution_window_days</code>)</td>
+<td>14 days after the donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+<td>Staff attribution closes</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>when the attribution window after the last session has ended and all close-outs are complete</td>
+<td><code>finished → reported</code></td>
+</tr>
+<tr>
+<td>Joint-donation pairing (<code>event.joint_confirm_hours</code>)</td>
+<td>48 hours for the paired friend to confirm (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786609">GRW-05</a>)</td>
+<td>The pairing dissolves; the author&#39;s booking stays</td>
+</tr>
+<tr>
+<td>Virtual campaign length (<code>event.campaign_max_days</code>)</td>
+<td>90 days (proposed)</td>
+<td>Longer windows refused</td>
+</tr>
+<tr>
+<td>Re-open window (<code>event.reopen_window_hours</code>)</td>
+<td>72 hours (proposed)</td>
+<td>A cancellation in error can no longer be undone</td>
+</tr>
+<tr>
+<td>Archive (<code>event.archive_after_days</code>)</td>
+<td>1 year after <code>reported</code> (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>
+<h2>12. Recognition</h2>
+<p>Every recognition machine reads the verified donation ledger (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>) through the counting rules of section 7.5 and 01 §12.4: only <code>donation.verified</code> records count, self-reported donations only once verified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185">GAM-01</a>), paid donations never count toward tiers, leaderboards or Faxriy progress (OD-03), autologous donations never count, and replacement donations count as free donations (OD-02 default). Whether a donor qualifies is always derived (R-10) and recomputed at once whenever an input changes, including verification, reversal and merge; only the steps after qualifying are actions (claiming a badge, delivering an award, nominating for the title, finalising a period). Recognition never rewards donating more often than the intervals allow, never shows medical facts beyond the donor&#39;s visibility settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>), and no tier, badge or list name uses the legal words &quot;regular&quot; (doimiy) or &quot;honorary&quot; (faxriy), which belong to the statuses of 12.3 and 12.4 (01 §12.3). Suspended, banned and deceased accounts keep their records, but nothing of theirs is public (section 10.1, section 15).</p>
+<h3>12.1 Badge award (<code>badge_award</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495">GAM-03</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a>)</h3>
+<p>A badge award is one donor&#39;s relation to one badge definition (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a>), or to one level or yearly edition of it (for example &quot;Donor path 10&quot; or &quot;Active donor 2027&quot;). Definitions set the criteria, the progress type (pieces or percent), an optional window and claim deadline, images and names in four languages; the families are donor path, first donation, active donor of the year, streaks, anniversaries, loyalty to one centre, seasonal, request responder, plasma-retest returner, segment, behaviour, team, volunteer and referral (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495">GAM-03</a>). The inventory&#39;s &quot;received&quot; and &quot;claimed&quot; map to <code>earned</code> and <code>claimed</code> (section 2.3). Happy path: <code>in_progress → earned → claimed</code>. MVP; seasonal and campaign windows V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>).</p>
+<h4>12.1.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In progress / <code>in_progress</code></td>
+<td>The donor has progress toward the criteria, shown as a progress bar; nothing is awarded yet. The record appears at the first qualifying input; definitions without progress show as locked in the catalogue and keep no record.</td>
+<td>Self</td>
+<td>→ <code>earned</code>: criteria met on admitted inputs. → <code>pending_review</code>: criteria met, but an anti-gaming hook fires. → <code>lapsed</code>: the definition&#39;s window ended without the criteria being met. → <code>cancelled</code>: the definition is archived (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a>).</td>
+<td><code>system</code>, <code>platform_admin</code> (archive)</td>
+<td>Counter (progress); no messages</td>
+</tr>
+<tr>
+<td>Pending review / <code>pending_review</code></td>
+<td>Criteria met, but anti-gaming review looks first: a suspicious jump in counts, duplicate evidence, or one certificate on two accounts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>).</td>
+<td>Self (&quot;being checked&quot;); Platform</td>
+<td>→ <code>earned</code>: review clears it. → <code>cancelled</code>: review finds manipulation.</td>
+<td><code>platform_moderator</code></td>
+<td>Task in the anti-gaming review queue, with SLA</td>
+</tr>
+<tr>
+<td>Earned / <code>earned</code></td>
+<td>Criteria met and cleared; waiting for the donor to claim it, a deliberate engagement step (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495">GAM-03</a>). A claim deadline runs only when the definition has one (seasonal badges).</td>
+<td>Self (claim button on the web, in the mini app and in the bot, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66527">BOT-02</a>); Platform</td>
+<td>→ <code>claimed</code>. → <code>expired</code>: claim deadline passed. → <code>revoked</code>: the basis no longer holds (a reversal, a merge recomputation, a later anti-gaming finding).</td>
+<td><code>system</code>, <code>donor</code></td>
+<td>Notify donor with a one-tap claim [personal, B]; listed under &quot;badges to claim&quot; on the home dashboard (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>)</td>
+</tr>
+<tr>
+<td>Claimed / <code>claimed</code></td>
+<td>The donor accepted the badge: it joins the collection, can be one of up to four pinned badges (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>) and can be shared as a card (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>, V1).</td>
+<td>Self; Public (profile, daily badge feed, team pages and share cards, as the donor&#39;s visibility settings allow, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>); Centre (staff donor record)</td>
+<td>→ <code>revoked</code>. Otherwise terminal.</td>
+<td><code>donor</code>, <code>system</code></td>
+<td>Feed: badge-feed entry when public; pin option; share card (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>, V1)</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>The claim deadline passed without a claim; kept in the donor&#39;s own history as &quot;not claimed in time&quot;, never public.</td>
+<td>Self</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Lapsed / <code>lapsed</code></td>
+<td>The definition&#39;s window (a seasonal or campaign window) ended before the criteria were met; no blame and no message.</td>
+<td>Self (history)</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Revoked / <code>revoked</code></td>
+<td>Taken back because its basis no longer holds: the donation it relied on was reversed, a merge recomputation removed it, the group confirmation it needed was downgraded, or anti-gaming review found manipulation after the grant.</td>
+<td>Self (neutral reason); Platform</td>
+<td>→ its previous state (<code>earned</code> or <code>claimed</code>): the correction that caused the revocation is itself reversed. Otherwise terminal.</td>
+<td><code>system</code>, <code>platform_moderator</code></td>
+<td>Removed from pins, profile, feeds and team pages; share links render &quot;no longer valid&quot; (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>); Notify donor neutrally [personal, T]</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped before it was granted: review found manipulation, or the definition was archived while the award was in progress.</td>
+<td>Self (the badge leaves the progress list); Platform</td>
+<td>None (terminal).</td>
+<td><code>platform_admin</code> (archive of the definition), <code>platform_moderator</code> (manipulation found), <code>system</code></td>
+<td>Progress removed; a manipulation finding feeds anti-gaming review (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721073">SAF-03</a>) and may open a report (13.1)</td>
+</tr>
+</tbody></table>
+<h4>12.1.2 Invariants</h4>
+<ol>
+<li>Earning reads only admitted inputs: ledger records admitted by section 7.5 and 01 §12.4, and recorded behaviour events (a kept appointment is <code>appointment.completed</code>; an answered call-up is a response recorded on a broadcast, 14.3; an attempted donation is an attendance outcome without a full donation; volunteer hours come from <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298">DRV-08</a>). Self-reported donations count only once verified (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721185">GAM-01</a>).</li>
+<li>Streaks measure &quot;donated when eligible&quot;, with grace for deferrals and pregnancy, and never reward donating more often than the intervals allow (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66495">GAM-03</a>).</li>
+<li>Segment badges (universal donor, Rh-negative club, rare phenotype) need the lab-confirmed group (01 M-07), and a group discrepancy that downgrades the confirmation level revokes them (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290">DPR-01</a>). A badge that reveals a blood group or phenotype is public only when the donor&#39;s blood-group toggle is on (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>).</li>
+<li>Each level and each yearly edition is a separate award; a donor holds each at most once.</li>
+<li>At most four claimed badges are pinned; a revoked badge frees its pin slot.</li>
+<li>Archiving a definition never removes <code>earned</code> or <code>claimed</code> awards; earned ones stay claimable until their claim deadline.</li>
+<li>A badge is never money or a cash equivalent and unlocks nothing by itself; partner offers have their own gate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196964">GRW-06</a>).</li>
+</ol>
+<h4>12.1.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claim deadline (per definition, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754257">GMA-01</a>; seed <code>badge_award.seasonal_claim_deadline_days</code>)</td>
+<td>the definition&#39;s value; none unless set (proposed seed for seasonal badges: 14 days after the window ends)</td>
+<td><code>earned → expired</code></td>
+</tr>
+<tr>
+<td>Claim reminders (<code>badge_award.claim_reminder_days</code>, <code>badge_award.deadline_reminder_days</code>)</td>
+<td>7 days after <code>earned</code>, and 3 days before a claim deadline (proposed)</td>
+<td>Notify donor [personal, B]</td>
+</tr>
+<tr>
+<td>Anti-gaming review SLA (<code>badge_award.review_sla_working_days</code>)</td>
+<td>3 working days (proposed)</td>
+<td>Breach escalates to the platform admin</td>
+</tr>
+<tr>
+<td>Window end</td>
+<td>23:59 of the definition&#39;s last window day</td>
+<td><code>in_progress → lapsed</code></td>
+</tr>
+</tbody></table>
+<h3>12.2 Tier (<code>tier</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a>)</h3>
+<p>A tier is the donor&#39;s rank on a named ladder by counted donations, shown as a colour chip on profiles, leaderboards (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>), team pages and requesters&#39; pledge lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>). Every donor profile has exactly one tier. Thresholds, weights per donation type, optional thresholds by sex and names in four languages are configuration (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a>); the states below are the seeded ladder taken from the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example. Three of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a>&#39;s example names are replaced: &quot;potential&quot; becomes <code>prospective</code> (the glossary term for a donor who has not donated yet), &quot;first&quot; becomes <code>beginner</code> (so it is not confused with &quot;first-time donor&quot;, glossary §2.1) and &quot;regular&quot; becomes <code>dedicated</code> (section 2.3), because tier names never use &quot;regular&quot; (doimiy) or &quot;honorary&quot; (faxriy) (01 §12.3). The display names &quot;Steadfast&quot; and &quot;Tireless&quot; for the steps at the seeds of 40 and 60 are proposed. MVP.</p>
+<h4>12.2.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prospective / <code>prospective</code></td>
+<td>No counted donation yet (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> &quot;potential&quot;); the &quot;never donated&quot; home state (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>).</td>
+<td>Self; Public, Requester and team pages through the tier chip, as <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a> settings allow; Centre (staff donor record)</td>
+<td>→ <code>beginner</code> or a higher tier: counted donations reach its threshold (verified history can arrive at once, for example a claimed legacy import).</td>
+<td><code>system</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Beginner / <code>beginner</code></td>
+<td>Counted donations at or above <code>tier.beginner_min_count</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> &quot;first&quot;).</td>
+<td>As <code>prospective</code></td>
+<td>→ the tier whose threshold the count reaches. → a lower tier when a reversal or merge lowers the count.</td>
+<td><code>system</code></td>
+<td>Moving up: Notify donor with a share card [personal, B] (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>, V1); moving down: neutral notice naming the corrected record [personal, T]; chip updated on every surface</td>
+</tr>
+<tr>
+<td>Responsible / <code>responsible</code></td>
+<td>At or above <code>tier.responsible_min_count</code>.</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Dedicated / <code>dedicated</code></td>
+<td>At or above <code>tier.dedicated_min_count</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> &quot;regular&quot;, renamed in section 2.3).</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Experienced / <code>experienced</code></td>
+<td>At or above <code>tier.experienced_min_count</code>.</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Veteran / <code>veteran</code></td>
+<td>At or above <code>tier.veteran_min_count</code>.</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Steadfast / <code>steadfast</code></td>
+<td>At or above <code>tier.steadfast_min_count</code>; display name proposed. Reaching it says nothing about the Faxriy title (12.4), which counts free whole-blood and component donations separately.</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Tireless / <code>tireless</code></td>
+<td>At or above <code>tier.tireless_min_count</code>; display name proposed; the same caution as for <code>steadfast</code>.</td>
+<td>As <code>prospective</code></td>
+<td>As <code>beginner</code></td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+<tr>
+<td>Legendary / <code>legendary</code></td>
+<td>At or above <code>tier.legendary_min_count</code>; the top of the seeded ladder.</td>
+<td>As <code>prospective</code></td>
+<td>→ a lower tier when a reversal or merge lowers the count.</td>
+<td><code>system</code></td>
+<td>As <code>beginner</code></td>
+</tr>
+</tbody></table>
+<h4>12.2.2 Invariants</h4>
+<ol>
+<li>Derived (R-10): recomputed on every ledger change, including verification of self-reported donations, reversals and merges; a donor may move several tiers at once and is told only about the final one.</li>
+<li>Counting: donations admitted by section 7.5 and 01 §12.4, weighted per donation type where <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a> sets weights (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>); paid donations do not count and appear in the history with the paid chip (OD-03); under-collected donations and deferred visits never count.</li>
+<li>Time never lowers a tier; only reversals and merges do.</li>
+<li>A configuration change (thresholds, weights, ladder) takes effect on its effective date after simulation and never demotes a donor: a donor whom the new configuration would place lower keeps the current tier until the ledger moves them (proposed).</li>
+<li>With thresholds by sex enabled, the donor&#39;s recorded sex selects the ladder; a correction of sex recomputes.</li>
+<li>The tier chip is public only as the donor&#39;s visibility settings allow (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>) and is never combined with the blood group unless the donor shows both.</li>
+<li>A tier is neither the regular-donor status (12.3) nor Faxriy progress (12.4) and is never worded as either.</li>
+</ol>
+<h4>12.2.3 Timers and thresholds</h4>
+<p>No timers: recomputation is immediate. Seeded thresholds in counted donations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a>, from the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a> example):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Seed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tier.beginner_min_count</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>tier.responsible_min_count</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tier.dedicated_min_count</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>tier.experienced_min_count</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>tier.veteran_min_count</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>tier.steadfast_min_count</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>tier.tireless_min_count</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>tier.legendary_min_count</code></td>
+<td>100</td>
+</tr>
+</tbody></table>
+<h3>12.3 Regular donor status (<code>regular_donor_status</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a>)</h3>
+<p>The legal status of PP-348 item 4(в): a donor with at least <code>recognition.regular_donor.min_donations_count</code> counted donations in the counting window (<code>recognition.regular_donor.window</code>) is a regular donor, and the donor and close relatives receive blood free of charge during inpatient treatment (01 §12.1). Counting follows 01 §12.1 and §12.4: free allogeneic donations count; replacement donations count (OD-02 default, flagged for review); paid and under-collected donations do not (CNF-53). The status end date is the day on which fewer than the minimum would remain in the window if the donor gave no more; the countdown shows it (01 §12.1). Happy path: <code>not_regular → regular → expiring → regular</code> (renewed by a new donation). MVP; the regular-donor proof (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>) is V1.</p>
+<h4>12.3.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Not regular / <code>not_regular</code></td>
+<td>Fewer counted donations in the window than the minimum, and never regular before (or the only regular period was removed by a correction).</td>
+<td>Self (progress &quot;N of M in the window&quot; and the entitlement explainer); Centre (staff donor record, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Platform</td>
+<td>→ <code>regular</code>: the count reaches the minimum.</td>
+<td><code>system</code></td>
+<td>Progress widget on the home dashboard (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557527">DPR-02</a>)</td>
+</tr>
+<tr>
+<td>Regular / <code>regular</code></td>
+<td>The count in the window meets the minimum, and the status end date lies beyond the renewal-notice period.</td>
+<td>Self (status, end-date countdown, entitlement explainer); Centre; Platform; anyone shown a regular-donor proof can check its status on the verification page (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>)</td>
+<td>→ <code>expiring</code>: the end date comes within the renewal-notice period. → <code>lapsed</code>: a reversal drops the count below the minimum. → <code>not_regular</code>: a correction shows the status never held.</td>
+<td><code>system</code></td>
+<td>On entry: Notify donor with the entitlement explainer [personal, T]; Doc: regular-donor proof issued on request by a centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>, V1), stating its validity end date; flag <code>includes_replacement</code> when the minimum is reached only with replacement donations (OD-02)</td>
+</tr>
+<tr>
+<td>Expiring / <code>expiring</code></td>
+<td>Still regular, but the end date is inside the renewal-notice period.</td>
+<td>As <code>regular</code></td>
+<td>→ <code>regular</code>: a new counted donation moves the end date beyond the period. → <code>lapsed</code>: the end date passes, or a reversal drops the count.</td>
+<td><code>system</code></td>
+<td>Renewal nudge with the next eligible date and a one-tap walk-in intent or booking [personal, B]; when no eligible date falls before the end date (waiting period or deferral, section 8.1), a single neutral note instead and no further nudges</td>
+</tr>
+<tr>
+<td>Lapsed / <code>lapsed</code></td>
+<td>Was regular; fewer than the minimum counted donations remain in the window. No blame.</td>
+<td>Self; Centre; Platform; the verification page shows any proof as ended (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>)</td>
+<td>→ <code>regular</code>: the count reaches the minimum again.</td>
+<td><code>system</code></td>
+<td>Notify donor that the status ended and how to regain it [personal, B]</td>
+</tr>
+</tbody></table>
+<h4>12.3.2 Invariants</h4>
+<ol>
+<li>Derived daily at 00:00 and on every ledger change (R-5, R-10); nobody sets it by hand.</li>
+<li>The window and the counting rules are those of 01 §12.1 and §12.4 (rolling 12 months with the month arithmetic of R-DATE-03); if the Ministry confirms a calendar year instead (CNF-53), only the derivation changes, not the states.</li>
+<li>If OD-02 is decided against counting replacement donations, every status flagged <code>includes_replacement</code> is recomputed and the donors affected are told neutrally.</li>
+<li>A proof never outlives the status: its validity ends on the status end date, it shows &quot;ended&quot; after <code>lapsed</code> and &quot;revoked&quot; after a reversal that removes its basis (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>).</li>
+<li>Renewal nudges never invite a donation before the next eligible date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>).</li>
+<li>The family explainer on request pages (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>) is generic and never reveals any donor&#39;s status; the hospital honours the entitlement, and Bedonor only shows the status and issues the proof (01 §12.1).</li>
+<li>&quot;Regular&quot; is used only for this status (01 §12.3); tiers, badges and copy never use it.</li>
+</ol>
+<h4>12.3.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Daily recomputation</td>
+<td>00:00 Asia/Tashkent</td>
+<td>The window moves; <code>expiring</code> and <code>lapsed</code> are entered on time</td>
+</tr>
+<tr>
+<td>Renewal notice (<code>regular_donor_status.renewal_notice_days</code>)</td>
+<td>60 days before the end date (proposed)</td>
+<td><code>regular → expiring</code></td>
+</tr>
+<tr>
+<td>Second renewal nudge (<code>regular_donor_status.second_nudge_days</code>)</td>
+<td>21 days before the end date, only if the donor can still donate in time (proposed)</td>
+<td>Notify donor [personal, B]</td>
+</tr>
+</tbody></table>
+<h3>12.4 Faxriy donor progress (<code>faxriy_progress</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>)</h3>
+<p>Progress toward the state title &quot;O&#39;zbekiston Respublikasi faxriy donori&quot; (Law 402-II Art. 21, Resolution 202). Two separate counters of free donations, whole blood against <code>recognition.faxriy.whole_blood_count</code> and components against <code>recognition.faxriy.component_count</code>, which do not combine (<code>recognition.faxriy.mixed_counting</code>, CNF-54); a separate paid and immune-plasma counter that never counts; a projected date at the current pace; path badges at 10, 20 and 30 (12.1, 01 §12.3). Bedonor tracks progress and supports nomination; only the Minister&#39;s order awards the title, once per person (<code>recognition.faxriy.awarded_once</code>), usually presented on <code>recognition.faxriy.award_day</code> (01 §12.2). The states follow 01 §12.2. Happy path: <code>in_progress → application_ready → nominated → consolidated → awarded</code>. MVP for counting and for recording an award from its certificate; V1 for nomination and national consolidation.</p>
+<h4>12.4.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In progress / <code>in_progress</code></td>
+<td>Both counters are below their thresholds.</td>
+<td>Self (counters, projection, rights explainer, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010">DPR-06</a>); Centre (staff donor record, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819537">DNR-09</a>); Platform</td>
+<td>→ <code>application_ready</code>: either counter reaches its threshold on verified free donations. → <code>awarded</code>: the donor&#39;s award certificate is verified (an award made before the platform or outside it; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a>).</td>
+<td><code>system</code>; staff verifying a certificate (<code>centre_registrar</code> through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225">DNR-08</a>, <code>platform_moderator</code> through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450">GMA-08</a>)</td>
+<td>Counter; path badges (12.1)</td>
+</tr>
+<tr>
+<td>Application-ready / <code>application_ready</code></td>
+<td>A counter met its threshold on verified free donations at the identity level <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a> requires for honorary counting (section 8.4); the centre can verify the history and nominate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>). Flags: <code>nomination_declined</code> (the donor declined or did not answer a consent request), <code>not_in_order</code> (a previous order did not include the donor).</td>
+<td>Self; Centre (the nomination list of each centre where the donor gave counted donations, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>); Platform</td>
+<td>→ <code>nominated</code>: the head of a centre nominates after verifying the history (V1). → <code>awarded</code>: the award certificate is verified (the MVP path). → <code>in_progress</code>: a reversal drops the counter below its threshold.</td>
+<td><code>centre_admin</code>, <code>system</code></td>
+<td>Notify donor that the threshold is reached and what happens next [personal, T]; Task on the centre&#39;s nomination list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>, V1)</td>
+</tr>
+<tr>
+<td>Nominated / <code>nominated</code></td>
+<td>A centre verified the donor&#39;s history and nominated them (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>); the donor is asked to consent to nomination and publication (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>).</td>
+<td>Self (consent request); Centre (the nominating centre); Platform</td>
+<td>→ <code>consolidated</code>: the donor consented and national consolidation accepted the nomination (de-duplicated across centres, pre-platform history verified; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>). → <code>application_ready</code>: the donor declines or does not answer in time (flag <code>nomination_declined</code>), or national review returns the nomination to the centre. → <code>in_progress</code>: a reversal drops the counter below its threshold.</td>
+<td><code>donor</code>, <code>platform_admin</code>, <code>system</code></td>
+<td>Notify donor with the consent request [personal, T] and one reminder [personal, T]</td>
+</tr>
+<tr>
+<td>Consolidated / <code>consolidated</code></td>
+<td>On the national list sent to the Ministry in minimised form, with Resolution 202 as the legal basis (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>); waiting for the Minister&#39;s order.</td>
+<td>Self; Centre; Platform</td>
+<td>→ <code>awarded</code>: the order names the donor and its reference is recorded. → <code>application_ready</code>: the order does not name the donor (flag <code>not_in_order</code>; a later cycle may nominate again). → <code>in_progress</code>: a reversal drops the counter below its threshold before the order, and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a> sends a correction.</td>
+<td><code>platform_admin</code>, <code>system</code></td>
+<td>Notice to the donor of the transfer to the Ministry within 3 days (ZRU-547 Art. 31; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>) [personal, T]; ceremony list for the award day (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>)</td>
+</tr>
+<tr>
+<td>Awarded / <code>awarded</code></td>
+<td>The title was awarded, recorded with the order reference (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>) or verified from the award certificate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a>). Awarded once; the counters keep counting for other recognition.</td>
+<td>Self (the rights after the award, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010">DPR-06</a>); Centre; Platform; Public only in honour lists with the donor&#39;s publication consent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673">CTR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66383">PUB-09</a>)</td>
+<td>None (terminal). Bedonor never revokes the title; a wrong order reference is corrected by an audited edit.</td>
+<td><code>platform_admin</code>, staff verifying a certificate</td>
+<td>Notify donor [personal, T]; Faxriy recognition shown on the profile only with consent and never with the official badge design (01 §12.2)</td>
+</tr>
+</tbody></table>
+<h4>12.4.2 Invariants</h4>
+<ol>
+<li>Counting follows 01 §12.2 and §12.4: free donations only; whole blood and components in separate counters; cell apheresis counts as components (CNF-54); paid and immune-plasma donations are shown apart and never count; verified historical donations count when free (CNF-54 for donations abroad and before 2014).</li>
+<li>Up to <code>application_ready</code> the state is derived (R-10); <code>nominated</code>, <code>consolidated</code> and <code>awarded</code> are audited actions.</li>
+<li>Nothing about the donor leaves the platform for the Ministry without the donor&#39;s consent to nomination and publication (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>).</li>
+<li>One nomination per donor per award cycle across all centres (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a> de-duplication).</li>
+<li>Bedonor never says the title has been awarded before the order or the certificate is recorded, and shows the reward only as the rule of 01 §12.2, computed from <code>recognition.faxriy.reward_brv_multiple</code> and <code>constant.brv_uzs</code> (R-BEN-02).</li>
+<li>The title is recorded once (<code>recognition.faxriy.awarded_once</code>); after <code>awarded</code> no new application-ready prompt is shown.</li>
+<li>The death cascade (section 15) removes every public trace; what happens to a pending nomination is decided under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a> with the Ministry.</li>
+</ol>
+<h4>12.4.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Projection</td>
+<td>recomputed on every counted donation</td>
+<td>Projected date at the current pace</td>
+</tr>
+<tr>
+<td>Nomination cut-off (<code>faxriy_progress.nomination_cutoff</code>)</td>
+<td>1 April for the order presented on the award day (proposed; Ministry to confirm through <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>)</td>
+<td>Later nominations wait for the next cycle</td>
+</tr>
+<tr>
+<td>Consent answer (<code>faxriy_progress.consent_answer_days</code>, <code>faxriy_progress.consent_reminder_days</code>)</td>
+<td>30 days, with a reminder at 14 days (proposed)</td>
+<td><code>nominated → application_ready</code> with <code>nomination_declined</code></td>
+</tr>
+<tr>
+<td>Transfer notice</td>
+<td>within 3 days of the export (ZRU-547 Art. 31)</td>
+<td>Notice to the donor</td>
+</tr>
+<tr>
+<td>Award day</td>
+<td><code>recognition.faxriy.award_day</code> (14 June, 01 §12.2)</td>
+<td>Ceremony lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>)</td>
+</tr>
+</tbody></table>
+<h3>12.5 Milestone award delivery (<code>milestone_award</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a>)</h3>
+<p>A milestone award is the item a donor earns at a count threshold of the award ladder (certificate PDF, pin, tiered card or medal; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a>, configured with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721329">GMA-02</a>) and its delivery. A milestone is not a tier: tiers are ranks, milestones are awards (glossary §2.9). Every award gets an in-app record and a certificate with a verification code at once; physical items follow the delivery states below. If the Ministry confirms that the PP-348 state certificates of I, II and III degree are in force (CNF-55), they are delivered as milestone items through the centre. Happy path: <code>earned → to_collect → delivered</code>, or through <code>mailed</code> or <code>ceremony_listed</code>. V1.</p>
+<h4>12.5.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Earned / <code>earned</code></td>
+<td>The count threshold was reached on counted donations; the digital certificate is issued; the physical item waits for a delivery method: collection at a centre, mail, or a ceremony when the item type is ceremony-only.</td>
+<td>Self; Centre (milestone list of the donor&#39;s preferred centre, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>); Platform</td>
+<td>→ <code>to_collect</code>, <code>mailed</code> or <code>ceremony_listed</code>: the donor chooses a method, or the item type sets it. → <code>queued</code>: the souvenir rule allows no further physical item in the current period. → <code>opted_out</code>: the donor declines physical gifts. → <code>revoked</code>: the basis no longer holds.</td>
+<td><code>system</code>, <code>donor</code>, <code>centre_coordinator</code></td>
+<td>Doc: award certificate with a verification code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>); Notify donor with the delivery choice [personal, T]; share card (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>)</td>
+</tr>
+<tr>
+<td>Queued / <code>queued</code></td>
+<td>The donor already received a physical item in the current souvenir period; this one waits for the next period (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a>).</td>
+<td>Self; Centre; Platform</td>
+<td>→ <code>earned</code>: the next period starts and the delivery choice is offered again. → <code>opted_out</code>. → <code>revoked</code>.</td>
+<td><code>system</code>, <code>donor</code></td>
+<td>Notify donor when the item is released [personal, T]</td>
+</tr>
+<tr>
+<td>To collect / <code>to_collect</code></td>
+<td>The item is ready at the chosen centre; the donor collects it at a visit or a short stop at the desk.</td>
+<td>Self; Centre (shown at check-in and on the <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a> list); Platform</td>
+<td>→ <code>delivered</code>: staff mark it collected. → <code>mailed</code>: the donor switches to mail where the item allows it. → <code>expired</code>: not collected within the collect window. → <code>revoked</code>.</td>
+<td><code>centre_registrar</code>, <code>centre_coordinator</code>, <code>donor</code>, <code>system</code></td>
+<td>Notify donor [personal, T]; the desk sees &quot;award to hand over&quot; at check-in (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>)</td>
+</tr>
+<tr>
+<td>Mailed / <code>mailed</code></td>
+<td>Posted to the address the donor gave for this purpose.</td>
+<td>Self; Centre; Platform</td>
+<td>→ <code>delivered</code>: the donor confirms receipt, or no &quot;not received&quot; report arrives within the mail window. → <code>to_collect</code>: returned undeliverable or reported not received (re-issued at a centre).</td>
+<td><code>centre_coordinator</code>, <code>platform_admin</code>, <code>donor</code>, <code>system</code></td>
+<td>Notify donor with the expected delivery time [personal, T]</td>
+</tr>
+<tr>
+<td>Ceremony listed / <code>ceremony_listed</code></td>
+<td>On a ceremony list for presentation (for example on the award day, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>).</td>
+<td>Self (invitation); Centre; Platform; Public only in honour lists with consent</td>
+<td>→ <code>delivered</code>: presented, and staff mark it. → <code>to_collect</code>: the donor did not attend.</td>
+<td><code>centre_coordinator</code>, <code>centre_admin</code>, <code>system</code></td>
+<td>Invitation with date and place [personal, T]</td>
+</tr>
+<tr>
+<td>Delivered / <code>delivered</code></td>
+<td>The item reached the donor.</td>
+<td>Self; Centre; Platform</td>
+<td>→ <code>revoked</code>: a reversal removes the basis (the certificate is revoked; physical items are never recalled). Otherwise terminal.</td>
+<td>staff (<code>centre_registrar</code>, <code>centre_coordinator</code>), <code>donor</code>, <code>system</code></td>
+<td>Starts the souvenir period; the mailing address is deleted (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+</tr>
+<tr>
+<td>Opted out / <code>opted_out</code></td>
+<td>The donor declined physical gifts for this item or for all items (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a>); the in-app record and the certificate stay.</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal for this award).</td>
+<td><code>donor</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Expired / <code>expired</code></td>
+<td>Not collected within the collect window; the item returns to stock while the record and the certificate stay.</td>
+<td>Self; Centre; Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>None (a reminder went 14 days earlier)</td>
+</tr>
+<tr>
+<td>Revoked / <code>revoked</code></td>
+<td>The basis no longer holds: a reversal, a merge recomputation or an anti-gaming finding.</td>
+<td>Self; Centre; Platform</td>
+<td>→ its previous state: the correction is itself reversed. Otherwise terminal.</td>
+<td><code>system</code>, <code>platform_admin</code></td>
+<td>Doc: certificate revoked (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>); Notify donor neutrally [personal, T]; an undelivered item returns to stock</td>
+</tr>
+</tbody></table>
+<h4>12.5.2 Invariants</h4>
+<ol>
+<li>One award per donor per milestone. When several milestones are reached at once (verified history arriving together), each is recorded and the highest physical item goes first under the souvenir rule.</li>
+<li>Earning is derived (R-10) from donations admitted by section 7.5; the delivery steps are staff or donor actions.</li>
+<li>Items are never cash or a cash equivalent (R-BEN-01, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196964">GRW-06</a>).</li>
+<li>Mailing addresses are collected only for delivery and deleted afterwards.</li>
+<li>While an account is suspended, banned or deceased, nothing is posted or presented; certificates stay obtainable by the family of a deceased donor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>, section 15).</li>
+<li>Ceremony lists are published only with each donor&#39;s consent and under the leaderboard privacy rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>).</li>
+</ol>
+<h4>12.5.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Souvenir period (<code>milestone_award.souvenir_period</code>)</td>
+<td>calendar year (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786577">GAM-04</a> once-per-year rule)</td>
+<td><code>queued → earned</code> at 00:00 on 1 January</td>
+</tr>
+<tr>
+<td>Collect window (<code>milestone_award.collect_window_days</code>, <code>milestone_award.collect_reminder_days</code>)</td>
+<td>180 days, with a reminder 14 days before the end (proposed)</td>
+<td><code>to_collect → expired</code></td>
+</tr>
+<tr>
+<td>Mail window (<code>milestone_award.mail_window_days</code>)</td>
+<td>8 weeks (proposed; mailed items take 4 to 8 weeks in the research)</td>
+<td><code>mailed → delivered</code></td>
+</tr>
+<tr>
+<td>Ceremony lists</td>
+<td>prepared for the award day (<code>recognition.faxriy.award_day</code>) and other ceremony dates set in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a></td>
+<td>Entries move to <code>ceremony_listed</code></td>
+</tr>
+</tbody></table>
+<h3>12.6 Leaderboard period (<code>leaderboard_period</code>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a> with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786737">GMA-07</a>)</h3>
+<p>A leaderboard period, or season, is a bounded competition window with its own final standings: the calendar-year top list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>), referral contest periods (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786737">GMA-07</a>, V1), league seasons (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196948">GRW-03</a>, V2) and campaign challenges that rank participants (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66847">GMA-06</a>, V1). Scopes (centre, city, district, mahalla, region, country, organisation) and filters (blood group, component, sex, age) are views of a period, not separate periods. The rolling 12-month and all-time lists have no end and no period object: they always show the current derived standings under the same privacy rules. Happy path: <code>scheduled → active → finalising → completed → archived</code>. MVP for the calendar-year list.</p>
+<h4>12.6.1 States</h4>
+<table>
+<thead>
+<tr>
+<th>State (display / machine)</th>
+<th>Meaning</th>
+<th>Visible to whom</th>
+<th>Allowed transitions</th>
+<th>Who or what triggers</th>
+<th>Side effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scheduled / <code>scheduled</code></td>
+<td>Configured with start and end dates, scopes, counting rule, tie rule and any prizes or awards (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786737">GMA-07</a>).</td>
+<td>Platform; Public when announced</td>
+<td>→ <code>active</code>: the start date. → <code>cancelled</code>.</td>
+<td><code>platform_admin</code>, <code>system</code></td>
+<td>Feed: announcement where configured</td>
+</tr>
+<tr>
+<td>Active / <code>active</code></td>
+<td>Standings accumulate and are recomputed from admitted inputs: verified free donations, or referrals counted after the invitee&#39;s second confirmed donation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754049">GRW-01</a>); &quot;your place&quot; is shown even outside the top (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>).</td>
+<td>Public (each scope that meets its minimum-participant threshold, never indexed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>); Self (&quot;your place&quot;); members and organisation leads of an organisation for its scope (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335">ACC-09</a>); Centre (centre scope); Platform</td>
+<td>→ <code>finalising</code>: the end date passes. → <code>cancelled</code>: stopped for a coded reason (misconfiguration, league dissolved, abuse).</td>
+<td><code>system</code>, <code>platform_admin</code></td>
+<td>Counter; start message to the participants of opt-in contests [personal, B]</td>
+</tr>
+<tr>
+<td>Finalising / <code>finalising</code></td>
+<td>The window has ended; standings are provisional while late inputs dated inside the window still arrive (verification of self-reported donations, staff crediting, retroactive claims) and anti-gaming review checks suspicious jumps (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>).</td>
+<td>As <code>active</code>, labelled provisional</td>
+<td>→ <code>completed</code>: the finalising period ends with no open review, confirmed by the platform admin, or by the system when no review was opened.</td>
+<td><code>system</code>, <code>platform_admin</code></td>
+<td>Task: anti-gaming review of the leading positions</td>
+</tr>
+<tr>
+<td>Completed / <code>completed</code></td>
+<td>Final standings frozen and published; winners and honour-list entries fixed; awards issued (badges, 12.1; league awards, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196948">GRW-03</a>).</td>
+<td>Public (final lists under the same privacy rules); Self; Centre; organisation scopes as for <code>active</code>; Platform</td>
+<td>→ <code>finalising</code>: re-opened within the correction window after an anti-gaming finding or a reversal that changes award positions. → <code>archived</code>: after retention.</td>
+<td><code>platform_admin</code>, <code>system</code></td>
+<td>Feed: final lists and share cards; Notify winners [personal, B]; badges earned where a definition rewards a placing</td>
+</tr>
+<tr>
+<td>Cancelled / <code>cancelled</code></td>
+<td>Stopped before or during the window for a coded reason; no final standings and no awards.</td>
+<td>Platform; Public notice when the period was announced</td>
+<td>None (terminal).</td>
+<td><code>platform_admin</code></td>
+<td>Notify the participants of opt-in contests [personal, B]</td>
+</tr>
+<tr>
+<td>Archived / <code>archived</code></td>
+<td>Retention end state: personal rows removed or anonymised; aggregate counts kept (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>).</td>
+<td>Platform</td>
+<td>None (terminal).</td>
+<td><code>system</code></td>
+<td>Anonymisation</td>
+</tr>
+</tbody></table>
+<h4>12.6.2 Invariants</h4>
+<ol>
+<li>Only donors with the leaderboard opt-in appear (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>); the default display is alias, tier and count, and real name, photo and blood group each need their own toggle (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>).</li>
+<li>Hide-on-request is executed within 24 hours in every state, including <code>completed</code> and archived lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>).</li>
+<li>A scope is shown only when it meets its minimum-participant threshold, and every public breakdown applies cell-size suppression (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197172">GMA-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66383">PUB-09</a>).</li>
+<li>Only verified free donations count; paid donations never appear (OD-03); self-reported donations count only once verified.</li>
+<li>Suspended, banned and deceased accounts leave every list at once (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197140">USR-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688434">USR-09</a>); a suspended donor&#39;s rows return when the sanction ends, but periods completed in the meantime are not re-opened for them.</li>
+<li>The counting, tie and &quot;your place&quot; rules of a period are fixed when it becomes <code>active</code>; a change needs a new period.</li>
+<li>Lists are never indexed by search engines and never exported with personal data.</li>
+</ol>
+<h4>12.6.3 Timers</h4>
+<table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start and end</td>
+<td>00:00 of the start date and 23:59 of the end date (calendar-year list: 1 January to 31 December)</td>
+<td><code>scheduled → active</code>, then <code>active → finalising</code></td>
+</tr>
+<tr>
+<td>Finalising period (<code>leaderboard_period.finalising_days</code>)</td>
+<td>21 days: the 14-day crediting and retroactive-claim window plus 7 days of review (proposed)</td>
+<td>→ <code>completed</code></td>
+</tr>
+<tr>
+<td>Correction window (<code>leaderboard_period.correction_window_days</code>)</td>
+<td>30 days after <code>completed</code> (proposed)</td>
+<td>Re-opening no longer possible</td>
+</tr>
+<tr>
+<td>Hide-on-request</td>
+<td>24 hours (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>)</td>
+<td>Row hidden</td>
+</tr>
+<tr>
+<td>Archive (<code>leaderboard_period.archive_after_days</code>)</td>
+<td>2 years after <code>completed</code> (proposed; <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>)</td>
+<td>→ <code>archived</code></td>
+</tr>
+</tbody></table>

@@ -1,0 +1,258 @@
+[
+ {
+  "key": "found:00",
+  "title": "00 Glossary, personas, roles and conventions",
+  "parent_key": "foundations",
+  "page_id": "623458",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00.html",
+  "bytes": 12490
+ },
+ {
+  "key": "found:00:a1",
+  "title": "00 Part A1 — Glossary: people, requests, donations, blood groups (§2.1–2.4)",
+  "parent_key": "found:00",
+  "page_id": "197351",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_a1.html",
+  "bytes": 84829
+ },
+ {
+  "key": "found:00:a2",
+  "title": "00 Part A2 — Glossary: eligibility, visits, facilities, stock, recognition (§2.5–2.9)",
+  "parent_key": "found:00",
+  "page_id": "820326",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_a2.html",
+  "bytes": 77693
+ },
+ {
+  "key": "found:00:a3",
+  "title": "00 Part A3 — Glossary: growth, messages, privacy, accounts (§2.10–2.13)",
+  "parent_key": "found:00",
+  "page_id": "623677",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_a3.html",
+  "bytes": 55978
+ },
+ {
+  "key": "found:00:a4",
+  "title": "00 Part A4 — Glossary: trust, rules, portals, words to avoid (§2.14–2.17)",
+  "parent_key": "found:00",
+  "page_id": "786785",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_a4.html",
+  "bytes": 42885
+ },
+ {
+  "key": "found:00:b",
+  "title": "00 Part B — Personas (§3)",
+  "parent_key": "found:00",
+  "page_id": "819945",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_b.html",
+  "bytes": 62539
+ },
+ {
+  "key": "found:00:c1",
+  "title": "00 Part C1 — Roles, identity levels, role catalogue, designations (§4.1–4.5)",
+  "parent_key": "found:00",
+  "page_id": "197220",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_c1.html",
+  "bytes": 39516
+ },
+ {
+  "key": "found:00:c2",
+  "title": "00 Part C2 — Permission matrix (§4.6)",
+  "parent_key": "found:00",
+  "page_id": null,
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_c2.html",
+  "bytes": 43060
+ },
+ {
+  "key": "found:00:c3",
+  "title": "00 Part C3 — Segregation of duties and access safeguards (§4.7)",
+  "parent_key": "found:00",
+  "page_id": null,
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_c3.html",
+  "bytes": 9599
+ },
+ {
+  "key": "found:00:d",
+  "title": "00 Part D — Shared conventions for PRDs (§5)",
+  "parent_key": "found:00",
+  "page_id": "721516",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_d.html",
+  "bytes": 54904
+ },
+ {
+  "key": "found:00:e1",
+  "title": "00 Part E1 — Unverified and proposed items; index of rule-profile parameters (§6–7.1)",
+  "parent_key": "found:00",
+  "page_id": null,
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_e1.html",
+  "bytes": 34564
+ },
+ {
+  "key": "found:00:e2",
+  "title": "00 Part E2 — Index of lifecycle machines, states, timers and limits (§7.2–7.3)",
+  "parent_key": "found:00",
+  "page_id": null,
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_e2.html",
+  "bytes": 43959
+ },
+ {
+  "key": "found:00:e3",
+  "title": "00 Part E3 — Index of roles, message classes, open decisions and other code families (§7.4–7.7)",
+  "parent_key": "found:00",
+  "page_id": null,
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_00_e3.html",
+  "bytes": 21063
+ },
+ {
+  "key": "found:01",
+  "title": "01 Domain rules (Uzbekistan default rule profile)",
+  "parent_key": "foundations",
+  "page_id": "721457",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_01.html",
+  "bytes": 18757
+ },
+ {
+  "key": "found:01:s2-5",
+  "title": "01 Part 1 — §2–5 Donation types, intervals, eligibility thresholds, temporary deferrals",
+  "parent_key": "found:01",
+  "page_id": "754386",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_01_s2-5.html",
+  "bytes": 60852
+ },
+ {
+  "key": "found:01:s6-9",
+  "title": "01 Part 2 — §6–9 Permanent deferrals, questionnaire, laboratory screening, plasma quarantine",
+  "parent_key": "found:01",
+  "page_id": "754321",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_01_s6-9.html",
+  "bytes": 44271
+ },
+ {
+  "key": "found:01:s10-15",
+  "title": "01 Part 3 — §10–15 Compatibility, shelf lives, regular and honorary donors, guarantees, adverse reactions, advice",
+  "parent_key": "found:01",
+  "page_id": "820533",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_01_s10-15.html",
+  "bytes": 37746
+ },
+ {
+  "key": "found:01:s16-18",
+  "title": "01 Part 4 — §16–18 Where features use the rules, confirmation register, sources",
+  "parent_key": "found:01",
+  "page_id": "786900",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_01_s16-18.html",
+  "bytes": 39946
+ },
+ {
+  "key": "found:02",
+  "title": "02 Lifecycles (canonical state machines)",
+  "parent_key": "foundations",
+  "page_id": "819634",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02.html",
+  "bytes": 59513
+ },
+ {
+  "key": "found:02:s3-6",
+  "title": "02 Part 1 — §3–6 Request, pledge, replacement case, appointment and walk-in intent",
+  "parent_key": "found:02",
+  "page_id": "721695",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s3-6.html",
+  "bytes": 74577
+ },
+ {
+  "key": "found:02:s7",
+  "title": "02 Part 2 — §7 Attendance and donation",
+  "parent_key": "found:02",
+  "page_id": "623848",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s7.html",
+  "bytes": 80064
+ },
+ {
+  "key": "found:02:s8",
+  "title": "02 Part 3 — §8 Donor status, deferral and identity",
+  "parent_key": "found:02",
+  "page_id": "197567",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s8.html",
+  "bytes": 56746
+ },
+ {
+  "key": "found:02:s9-10",
+  "title": "02 Part 4 — §9–10 Blood centre, sites, accounts and staff",
+  "parent_key": "found:02",
+  "page_id": "721826",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s9-10.html",
+  "bytes": 93995
+ },
+ {
+  "key": "found:02:s11-12",
+  "title": "02 Part 5 — §11–12 Drives, events and recognition",
+  "parent_key": "found:02",
+  "page_id": "754562",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s11-12.html",
+  "bytes": 82909
+ },
+ {
+  "key": "found:02:s13-14",
+  "title": "02 Part 6 — §13–14 Trust, moderation, stock, shortage and broadcast",
+  "parent_key": "found:02",
+  "page_id": "754439",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s13-14.html",
+  "bytes": 63739
+ },
+ {
+  "key": "found:02:s15-17",
+  "title": "02 Part 7 — §15–17 Cross-machine cascades, parameters and timer defaults, open items",
+  "parent_key": "found:02",
+  "page_id": "754717",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_02_s15-17.html",
+  "bytes": 86082
+ },
+ {
+  "key": "found:03",
+  "title": "03 Uzbekistan context",
+  "parent_key": "foundations",
+  "page_id": "623493",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_03.html",
+  "bytes": 38353
+ },
+ {
+  "key": "found:04",
+  "title": "04 Open decisions register",
+  "parent_key": "foundations",
+  "page_id": "688467",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_04.html",
+  "bytes": 8893
+ },
+ {
+  "key": "found:05",
+  "title": "05 Feature inventory (226 features)",
+  "parent_key": "foundations",
+  "page_id": "688558",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_05.html",
+  "bytes": 10320
+ },
+ {
+  "key": "found:05:plt-don",
+  "title": "05 Part 1 — Features of the Platform (PLT) and the Donor and Recipient Portal (DON)",
+  "parent_key": "found:05",
+  "page_id": "721998",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_05_plt-don.html",
+  "bytes": 76596
+ },
+ {
+  "key": "found:05:bcp-adm",
+  "title": "05 Part 2 — Features of the Blood Center Portal (BCP) and the Admin Portal (ADM)",
+  "parent_key": "found:05",
+  "page_id": "623993",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_05_bcp-adm.html",
+  "bytes": 76736
+ },
+ {
+  "key": "found:05:deps",
+  "title": "05 Part 3 — Dependency overview, implementation order and ID changes",
+  "parent_key": "found:05",
+  "page_id": "787053",
+  "file": "/Users/st/projects/bedonor/docs/.publish/found_05_deps.html",
+  "bytes": 97302
+ }
+]

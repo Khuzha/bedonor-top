@@ -1,0 +1,2324 @@
+[
+ {
+  "key": "area:ACC",
+  "portal": "PLT",
+  "title": "01 ACC — Accounts, Identity and Access",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Phone-first accounts for every user type, Telegram linking, identity trust levels keyed on PINFL with optional OneID/MyID verification, account security."
+ },
+ {
+  "key": "feature:ACC-01",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-01 — Phone-first registration and OTP login",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Users register and sign in with a phone number verified by a one-time code sent through Telegram Gateway with SMS fallback and a missed-call. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-02",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-02 — Telegram account linking and login",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Links a Telegram chat to the account through the Login Widget or the bot's share-contact flow so users can sign in from Telegram and receive bot. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-03",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-03 — Identity levels and PINFL binding",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Defines trust levels: 0 = phone only, 1 = self-declared PINFL plus document. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-04",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-04 — OneID and MyID verified identity",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "A one-time OneID OAuth login or MyID face verification raises the account to level 2 and imports PINFL, passport data, full name, DOB and address. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-05",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-05 — Account security, recovery and dormant-number protection",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Recovery by phone code, phone change with re-verification and a notice to the previous Telegram chat, device and session list with remote sign-out. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-06",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-06 — Account deletion, correction and consent withdrawal",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Self-service deletion with a cooling-off period and a correction request route on web and in the bot, processed manually at launch and automated. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-07",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-07 — Role model and permission matrix",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Defines roles (donor, requester, organisation coordinator, event volunteer, centre registrar, screener/physician, lab, inventory manager, request). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-08",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-08 — Staff invitation, onboarding and undertakings",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Centre and platform admins invite staff by phone; the invitee accepts with an existing or new account, signs the role's confidentiality. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ACC-09",
+  "portal": "PLT",
+  "area": "ACC",
+  "title": "ACC-09 — Organisation accounts and membership",
+  "parent_key": "area:ACC",
+  "parent_id": null,
+  "body": "Organisations (company, university, college, mahalla committee, NGO, Red Crescent branch, military unit, sports club) have a profile, verified status. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:SHD",
+  "portal": "PLT",
+  "title": "02 SHD — Shared Domain Objects and Reference Data",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "The objects three or four portals act on, defined once so that portal PRDs reference a state machine instead of restating it: geography, maps, the medical."
+ },
+ {
+  "key": "feature:SHD-01",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-01 — Administrative geography model",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "Karakalpakstan, the 12 viloyats and Tashkent city, then tuman/shahar, then mahalla, as hierarchical reference data with codes and names in four. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-02",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-02 — Maps, geocoding and distance search",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "Map rendering, geocoding of venues, radius presets of 5 to 25 km, nearest-venue queries and direction links, with one map provider chosen at MVP. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-03",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-03 — Blood group, donation-type and product catalogue",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "Two linked catalogues: donation types the donor gives (whole blood, plasma, platelet, erythrocyte and granulocyte apheresis, autologous) with volume. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-04",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-04 — Blood request lifecycle",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "The request state machine every portal reads: submitted, on moderation, approved/active, donors found, fulfilled, partially fulfilled, closed. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-05",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-05 — Verified donation ledger",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "The single ledger every mechanic, document and report reads. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-06",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-06 — Replacement case",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "The patient-case object that links hospital, family, centre and donors: anonymised patient ID, hospital and department from the directory, component. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-07",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-07 — Event object and attribution codes",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "One 'Event' object replaces six overlapping group-donation constructs: types mobile session, drive at a centre, awareness or typing event, virtual. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SHD-08",
+  "portal": "PLT",
+  "area": "SHD",
+  "title": "SHD-08 — Contact budget and fatigue rule",
+  "parent_key": "area:SHD",
+  "parent_id": null,
+  "body": "The single per-donor contact budget shared by request alerts (RSP-05), outreach and appeals (OUT-01..04), the broadcast engine (NTF-05) and national. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:HOS",
+  "portal": "PLT",
+  "title": "03 HOS — Hospitals and Clinical Departments",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Hospitals are a fourth actor: they name the need, state the replacement quota, verify requests by phone and later hold accounts."
+ },
+ {
+  "key": "feature:HOS-01",
+  "portal": "PLT",
+  "area": "HOS",
+  "title": "HOS-01 — Hospital and clinic directory with serving-centre routing",
+  "parent_key": "area:HOS",
+  "parent_id": null,
+  "body": "Admin-maintained reference catalogue of hospitals, specialised centres, clinics and their departments: names in four languages, region and district. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:HOS-02",
+  "portal": "PLT",
+  "area": "HOS",
+  "title": "HOS-02 — Hospital and department accounts and verification",
+  "parent_key": "area:HOS",
+  "parent_id": null,
+  "body": "Hospitals and their departments upgrade from directory entries to verified counterparties with accounts, department contacts and treating-physician. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:HOS-03",
+  "portal": "PLT",
+  "area": "HOS",
+  "title": "HOS-03 — Department-authored requests and templates",
+  "parent_key": "area:HOS",
+  "parent_id": null,
+  "body": "Verified departments post requests directly with lighter moderation or configurable auto-approval (open decision OD-07), weekly batch posting. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:HOS-04",
+  "portal": "PLT",
+  "area": "HOS",
+  "title": "HOS-04 — Department case view and centre liaison",
+  "parent_key": "area:HOS",
+  "parent_id": null,
+  "body": "Departments see their replacement cases, credited units and remaining quota, confirm that a patient case exists, receive fulfilment updates and agree. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:HOS-05",
+  "portal": "PLT",
+  "area": "HOS",
+  "title": "HOS-05 — Hospital ordering and inter-centre stock visibility",
+  "parent_key": "area:HOS",
+  "parent_id": null,
+  "body": "Hospitals place routine or emergency orders, centres see neighbouring centres' stock to redistribute and order statuses are tracked, scoped. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:NTF",
+  "portal": "PLT",
+  "title": "04 NTF — Notifications and Messaging",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Telegram-first, SMS-fallback messaging with preferences, multilingual templates carrying a sensitivity class, one audience engine with sender-side governance."
+ },
+ {
+  "key": "feature:NTF-01",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-01 — Notification core and delivery channels",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "Event-driven notification service with Telegram (primary), SMS (registered sender, approved templates), optional email and in-app delivery, each. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-02",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-02 — Preference centre and messaging consent",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "Per-purpose and per-channel preferences (reminders, request alerts, shortage appeals, results, recognition, news) with a language choice. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-03",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-03 — Template management, sensitivity classes and multilingual rendering",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "Templates in Uzbek Latin, Uzbek Cyrillic, Russian and English with variables, per-channel variants, versioning, preview and approval for SMS sender. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-04",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-04 — In-app inbox and notification centre",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "A 90-day inbox on web and in the mini app with read state, grouping and deep links to the related appointment, request or badge, where users can. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-05",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-05 — Audience segmentation and broadcast engine",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "The only audience builder on the platform: segments from blood group/Rh, phenotype, region or district, eligibility date, last donation, donation. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-06",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-06 — Regional Telegram channel auto-publishing",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "The platform runs public regional and city Telegram channels and auto-posts approved anonymised requests, shortage banners, mobile-session schedules. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:NTF-07",
+  "portal": "PLT",
+  "area": "NTF",
+  "title": "NTF-07 — Voice (IVR) channel",
+  "parent_key": "area:NTF",
+  "parent_id": null,
+  "body": "Automated voice calls in the user's language for urgent appeals, appointment confirmation ('press 1'), eligible-again notices for donors who never. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:LOC",
+  "portal": "PLT",
+  "title": "05 LOC — Localization and Multiscript Data",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Uzbek in both scripts and Russian for donors from launch, English for staff and admin portals, Karakalpak and donor-facing English later, plus tolerant."
+ },
+ {
+  "key": "feature:LOC-01",
+  "portal": "PLT",
+  "area": "LOC",
+  "title": "LOC-01 — Multilingual interface and language switching",
+  "parent_key": "area:LOC",
+  "parent_id": null,
+  "body": "Full UI in Uzbek Latin (2026 alphabet with legacy spellings accepted), Uzbek Cyrillic and Russian for donor and requester surfaces, and English. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LOC-02",
+  "portal": "PLT",
+  "area": "LOC",
+  "title": "LOC-02 — Transliteration, dual-script personal data and content script conversion",
+  "parent_key": "area:LOC",
+  "parent_id": null,
+  "body": "Stores names, addresses and organisation names in Latin and Cyrillic, auto-transliterates between them and searches or matches across scripts. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LOC-03",
+  "portal": "PLT",
+  "area": "LOC",
+  "title": "LOC-03 — Multilingual content model",
+  "parent_key": "area:LOC",
+  "parent_id": null,
+  "body": "Translatable entities (centre notices, badge names, deferral copy, reason codes, articles, request templates, event descriptions, legal texts) carry. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LOC-04",
+  "portal": "PLT",
+  "area": "LOC",
+  "title": "LOC-04 — Karakalpak locale and donor-facing English",
+  "parent_key": "area:LOC",
+  "parent_id": null,
+  "body": "Adds Karakalpak (Latin and Cyrillic variants, co-official in Karakalpakstan with its own station in Nukus) and English for donor surfaces. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:PRV",
+  "portal": "PLT",
+  "title": "06 PRV — Privacy, Consent and Audit",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Health data is special-category data under the Personal Data Law (ZRU-547) and medical confidentiality follows Health Law Article 45."
+ },
+ {
+  "key": "feature:PRV-01",
+  "portal": "PLT",
+  "area": "PRV",
+  "title": "PRV-01 — Consent management for personal and health data",
+  "parent_key": "area:PRV",
+  "parent_id": null,
+  "body": "Consent tiers aligned with identity levels: pre-visit processing is minimised to ordinary data. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRV-02",
+  "portal": "PLT",
+  "area": "PRV",
+  "title": "PRV-02 — Medical confidentiality and data visibility rules",
+  "parent_key": "area:PRV",
+  "parent_id": null,
+  "body": "Codifies who may see what: deferral reasons and lab results only for the donor and the treating centre, diagnosis never required on requests, patient. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRV-03",
+  "portal": "PLT",
+  "area": "PRV",
+  "title": "PRV-03 — Audit trail",
+  "parent_key": "area:PRV",
+  "parent_id": null,
+  "body": "Immutable log of sensitive reads and writes (viewing a donor record, cross-centre deferral reads, approving or rejecting a request, confirming or). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRV-04",
+  "portal": "PLT",
+  "area": "PRV",
+  "title": "PRV-04 — Data retention, anonymisation and legal-basis register",
+  "parent_key": "area:PRV",
+  "parent_id": null,
+  "body": "Retention schedule per entity (closed requests anonymised after a set period, deferral and consent records kept, requisition uploads deleted 30 days). (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRV-05",
+  "portal": "PLT",
+  "area": "PRV",
+  "title": "PRV-05 — Patient consent and representation rules for requests",
+  "parent_key": "area:PRV",
+  "parent_id": null,
+  "body": "When a request is posted for someone else, captures the requester's relationship and legal basis. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:SAF",
+  "portal": "PLT",
+  "title": "07 SAF — Trust, Safety and Abuse Prevention",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Request marketplaces attract travel-money scams, fake requests, impersonation and donor harassment; these controls run across public, donor and centre surfaces."
+ },
+ {
+  "key": "feature:SAF-01",
+  "portal": "PLT",
+  "area": "SAF",
+  "title": "SAF-01 — Anti-scam safeguards and contact masking",
+  "parent_key": "area:SAF",
+  "parent_id": null,
+  "body": "No user-to-user money and no in-product cash: reimbursement or 'transport money' wording in requests and messages is auto-held, scam warnings sit. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SAF-02",
+  "portal": "PLT",
+  "area": "SAF",
+  "title": "SAF-02 — Report and block",
+  "parent_key": "area:SAF",
+  "parent_id": null,
+  "body": "One-tap reporting of requests, donors, organisations, channels and messages with reason codes (CFG-07) and evidence, personal block lists that stop. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SAF-03",
+  "portal": "PLT",
+  "area": "SAF",
+  "title": "SAF-03 — Rate limiting, bot protection and duplicate accounts",
+  "parent_key": "area:SAF",
+  "parent_id": null,
+  "body": "Throttles OTP requests, request creation and pledges per phone, PINFL and device; honeypots and light CAPTCHA on guest forms; detection of duplicate. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SAF-04",
+  "portal": "PLT",
+  "area": "SAF",
+  "title": "SAF-04 — Reliability scoring and sanction ladder",
+  "parent_key": "area:SAF",
+  "parent_id": null,
+  "body": "Tracks pledge no-shows, late cancellations and stale requests per user and defines the single sanction model used everywhere: graduated consequences. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SAF-05",
+  "portal": "PLT",
+  "area": "SAF",
+  "title": "SAF-05 — User-generated content auto-hold and review",
+  "parent_key": "area:SAF",
+  "parent_id": null,
+  "body": "Launch slice of content safety: automatic holds on request stories, donor instructions, team names, profile text and messages that contain phone. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:PUB",
+  "portal": "PLT",
+  "title": "08 PUB — Public Pages and Search",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Everything a visitor sees without logging in (landing, knowledge base, centre pages, the anonymised request board), search, accessibility and the public."
+ },
+ {
+  "key": "feature:PUB-01",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-01 — Public landing and information architecture",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Home page showing current needs and open requests for the visitor's region, how the service works for donors and recipients, a replacement-donation. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-02",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-02 — Eligibility and donation knowledge base",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Deep-linkable A-Z articles in four languages: who can donate, the deferral table rendered in 'must not donate if / accept if' form from the rule. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-03",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-03 — Public centre and city pages",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "A public page per centre, site and (from V1) mobile session with hours, address and map, donation types, flags, notices, the per-group need indicator. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-04",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-04 — Public request board",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Anonymised list of approved open requests by region, group and component with progress counters and share cards; visitors can read but must register. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-05",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-05 — Global search",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Search across centres, hospitals, articles, events, badges and open requests with script-tolerant matching and language-aware ranking, available. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-06",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-06 — Accessibility and low-bandwidth mode",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "WCAG 2.1 AA conformance (contrast, keyboard, screen readers, 200% text), a published accessibility statement, a reduced-data mode for regional users. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-09",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-09 — Public statistics and feature voting",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Public counters (donations, donors, requests fulfilled, lives), regional honour lists under the leaderboard privacy rules, minimum cell-size. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PUB-10",
+  "portal": "PLT",
+  "area": "PUB",
+  "title": "PUB-10 — Document authenticity verification",
+  "parent_key": "area:PUB",
+  "parent_id": null,
+  "body": "Every platform-issued document (replacement-donation certificate, donation confirmation, blood-group certificate, employer certificate, regular-donor). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:RUL",
+  "portal": "PLT",
+  "title": "09 RUL — Eligibility Rules Engine",
+  "parent_key": "portal:PLT",
+  "parent_id": "65948",
+  "body": "Executable, versioned medical rules with Uzbekistan's Regulation 2556 as the seeded default profile."
+ },
+ {
+  "key": "feature:RUL-01",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-01 — Jurisdiction rule profiles",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "The Uzbekistan profile seeded from versioned configuration with effective dates, where every rule carries its source. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RUL-02",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-02 — Next-eligible-date calculator",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "Computes the next eligible date per donation type from an asymmetric previous-to-next interval matrix, sex-specific whole-blood intervals, annual. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RUL-03",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-03 — Deferral catalogue",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "Coded deferral reasons with durations (tattoo 6 months, ARVI 1 month, delivery 1 year, vaccines 1 month, stay abroad, and so on), the permanent list. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RUL-04",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-04 — Screening thresholds, vitals and age rules",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "Haemoglobin, blood pressure, pulse, temperature, weight and height thresholds per sex and donation type. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RUL-05",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-05 — Questionnaire definitions and answer mapping",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "Versioned questionnaire forms (first-time or lapsed versus regular 'since your last donation') with look-back windows, per-question codes that map. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RUL-06",
+  "portal": "PLT",
+  "area": "RUL",
+  "title": "RUL-06 — Volume, apheresis and clearance rules",
+  "parent_key": "area:RUL",
+  "parent_id": null,
+  "body": "Maximum collection volume as a function of weight, height and sex (Uzbekistan up to 500 mL whole blood and 600 mL plasma, with reference formulas). (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:DPR",
+  "portal": "DON",
+  "title": "01 DPR — Donor Profile and Home",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "The donor's identity, medical attributes with three confirmation levels, status-driven home screen, QR card, history, the confirmed blood-group reveal, health."
+ },
+ {
+  "key": "feature:DPR-01",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-01 — Donor profile and medical attributes",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "Profile with names in both scripts, DOB, sex, region/district/mahalla, blood group and Rh at one of three confirmation levels. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-02",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-02 — Status-driven home dashboard",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "The home screen adapts to the donor's state: never donated, eligible now, waiting period with a per-type countdown, deferred until a date, walk-in. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-03",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-03 — Digital donor card with QR",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "Donor number and a QR encoding donor ID, verification level, blood group/Rh/Kell with its confirmation level and a signature so centres can read it. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-04",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-04 — Donation history and confirmation documents",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "Chronological list of ledger records with type, date, centre or session, category, free or paid flag, replacement-case tag, event code. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-05",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-05 — Confirmed blood group reveal and certificate",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "After the first centre typing the donor is told their group and Rh with a 'confirmed by centre' label. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-06",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-06 — Benefits and legal documents",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "After a confirmed donation the donor downloads the centre-signed employer certificate for the paid examination and donation days plus the extra rest. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-07",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-07 — Health results and vitals trends",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "Shows per-visit vitals (Hb, blood pressure, pulse, temperature) as trends and the non-sensitive lab panel released by the centre, behind a second. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-08",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-08 — Public donor profile and visibility settings",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "Defines the public profile rendered by leaderboards, team pages, badge feeds and requesters' pledge lists: display name or alias, photo and frame. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DPR-09",
+  "portal": "DON",
+  "area": "DPR",
+  "title": "DPR-09 — Proxy-managed family donor profiles",
+  "parent_key": "area:DPR",
+  "parent_id": null,
+  "body": "A verified account creates and manages dependant profiles (elderly parent, spouse or relative without a smartphone) keyed on the dependant's own. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:REQ",
+  "portal": "DON",
+  "title": "02 REQ — Blood Requests (Recipient Side)",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Patients, relatives, hospitals and NGOs post requests for a person who needs blood with all the data a centre needs to approve them, manage them through."
+ },
+ {
+  "key": "feature:REQ-01",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-01 — Blood request creation",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "Guided form for a patient or relative: patient reference (anonymised by default, named only with consent and identity level 1), age band, optional. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:REQ-03",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-03 — Requester dashboard and request management",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "The requester sees pledges versus needed, masked pledge details with chosen dates, credited donations reported by the centre, moderation status. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:REQ-04",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-04 — Public request page and sharing",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "Anonymised public card with progress, centre details and hours, a 'how replacement donation works' explainer, the regular-donor family entitlement. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:REQ-05",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-05 — Replacement donation linkage and family invitations",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "A request is tied to a replacement case (SHD-06) so the family's recruited donors are recorded 'for patient X' and the family sees a credited counter. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:REQ-07",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-07 — Standing requests for chronic patients",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "Recurring needs (thalassemia, oncology) become a standing request with a schedule, a 'my patient' donor subscription, phenotype-matched donors. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:REQ-08",
+  "portal": "DON",
+  "area": "REQ",
+  "title": "REQ-08 — Post-closure requester conversion journey",
+  "parent_key": "area:REQ",
+  "parent_id": null,
+  "body": "After a request closes, the requester and their invitees receive a timed journey: thank-you, invitation to register as donors, the regular-donor. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:RSP",
+  "portal": "DON",
+  "title": "03 RSP — Donor Response to Requests",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "How approved requests reach the right donors and how a pledge turns into a credited donation: matching with affinity and confirmation-aware group rules, alerts."
+ },
+ {
+  "key": "feature:RSP-01",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-01 — Donor matching engine",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "Filter chain per approved request: the moderator-set accepted groups and components (any group for replacement requests), ABO/Rh compatibility. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RSP-02",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-02 — Needs feed for donors",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "A 'requests for your group near you' feed with urgency sorting, filters by component and centre, request detail, save for later and subscriptions. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RSP-03",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-03 — Pledge, acceptance and masked contact exchange",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "The donor pledges with a chosen date or slot, or with N planned visits for platelet and plasma needs, each credited separately. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RSP-04",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-04 — Pledge fulfilment and crediting",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "A pledge becomes an appointment, a walk-in intent or an expected arrival; centre check-in marks arrival and the recorded donation is credited. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RSP-05",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-05 — Request alerts and fatigue controls",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "On approval, a targeted fan-out to matched donors through Telegram with SMS fallback, staged widening of the radius if no pledges arrive within a set. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RSP-06",
+  "portal": "DON",
+  "area": "RSP",
+  "title": "RSP-06 — Donor availability, locations and request preferences",
+  "parent_key": "area:RSP",
+  "parent_id": null,
+  "body": "Availability on or off, 'unavailable until' date, a home location plus a second study or work location and a temporary 'I am currently in <region>. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:APT",
+  "portal": "DON",
+  "title": "04 APT — Appointments, Walk-in Intent and Preparation",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Finding a venue, telling the centre 'I am coming' in a walk-in country, booking a slot where a centre publishes them, reminders with one-tap confirmation."
+ },
+ {
+  "key": "feature:APT-01",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-01 — Venue finder and venue pages",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "Search by region, city or current location with list and map, filters (open Saturday, evening hours, no local registration needed, component offered). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-02",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-02 — Appointment booking",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "Choose venue, donation type, date and slot from real-time availability for centres that publish templates; types the donor is not yet eligible. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-03",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-03 — Change, cancel and service-side cancellation",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "The donor reschedules or cancels within the centre's notice rules and the slot is released at once; when the centre cancels, the donor receives. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-04",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-04 — Reminder journey and one-tap confirmation",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "Multi-touch reminders for bookings and walk-in intents (confirmation, three days before, 48 hours before with Confirm and Reschedule buttons, two). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-05",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-05 — Home questionnaire and QR pass",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "Same-day pre-donation questionnaire with an acknowledgement gate (donating today, private setting, decision made on site), explanations next to each. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-07",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-07 — Walk-in intent and donation planning",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "For walk-in centres the donor declares 'I plan to come on <date> to <centre> for <type>', producing an intent record with a QR that the desk attaches. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:APT-08",
+  "portal": "DON",
+  "area": "APT",
+  "title": "APT-08 — Walk-in queue ticket and wait estimate",
+  "parent_key": "area:APT",
+  "parent_id": null,
+  "body": "Donors take a same-day queue ticket through QR or the bot, see the estimated waiting time per centre and their position, with appointment holders. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:ELG",
+  "portal": "DON",
+  "title": "05 ELG — Eligibility and Donor Safety",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Self-service eligibility checks with the rule that produced them, travel and medication lookups, illness and reaction self-reporting and the plasma-quarantine."
+ },
+ {
+  "key": "feature:ELG-01",
+  "portal": "DON",
+  "area": "ELG",
+  "title": "ELG-01 — Eligibility self-check wizard",
+  "parent_key": "area:ELG",
+  "parent_id": null,
+  "body": "Short questionnaire for guests and logged-in users that returns eligible, temporarily deferred until a date, or see a physician, together. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ELG-03",
+  "portal": "DON",
+  "area": "ELG",
+  "title": "ELG-03 — Travel, medication and vaccine check",
+  "parent_key": "area:ELG",
+  "parent_id": null,
+  "body": "Country list with deferral durations (malaria areas, stay abroad over two months), medication and vaccine lookup with wait times, and a chat-style. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ELG-04",
+  "portal": "DON",
+  "area": "ELG",
+  "title": "ELG-04 — Post-donation illness and adverse-event self-report",
+  "parent_key": "area:ELG",
+  "parent_id": null,
+  "body": "The donor reports an illness within 14 days (post-donation information that opens a withdrawal and look-back case at the centre, DEF-07) or a delayed. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ELG-05",
+  "portal": "DON",
+  "area": "ELG",
+  "title": "ELG-05 — Plasma quarantine recall for donors",
+  "parent_key": "area:ELG",
+  "parent_id": null,
+  "body": "A 'your plasma from this date is waiting for your return after that date' status with reminders at the days the rule profile sets, one-tap booking. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:LCY",
+  "portal": "DON",
+  "title": "06 LCY — Donor Lifecycle and Retention",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "The retention loop the evidence supports, in one place: what happens right after a visit, when a deferral or interval ends, how a first-timer becomes."
+ },
+ {
+  "key": "feature:LCY-01",
+  "portal": "DON",
+  "area": "LCY",
+  "title": "LCY-01 — Post-visit thank-you, aftercare and reaction check",
+  "parent_key": "area:LCY",
+  "parent_id": null,
+  "body": "Same-day thank-you with aftercare advice and 'what happens to your blood next', a day-3 check-in asking about reactions (routed to the centre). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LCY-02",
+  "portal": "DON",
+  "area": "LCY",
+  "title": "LCY-02 — Deferral status, re-eligibility and interval-end notices",
+  "parent_key": "area:LCY",
+  "parent_id": null,
+  "body": "Shows the active deferral (category, until date, what to do next) in confidential wording through the health sensitivity class, suppresses. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LCY-03",
+  "portal": "DON",
+  "area": "LCY",
+  "title": "LCY-03 — First-donation to regular-donor conversion journey",
+  "parent_key": "area:LCY",
+  "parent_id": null,
+  "body": "Automated lifecycle journey for first-timers and lapsed donors: 'advice from donors' content, a second-donation invitation timed to the interval end. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LCY-04",
+  "portal": "DON",
+  "area": "LCY",
+  "title": "LCY-04 — Impact feedback",
+  "parent_key": "area:LCY",
+  "parent_id": null,
+  "body": "'Your donation was sent to this hospital or city on this date' within five days of issue (PP-348), driven at V1 by a batch-level issue event entered. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:LCY-05",
+  "portal": "DON",
+  "area": "LCY",
+  "title": "LCY-05 — Pre-member accounts for under-18s",
+  "parent_key": "area:LCY",
+  "parent_id": null,
+  "body": "Accounts for 16-17-year-olds with parental written consent (parent's OneID or a signed form at a centre or school), minimal data and no health data. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:GAM",
+  "portal": "DON",
+  "title": "07 GAM — Recognition and Gamification",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Everything keys off the verified ledger (SHD-05): self-reported donations enter only after verification, then tiers, badges with claim and pin mechanics."
+ },
+ {
+  "key": "feature:GAM-01",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-01 — Self-reported outside and historical donations",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Donors add donations made before joining or at centres not on the platform with a certificate or photo, claimed type, date and centre, or in bulk. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-02",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-02 — Donor status tiers",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "A named ladder by confirmed donations (for example potential, first, responsible at 3, regular at 5, experienced at 10, veteran at 20, then 40, 60). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-03",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-03 — Badges and achievements",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Catalogue with progress bars, a claim button, pinned badges on the public profile, a daily feed and badge families: donor path, first donation. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-04",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-04 — Milestone awards and physical recognition",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Count-based ladder with items (certificate PDF, pin, tiered card, medal) and delivery states earned, to collect at the centre, mailed, presented. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-05",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-05 — Leaderboards (top lists)",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Top donors by period (12 months, calendar year, all time) and scope (centre, city, district, mahalla, region, country, organisation). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-06",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-06 — Faxriy donor progress tracker",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Separate counters for free whole-blood (target 40) and free component (target 60) donations exactly as Resolution 202 defines them, a separate paid. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-07",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-07 — Regular donor status and family entitlement",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Three or more free donations in a rolling 12 months grant 'regular donor' status with an expiry countdown, the PP-348 entitlement explainer. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GAM-09",
+  "portal": "DON",
+  "area": "GAM",
+  "title": "GAM-09 — Seasonal campaigns and need-based achievements",
+  "parent_key": "area:GAM",
+  "parent_id": null,
+  "body": "Time-boxed badges or bonus credit for low-supply windows (summer, New Year, Navruz, Ramadan), the monthly Donor Week and shortage declarations, each. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:GRW",
+  "portal": "DON",
+  "title": "08 GRW — Growth and Community",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Mechanics that bring new donors and keep groups donating together: referrals, teams (the only standing group), leagues, host-created campaigns, the donor view."
+ },
+ {
+  "key": "feature:GRW-01",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-01 — Referral programme",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Personal referral link, code and QR; a referral counts only after the invitee's second confirmed donation; progress view, contest periods. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-02",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-02 — Teams",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Team types family, mahalla, workplace, university, community and 'for a patient'; a champion creates the team, members join by link, tallies are. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-03",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-03 — Leagues and challenges",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "University, corporate and football-club leagues with seasons and standings by donation count, MatchUp challenges between two teams with a shared. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-04",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-04 — Host-created virtual campaigns",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Anyone creates an 'in honour of' or occasion campaign as an Event of type virtual campaign with goal, countdown, pledges, updates and share link. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-05",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-05 — Events calendar, event pages and registration",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "The donor view of every Event type: listing of mobile sessions, drives, typing and awareness events, virtual campaigns and joint donations. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-06",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-06 — Partner offers catalogue",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "A catalogue of non-cash partner offers (theatre and cinema tickets, cafe cards, sport passes, telecom packs) gated by a confirmed donation. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-07",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-07 — Ambassador programme",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Tracks (lectures, meetups, mentoring first-timers, content, sport), initiative submission and reporting (participants, photos), 'people brought'. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-08",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-08 — Social sharing and shareable cards",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Server-rendered images for badges, milestones, blood-group reveal, team tallies and requests in Telegram post, Telegram story, Instagram story. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GRW-10",
+  "portal": "DON",
+  "area": "GRW",
+  "title": "GRW-10 — Partner-funded transport for donors",
+  "parent_key": "area:GRW",
+  "parent_id": null,
+  "body": "Ride promo codes (for example Yandex Go) or group transport funded by partners or the centre, issued only against a confirmed booking, intent. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:BOT",
+  "portal": "DON",
+  "title": "09 BOT — Telegram Bot and Low-tech Channels",
+  "parent_key": "portal:DON",
+  "parent_id": "491521",
+  "body": "Telegram reaches three quarters of Uzbekistan's internet audience, so the bot and the mini app are the primary donor surface from day one, with SMS and USSD."
+ },
+ {
+  "key": "feature:BOT-01",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-01 — Telegram bot onboarding and linking",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "/start with language choice, contact sharing to create or link the account, deep links from web, QR posters and printed request codes, and unlink. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:BOT-02",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-02 — Bot notifications with quick actions",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "Inline buttons on messages: confirm or reschedule an appointment or intent, accept or decline a request alert, claim a badge, answer 'still needed?'. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:BOT-03",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-03 — Conversational flows: status, self-check, needs and booking",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "Commands and menus for 'my status and next date', the eligibility self-check, needs near me, walk-in intent, book or cancel an appointment and show. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:BOT-04",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-04 — Telegram mini app",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "The donor portal inside Telegram: at MVP the responsive web portal opens from bot deep links with initData authentication so a Telegram user never. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:BOT-05",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-05 — Request creation and response in chat",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "Guided dialog to post a request from Telegram (through normal moderation), respond to broadcast requests, exchange masked contacts through the bot. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:BOT-06",
+  "portal": "DON",
+  "area": "BOT",
+  "title": "BOT-06 — SMS and USSD low-tech access",
+  "parent_key": "area:BOT",
+  "parent_id": null,
+  "body": "SMS keywords (status, next date, STOP) and a USSD menu for feature-phone users in the regions, covering registration confirmation, alerts and simple. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:ONB",
+  "portal": "BCP",
+  "title": "01 ONB — Centre Onboarding, Profile and Staff Channels",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "How a transfusion centre, station, hospital blood department or private plasma centre joins the platform, describes itself publicly, structures its sites."
+ },
+ {
+  "key": "feature:ONB-01",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-01 — Blood centre onboarding and verification",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "A centre applies or is created by the admin, submits licence and identifiers (INN, SHIF), contacts and sites, accepts the platform terms. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ONB-02",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-02 — Centre profile and public page management",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "Names in four languages, address and map pin, weekday and Saturday hours, phones, Telegram and email, flags. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ONB-03",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-03 — Sites, branches and mobile units",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "Multi-site centres with collection points and hospital blood departments (linked to their HOS-01 hospital), a registry of mobile units with capacity. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ONB-04",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-04 — Centre staff and roles",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "The centre admin invites staff and assigns roles (registrar, screener/physician, lab, inventory, moderator, coordinator, admin) scoped to sites. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ONB-05",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-05 — Centre settings and operational policies",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "Booking window, cancellation notice, walk-in policy (walk-in only, intent plus walk-in, slots) that decides which mode donors see, appointment lead. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ONB-06",
+  "portal": "BCP",
+  "area": "ONB",
+  "title": "ONB-06 — Staff Telegram bot (lite centre mode)",
+  "parent_key": "area:ONB",
+  "parent_id": null,
+  "body": "A staff-side bot for invited centre staff: moderation items arrive with Approve, Reject (coded reason) and Ask-for-info buttons; staff confirm. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:SCH",
+  "portal": "BCP",
+  "title": "02 SCH — Scheduling and Capacity",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "Capacity in a simple donors-per-hour mode or chair-level templates, pools for walk-ins, replacement donors, pledges and drives, appointment and planned-arrival."
+ },
+ {
+  "key": "feature:SCH-01",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-01 — Slot templates, capacity modes and pools",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "A simple mode (donors per hour per site and donation type) alongside weekly chair-level templates with slot lengths per donation type, capacity pools. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-02",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-02 — Demand-based capacity controls by blood group",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Caps or priority per group and sex derived from stock and demand, extra visibility and 'request an appointment' for needed groups, 'please wait until. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-03",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-03 — Appointment management, planned arrivals and arrival monitor",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Day view of bookings and walk-in intents with search, staff-created bookings for phone and walk-in donors, check-in status, an arrival monitor. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-04",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-04 — Centre-initiated cancellation and rebooking",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Cancel a session or individual slots with a coded reason (staff sickness, equipment, transport, blood-type prioritisation), automatic notification. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-05",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-05 — Mobile session and community venue planning",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Create sessions at workplaces, universities, mahallas, markets and military units as Events of type mobile session with venue, date, hours, assigned. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-06",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-06 — Walk-in queue and wait-time management",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Issue same-day queue tickets, display a queue board, estimate waits from live throughput and prioritise appointment holders over walk-ins, opening. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:SCH-07",
+  "portal": "BCP",
+  "area": "SCH",
+  "title": "SCH-07 — Offline mode for mobile sessions",
+  "parent_key": "area:SCH",
+  "parent_id": null,
+  "body": "Behaviour of a mobile session without connectivity: pre-downloaded roster, intents, pledges, QR payloads and each expected donor's deferral status. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:MOD",
+  "portal": "BCP",
+  "title": "03 MOD — Request Moderation and Replacement Cases",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "The centre is the gate: no request reaches donors until a centre approves it, replacement donations are credited to a patient case by the centre, requests can."
+ },
+ {
+  "key": "feature:MOD-01",
+  "portal": "BCP",
+  "area": "MOD",
+  "title": "MOD-01 — Request moderation: approve, reject, transfer",
+  "parent_key": "area:MOD",
+  "parent_id": null,
+  "body": "Inbox of requests addressed to the centre with SLA timers, expected-time-to-decision shown to the requester, likely duplicates highlighted. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:MOD-02",
+  "portal": "BCP",
+  "area": "MOD",
+  "title": "MOD-02 — Replacement case desk operations",
+  "parent_key": "area:MOD",
+  "parent_id": null,
+  "body": "The staff side of SHD-06: open a case from an approved request or at the desk, record the hospital-stated quota, record donors who attend 'for. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:MOD-03",
+  "portal": "BCP",
+  "area": "MOD",
+  "title": "MOD-03 — Pledge tracking and crediting",
+  "parent_key": "area:MOD",
+  "parent_id": null,
+  "body": "Per request, the list of pledged donors with expected dates and planned visits, matching at check-in by QR, PINFL or intent code, marking credited. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:MOD-06",
+  "portal": "BCP",
+  "area": "MOD",
+  "title": "MOD-06 — Desk-originated requests and replacement cases",
+  "parent_key": "area:MOD",
+  "parent_id": null,
+  "body": "A registrar or moderator creates a request plus replacement case at the reception desk or by phone for a family standing in front of them. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:MOD-07",
+  "portal": "BCP",
+  "area": "MOD",
+  "title": "MOD-07 — After-hours moderation rota and urgent escalation",
+  "parent_key": "area:MOD",
+  "parent_id": null,
+  "body": "Per-centre moderation hours and an on-call rota; urgent requests submitted outside hours escalate after N minutes to the on-call moderator, then. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:DNR",
+  "portal": "BCP",
+  "title": "04 DNR — Donor Record, Intake and Donation Recording",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "The donor file staff open a hundred times a day and the on-the-day flow at the desk, screening room and chair: identify the donor, review the questionnaire."
+ },
+ {
+  "key": "feature:DNR-01",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-01 — Donor lookup and check-in",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Scan the donor card QR or search by PINFL, document number, phone, intent or request code, or name in either script; create a record for unregistered. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-02",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-02 — Questionnaire review and screener decision",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Displays the home-filled or on-site questionnaire with flagged answers and suggested rules, the physician's decision block. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-03",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-03 — Vitals and screening capture",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Records Hb/Hct, blood pressure, pulse, temperature, weight and height with automatic threshold checks and warnings, low-Hb deferral with a retest. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-04",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-04 — Attendance outcome and donation recording",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Outcome codes (donated, low Hb, samples only, no-donation variants), donation type, volume validated against the rules, start and end time, category. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-05",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-05 — Adverse reaction recording",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Records donor reactions by ISBT/IHN category (local, vasovagal, apheresis, allergic, cardiovascular, other), grade, immediate or delayed. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-06",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-06 — Certificates and document issuance",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Generates the employer certificate for paid days with the no-hazardous-work clause, the deferred-attendance document for donors rejected at screening. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-07",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-07 — Legacy donor registry import",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Upload the centre's legacy records in two passes: first permanent exclusions and active temporary deferrals keyed by PINFL or document, required. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-08",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-08 — Self-reported donation verification queue",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "Queue where the centre reviews certificate or photo uploads claimed at its sites (GAM-01): SLA timer, side-by-side name matching tolerant of script. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DNR-09",
+  "portal": "BCP",
+  "area": "DNR",
+  "title": "DNR-09 — Staff donor record (360 view), flags and contact log",
+  "parent_key": "area:DNR",
+  "parent_id": null,
+  "body": "One role-scoped staff screen per donor: identity and verification level, category, group/Rh/Kell/phenotype with confirmation source, per-type. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:DEF",
+  "portal": "BCP",
+  "title": "05 DEF — Deferrals, Laboratory and Haemovigilance",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "Deferrals with automatic end dates, reinstatement and minimised cross-centre visibility, lab results imported in batches and released safely."
+ },
+ {
+  "key": "feature:DEF-01",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-01 — Deferral management",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Apply temporary, indefinite (suspended pending review or confirmatory result) or permanent deferrals with a coded reason, automatic end date. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-02",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-02 — Lab results recording, batch import and release",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Per-donation results (ABO/Rh confirmation, extended phenotype, ALT, two-stage ELISA then PCR status, other panels) entered in batches or imported. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-03",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-03 — Positive and indeterminate result workflow",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "A reactive result leads to a confirmatory test and a clinician contact task; a confirmed positive sets permanent deferral, withdraws the donor's. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-04",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-04 — Plasma quarantine tracking and release",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Quarantine clock per plasma donation with the duration and recall schedule taken from the rule profile. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-06",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-06 — Apheresis and component-donor qualification and clearances",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Per-donor programme membership (plasma, platelets, double red cells, granulocytes, immune plasma) with qualification steps and time-limited. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-07",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-07 — Post-donation information, component withdrawal and look-back",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Centre-side case opened by a donor illness report within 14 days, a later positive or indeterminate result, a retrospective deferral or a staff-found. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-08",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-08 — Rare phenotype donor registry and emergency call list",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "National registry of phenotyped donors (Rh-negative, Kell-negative, rare antigen combinations, HLA-typed platelet donors) built from lab results. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-09",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-09 — National health-record cross-check for absolute contraindications",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "With consent, query the Unified Digital Health Platform (PINFL-keyed) or the National Donor Centre exclusion register for diagnoses on the Regulation. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DEF-10",
+  "portal": "BCP",
+  "area": "DEF",
+  "title": "DEF-10 — Paid and immune donor programme management",
+  "parent_key": "area:DEF",
+  "parent_id": null,
+  "body": "Explicit management of the paid and immune-plasma programmes a centre is authorised to run (CTR-05, ONB-05): eligibility to be a paid donor. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:OUT",
+  "portal": "BCP",
+  "title": "06 OUT — Donor Outreach, Appeals and Recall",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "One centre-side composer for every message a centre sends to a segment, with NTF-05 as the engine and SHD-08 as the only cap rule: manual call lists when."
+ },
+ {
+  "key": "feature:OUT-01",
+  "portal": "BCP",
+  "area": "OUT",
+  "title": "OUT-01 — Centre outreach composer",
+  "parent_key": "area:OUT",
+  "parent_id": null,
+  "body": "The single centre-side screen to compose a message to a saved or ad-hoc segment from NTF-05. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OUT-02",
+  "portal": "BCP",
+  "area": "OUT",
+  "title": "OUT-02 — Manual outreach, call lists and cap-exhausted matches",
+  "parent_key": "area:OUT",
+  "parent_id": null,
+  "body": "When a request has no matches, no pledges or only cap-exhausted matches, staff see the visible list of candidates, search the registry within. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OUT-03",
+  "portal": "BCP",
+  "area": "OUT",
+  "title": "OUT-03 — Urgent appeals and shortage alerts",
+  "parent_key": "area:OUT",
+  "parent_id": null,
+  "body": "Declare a shortage per group or component with a level, which proposes extra slots or walk-in bands that staff confirm, publishes a banner. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OUT-04",
+  "portal": "BCP",
+  "area": "OUT",
+  "title": "OUT-04 — Recall campaigns and type-specific call-ups",
+  "parent_key": "area:OUT",
+  "parent_id": null,
+  "body": "Campaign types (lapsed donors, eligible again, plasma retest due, platelet-capable, Rh-negative) with templates, caps and schedules. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:STK",
+  "portal": "BCP",
+  "title": "07 STK — Stock and Needs",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "Stock per group and component in status buckets with visible freshness, a published need indicator derived from available stock only, expiry clocks."
+ },
+ {
+  "key": "feature:STK-01",
+  "portal": "BCP",
+  "area": "STK",
+  "title": "STK-01 — Stock levels by group and component",
+  "parent_key": "area:STK",
+  "parent_id": null,
+  "body": "Per-site counts or days of supply per product and group in status buckets (untested or quarantine, available, reserved, issued) with a mandatory. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:STK-02",
+  "portal": "BCP",
+  "area": "STK",
+  "title": "STK-02 — Need level publishing (traffic light)",
+  "parent_key": "area:STK",
+  "parent_id": null,
+  "body": "Per-group need level critical, needed, sufficient or unknown derived from available-stock bands or set manually (also from the staff bot), automatic. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:STK-04",
+  "portal": "BCP",
+  "area": "STK",
+  "title": "STK-04 — Expiry and shelf-life clocks",
+  "parent_key": "area:STK",
+  "parent_id": null,
+  "body": "Batch or unit expiry tracking by the component shelf lives in the product catalogue, an upcoming-expiry view and discard recording that feeds urgency. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:STK-05",
+  "portal": "BCP",
+  "area": "STK",
+  "title": "STK-05 — Unit traceability, issue events and batch issues",
+  "parent_key": "area:STK",
+  "parent_id": null,
+  "body": "Unit identifiers linked to donations with statuses quarantine, available, reserved, issued to a hospital, used, discarded or withdrawn. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:DRV",
+  "portal": "BCP",
+  "title": "08 DRV — Drives, Organisations and Events",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "Organised collection owned by the centre, built on the shared Event object: drive requests, planning checklists, coordinator access, host counters and reports."
+ },
+ {
+  "key": "feature:DRV-01",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-01 — Drive requests, approval and event setup",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "Organisations request a donor day (type, size band, dates, venue, on-site or visit to the centre); the centre reviews, approves and schedules it. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-02",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-02 — Drive planning and checklists",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "Timeline templates (8-12 weeks), minimum donors, over-recruitment guidance, venue requirements, the incentive-approval rule (gifts for all attendees). (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-04",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-04 — Coordinator portal access",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "Organisation coordinators see their roster under confidentiality terms, book or register intents on behalf of donors, send templated reminders, print. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-05",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-05 — Host counter and post-event report",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "A host-facing live counter on the day (check-in itself reuses DNR-01 and SCH-03 filtered by event code), then an automatic report. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-06",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-06 — Recruitment kits and partner programme management",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "Templates and posters in three scripts, barometer screens, sector packs, annual partner plans (two donor days a year) and partner recognition tiers. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-07",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-07 — Blood-typing events as donor acquisition",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "An awareness-event type where a centre or NGO performs express ABO/Rh typing on campuses, at markets and workplaces: the result is written. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:DRV-08",
+  "portal": "BCP",
+  "area": "DRV",
+  "title": "DRV-08 — Event volunteer roles and shifts",
+  "parent_key": "area:DRV",
+  "parent_id": null,
+  "body": "Volunteer sign-up for sessions and drives (registration desk, navigation, refreshments, photo, Telegram outreach), shifts per event, volunteer. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:RPT",
+  "portal": "BCP",
+  "title": "09 RPT — Reports, Registers and Recognition Ops",
+  "parent_key": "portal:BCP",
+  "parent_id": "524289",
+  "body": "The numbers a centre runs on, the daily close-out that makes them trustworthy and produces the statutory registers, the donor-base view, award and nomination."
+ },
+ {
+  "key": "feature:RPT-01",
+  "portal": "BCP",
+  "area": "RPT",
+  "title": "RPT-01 — Centre KPI dashboard",
+  "parent_key": "area:RPT",
+  "parent_id": null,
+  "body": "Appointments, intents and show rate, short-notice cancellations, deferral rate, first-time to regular conversion, donations by type, category. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RPT-02",
+  "portal": "BCP",
+  "area": "RPT",
+  "title": "RPT-02 — Donor base and segment analytics",
+  "parent_key": "area:RPT",
+  "parent_id": null,
+  "body": "Active donors (12 months), group and Rh mix, lapsed donors, plasma and platelet bases, replacement versus voluntary share, quarantine return rate. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RPT-03",
+  "portal": "BCP",
+  "area": "RPT",
+  "title": "RPT-03 — Milestone verification and honorary nomination",
+  "parent_key": "area:RPT",
+  "parent_id": null,
+  "body": "Lists of donors reaching milestones, marking pins collected or mailed, ceremony lists for 14 June, and the centre's part of the Faxriy process. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RPT-04",
+  "portal": "BCP",
+  "area": "RPT",
+  "title": "RPT-04 — Regulatory and national registry exports",
+  "parent_key": "area:RPT",
+  "parent_id": null,
+  "body": "Ministry reports and exports compatible with the national electronic blood accounting system (PINFL, INN/SHIF identifiers), per-unit issue data. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:RPT-05",
+  "portal": "BCP",
+  "area": "RPT",
+  "title": "RPT-05 — Daily session close-out and statutory registers",
+  "parent_key": "area:RPT",
+  "parent_id": null,
+  "body": "End-of-day or end-of-session close-out per site: every checked-in donor has an attendance outcome, booked-but-absent appointments and intents become. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:CTR",
+  "portal": "ADM",
+  "title": "01 CTR — Centre Network Management",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "The platform operator's view of the 14-region hub-and-spoke blood service: registry, onboarding approvals, the policy that says what each facility type may do."
+ },
+ {
+  "key": "feature:CTR-01",
+  "portal": "ADM",
+  "area": "CTR",
+  "title": "CTR-01 — Centre registry and regional structure",
+  "parent_key": "area:CTR",
+  "parent_id": null,
+  "body": "Registry of facilities by type (Republican centre, regional stations, hospital blood departments, departmental stations, private plasma centres). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CTR-02",
+  "portal": "ADM",
+  "area": "CTR",
+  "title": "CTR-02 — Centre onboarding approvals",
+  "parent_key": "area:CTR",
+  "parent_id": null,
+  "body": "Review centre applications and documents, approve or reject, record acceptance of the platform agreement, assign the first administrator and track. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CTR-03",
+  "portal": "ADM",
+  "area": "CTR",
+  "title": "CTR-03 — Centre oversight and data quality",
+  "parent_key": "area:CTR",
+  "parent_id": null,
+  "body": "Cross-centre views of moderation backlog, verification backlog, stale stock, unpublished slots, missing close-outs and unanswered requests. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CTR-04",
+  "portal": "ADM",
+  "area": "CTR",
+  "title": "CTR-04 — Regional coordinator views",
+  "parent_key": "area:CTR",
+  "parent_id": null,
+  "body": "A regional role with aggregated dashboards for all centres in a viloyat, the after-hours escalation step for urgent requests, appeals of centre. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CTR-05",
+  "portal": "ADM",
+  "area": "CTR",
+  "title": "CTR-05 — Facility-type capability policy",
+  "parent_key": "area:CTR",
+  "parent_id": null,
+  "body": "Admin matrix of what each facility type may do on the platform: moderate requests, send appeals and broadcasts, publish stock and need levels, record. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:USR",
+  "portal": "ADM",
+  "title": "02 USR — User Administration and Support",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "Finding and fixing people, and the support desk from day one: directory, identity review and merge, roles, suspensions, organisation verification, the support."
+ },
+ {
+  "key": "feature:USR-01",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-01 — User directory and search",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Search by phone, PINFL, name in either script or Telegram handle; view roles, verification level, consents, flags and an activity summary. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-02",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-02 — Identity review and duplicate merge",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Review flagged identities and name mismatches, verify manually from documents, and merge duplicate accounts sharing a PINFL or document: both. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-03",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-03 — Role assignment and access administration",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Assign and revoke roles globally or scoped to a centre, region or organisation, manage admin roles and break-glass access with mandatory. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-04",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-04 — Suspensions and bans",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Suspend or ban accounts with a reason code, duration, channel notification, defined effects on open pledges, requests, appointments, team memberships. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-05",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-05 — Organisation verification",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Verify organisations from documents, grant permissions (host drives, run teams, manage volunteers), display verified badges and revoke when needed. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-06",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-06 — Support inbox and console",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "A support contact route from launch (Telegram support chat, email and a web form) with ticket IDs and a minimal inbox, plus the console: user lookup. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-07",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-07 — Help centre, complaints handling and SLAs",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Help articles, contact routes by purpose (eligibility, app problems, a centre visit, a request), a complaints flow with acknowledgement and response. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-08",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-08 — Feedback surveys and NPS",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Post-donation survey and periodic NPS sent through Telegram, centre-level and national scores, free-text review and a first-timer follow-up. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:USR-09",
+  "portal": "ADM",
+  "area": "USR",
+  "title": "USR-09 — Deceased-user handling",
+  "parent_key": "area:USR",
+  "parent_id": null,
+  "body": "Mark a user deceased from a verified report (relative with document, centre, registry feed) with immediate effects: stop every message on every. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:CFG",
+  "portal": "ADM",
+  "title": "03 CFG — Rules and Platform Configuration",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "Where medical rules, reference data, legal constants, translations, templates, reason codes and rollout flags are edited with versions and effective dates."
+ },
+ {
+  "key": "feature:CFG-01",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-01 — Rule profile editor and simulation",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Edit versioned rule profiles (intervals, caps, thresholds, age and volume rules, quarantine parameters) with effective dates, an approval workflow. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-02",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-02 — Deferral catalogue and questionnaire editor",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Manage coded deferral reasons, duration types, confidentiality classes and four-language copy, questionnaire versions, question codes and their. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-03",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-03 — Reference data and legal constants",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Donation types and products with their attributes, honorary thresholds (40/60), the regular-donor threshold (3 in 12 months), MROT and BRV values. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-04",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-04 — Localisation workbench",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Translation management for UI strings and content with missing-translation reports, alphabet variants, a glossary of legal terms and export/import. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-05",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-05 — Notification templates and channel settings",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Template editor with preview, sensitivity classes, GSM-7 validation, SMS sender names and approved templates, Telegram bot texts, quiet hours. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-06",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-06 — Feature flags, kill switches and regional rollout",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "Enable features per region and per centre for a staged launch (Tashkent plus one or two regions first), with admin kill switches for the abuse-prone. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CFG-07",
+  "portal": "ADM",
+  "area": "CFG",
+  "title": "CFG-07 — Operational reason-code catalogues",
+  "parent_key": "area:CFG",
+  "parent_id": null,
+  "body": "One versioned, four-language owner for the coded reasons several features rely on: request rejection and transfer, request closure, report reasons. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:GMA",
+  "portal": "ADM",
+  "title": "04 GMA — Gamification Administration and Recognition Ops",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "Definitions and governance for everything that motivates donors (badges, tiers, leaderboards, campaigns, referrals, teams) and the recognition operations."
+ },
+ {
+  "key": "feature:GMA-01",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-01 — Badge and achievement definitions",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Create badges with criteria (counts, streaks measured against eligibility, windows, centre loyalty, request response, segment criteria by group, Rh). (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-02",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-02 — Tiers and award ladders",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Configure tier thresholds and names with optional gender-adjusted thresholds and the paid-donation display rule; milestone items, delivery methods. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-03",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-03 — Leaderboard configuration and moderation",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Enable scopes (down to district and mahalla) and periods, minimum-participant thresholds and cell-size suppression for every public list, exclusion. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-04",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-04 — Honorary donor nomination management",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "National consolidation of centre nominations (RPT-03): de-duplication across centres, verification of pre-platform history, capture of the donor's. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-05",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-05 — Partner offers, points and souvenir catalogue",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Partners, offers with validity, regions, limits and promo codes, transport-code budgets, souvenir stock and a fulfilment queue, points rules. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-06",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-06 — Campaign badge and bonus rules",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Badge windows, bonus rules and targeting attached to a campaign or shortage declared in CNT-03, with results reporting; the calendar and alerts. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-07",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-07 — Referral, team and league administration",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Referral contest periods and prizes, team verification and merges, league seasons, awards and fraud review. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:GMA-08",
+  "portal": "ADM",
+  "area": "GMA",
+  "title": "GMA-08 — Donation evidence verification (platform queue)",
+  "parent_key": "area:GMA",
+  "parent_id": null,
+  "body": "Platform-side queue for self-reported donations that no centre on the platform can verify (closed or unknown centres, pre-platform history): reviewer. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "area:CNT",
+  "portal": "ADM",
+  "title": "05 CNT — Content and Communications",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "Public content, banners, the national campaign calendar with shortage alerts, the emergency mode for mass-casualty events, and the kits and stories."
+ },
+ {
+  "key": "feature:CNT-01",
+  "portal": "ADM",
+  "area": "CNT",
+  "title": "CNT-01 — Knowledge base and public content CMS",
+  "parent_key": "area:CNT",
+  "parent_id": null,
+  "body": "Articles in four languages with versioning, medical review and a publishing workflow, categories, redirects and preview; deferral content stays. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CNT-02",
+  "portal": "ADM",
+  "area": "CNT",
+  "title": "CNT-02 — Banners, announcements and home curation",
+  "parent_key": "area:CNT",
+  "parent_id": null,
+  "body": "Site-wide and regional banners with validity, emergency announcements, impersonation warnings, home-page widget order and bot announcement posts. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CNT-03",
+  "portal": "ADM",
+  "area": "CNT",
+  "title": "CNT-03 — Campaign calendar and national alerts",
+  "parent_key": "area:CNT",
+  "parent_id": null,
+  "body": "National calendar (14 June, the monthly Donor Week, the national monthly campaign), declaration and clearing of national shortage alerts with level. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CNT-04",
+  "portal": "ADM",
+  "area": "CNT",
+  "title": "CNT-04 — Media kits, stories and newsletters",
+  "parent_key": "area:CNT",
+  "parent_id": null,
+  "body": "Downloadable kits and sector packs, donor and recipient stories, thank-you letters and segmented newsletters with tracking. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:CNT-05",
+  "portal": "ADM",
+  "area": "CNT",
+  "title": "CNT-05 — Mass-casualty emergency mode",
+  "parent_key": "area:CNT",
+  "parent_id": null,
+  "body": "A declared regional emergency (earthquake, major accident) switches to pre-agreed rules: contact caps lifted for specified groups, 'do not all come. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:TRS",
+  "portal": "ADM",
+  "title": "06 TRS — Trust and Moderation Operations",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "The operator's moderation desk: reports and held content, national request oversight and routing, fraud and impersonation investigation, and later the intake."
+ },
+ {
+  "key": "feature:TRS-01",
+  "portal": "ADM",
+  "area": "TRS",
+  "title": "TRS-01 — Global moderation queue",
+  "parent_key": "area:TRS",
+  "parent_id": null,
+  "body": "Triage of reports, auto-held content, escalated and capped-resubmission requests with an SLA, actions. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:TRS-02",
+  "portal": "ADM",
+  "area": "TRS",
+  "title": "TRS-02 — Request oversight and cross-centre routing",
+  "parent_key": "area:TRS",
+  "parent_id": null,
+  "body": "View all requests nationally, own every reassignment and transfer between centres, handle hospitals without a serving centre, act as the final. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:TRS-03",
+  "portal": "ADM",
+  "area": "TRS",
+  "title": "TRS-03 — Fraud, scam and impersonation investigation",
+  "parent_key": "area:TRS",
+  "parent_id": null,
+  "body": "Pattern views (phone reuse, cloned stories, rapid pledge and no-show cycles, repeat unknown-relation replacement donors), blocklists for phones. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:TRS-05",
+  "portal": "ADM",
+  "area": "TRS",
+  "title": "TRS-05 — External request intake from social channels",
+  "parent_key": "area:TRS",
+  "parent_id": null,
+  "body": "Operations tooling to capture 'qon kerak' posts circulating in Telegram groups and social media. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:PRA",
+  "portal": "ADM",
+  "title": "07 PRA — Privacy and Compliance Administration",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "The admin workflows behind the PRV primitives: legal texts and consent versions, data-subject requests, legal agreements, disclosure requests, breaches."
+ },
+ {
+  "key": "feature:PRA-01",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-01 — Consent texts, terms and privacy notices management",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Versioned consent texts, terms, privacy notices, community rules and scam warnings in four languages with effective dates, diff view, approver. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRA-02",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-02 — Data-subject request console, legal hold and retention monitoring",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Tracking of access, correction, objection, export and deletion requests against statutory deadlines with the machine-readable export, legal hold. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRA-03",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-03 — Legal agreements and undertakings register",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Versioned platform terms and a data-processing or joint-operator agreement accepted by a centre's authorised person at onboarding, a per-role. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRA-04",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-04 — Authority and third-party disclosure request register",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Intake and tracking of inbound requests for user data from police, prosecutors, courts, the Ministry, hospitals or employers: legal-basis check. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRA-05",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-05 — Security incident and personal-data breach register",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Log incidents (unauthorised access, lost device with a call list, misdirected health-related message, staff over-access, vendor breach), classify. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:PRA-06",
+  "portal": "ADM",
+  "area": "PRA",
+  "title": "PRA-06 — Access review and sensitive-access anomaly alerts",
+  "parent_key": "area:PRA",
+  "parent_id": null,
+  "body": "Quarterly recertification where each centre admin and the platform admin confirm their active staff list. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "area:ANA",
+  "portal": "ADM",
+  "title": "08 ANA — Analytics and Reporting",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "National and regional numbers against the 2030 targets, funnel, retention and trust-and-safety analytics, comparisons with cell-size suppression, and exports."
+ },
+ {
+  "key": "feature:ANA-01",
+  "portal": "ADM",
+  "area": "ANA",
+  "title": "ANA-01 — National dashboard",
+  "parent_key": "area:ANA",
+  "parent_id": null,
+  "body": "Donations per 1,000 by region, registered and active donors, requests fulfilled and time to first pledge, stock days and need levels by region. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ANA-02",
+  "portal": "ADM",
+  "area": "ANA",
+  "title": "ANA-02 — Funnel, retention, effectiveness and trust-and-safety analytics",
+  "parent_key": "area:ANA",
+  "parent_id": null,
+  "body": "Registration to first donation to regular donor funnel, retention cohorts, lifecycle-journey and requester-conversion uplift, no-show and deferral. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ANA-03",
+  "portal": "ADM",
+  "area": "ANA",
+  "title": "ANA-03 — Regional and centre comparison reports",
+  "parent_key": "area:ANA",
+  "parent_id": null,
+  "body": "League tables of centres and regions on agreed KPIs, scheduled reports to the Ministry and regional authorities and export, with minimum cell-size. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:ANA-04",
+  "portal": "ADM",
+  "area": "ANA",
+  "title": "ANA-04 — Data exports and open data",
+  "parent_key": "area:ANA",
+  "parent_id": null,
+  "body": "Anonymised CSV and API exports, an open statistics feed and public embeddable widgets, all under the suppression rules. (Priority: V2. Full PRD is being published.)"
+ },
+ {
+  "key": "area:OPS",
+  "portal": "ADM",
+  "title": "09 OPS — Operations, Integrations and Audit",
+  "parent_key": "portal:ADM",
+  "parent_id": "65964",
+  "body": "Running the platform day to day: delivery monitoring with cost by encoding, integration health, the audit viewer, data migration and incident communication."
+ },
+ {
+  "key": "feature:OPS-01",
+  "portal": "ADM",
+  "area": "OPS",
+  "title": "OPS-01 — Audit log viewer and compliance reports",
+  "parent_key": "area:OPS",
+  "parent_id": null,
+  "body": "Search the audit trail by actor, subject, action and configuration object, produce per-donor data-access reports and export for compliance reviews. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OPS-02",
+  "portal": "ADM",
+  "area": "OPS",
+  "title": "OPS-02 — Notification delivery monitoring",
+  "parent_key": "area:OPS",
+  "parent_id": null,
+  "body": "Delivery and failure rates per channel and template, SMS cost tracking per encoding and per centre budget, bounce handling, numbers marked foreign. (Priority: MVP. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OPS-03",
+  "portal": "ADM",
+  "area": "OPS",
+  "title": "OPS-03 — Integration management",
+  "parent_key": "area:OPS",
+  "parent_id": null,
+  "body": "Configure and monitor SMS gateways, the Telegram bots, the maps provider and, when enabled, OneID/MyID, health-platform and registry integrations. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OPS-04",
+  "portal": "ADM",
+  "area": "OPS",
+  "title": "OPS-04 — Data import and migration tools",
+  "parent_key": "area:OPS",
+  "parent_id": null,
+  "body": "Import centre lists, hospital directories, legacy donor registries and historical donations with matching, reconciliation reports and rollback. (Priority: V1. Full PRD is being published.)"
+ },
+ {
+  "key": "feature:OPS-05",
+  "portal": "ADM",
+  "area": "OPS",
+  "title": "OPS-05 — System status and incident communications",
+  "parent_key": "area:OPS",
+  "parent_id": null,
+  "body": "Status page, maintenance mode with user messaging and incident banners across portals and the bots. (Priority: V1. Full PRD is being published.)"
+ }
+]

@@ -1,0 +1,550 @@
+<p><em>Part of <strong>00 Glossary, personas, roles and conventions</strong>. Section numbers are those of the full document 00-glossary-and-roles.md; cite them as before (for example [00 §4.1]).</em></p>
+<h2>4. Part C — Roles and permissions</h2>
+<p>This part is the role model that <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> turns into a PRD and that every portal enforces. Role keys, the identity level each role needs and the permission matrix are written here once; PRDs cite them (<code>[00 role centre_moderator]</code>, <code>[00 §4.6 M29]</code>) and do not restate them. Role keys and splits marked (proposed) are not in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> as written and need its confirmation.</p>
+<h3>4.1 How roles work</h3>
+<ol>
+<li><strong>Role key.</strong> A role is named by a stable snake_case key such as <code>centre_registrar</code>. PRDs use the key; display names in four languages come from the multilingual content model (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66303"><code>LOC-03</code></a>), and section 4.3 gives working Uzbek and Russian names.</li>
+<li><strong>Assignment and scope.</strong> A role assignment gives one role to one account inside one scope, optionally until an expiry date (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>). Scopes are: self; one object (a request, a replacement case, a dependant, a team, an event or shift); an organisation; a hospital department; one or more sites of a centre; a whole centre; a viloyat (or Karakalpakstan, or Tashkent city); national. The states of an assignment are those of <code>role_assignment</code> in <code>02-lifecycles</code> (owner <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>).</li>
+<li><strong>Several roles, one account.</strong> One account may hold several assignments (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>). The person&#39;s rights are the union of their assignments, and the safeguards of section 4.7 apply to every action.</li>
+<li><strong>Contextual and assigned roles.</strong> <code>requester</code>, <code>family_proxy</code>, <code>team_champion</code>, <code>org_lead</code> and <code>event_volunteer</code> arise from an action on an object: submitting or claiming a request, creating a dependant profile, a team or an organisation, signing up for a shift. Centre, regional, hospital and platform roles are invited, accepted with an undertaking and assigned by an administrator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418"><code>USR-03</code></a>).</li>
+<li><strong>Statuses are not roles.</strong> Prospective, first-time, lapsed, regular, Faxriy and rare donor, &quot;deferred&quot; and &quot;verified&quot; are statuses of a person or a record (section 2, <code>02-lifecycles</code>). They change what a person sees and is offered; they never grant a permission.</li>
+<li><strong>Caps above roles.</strong> The capability policy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735"><code>CTR-05</code></a>) caps what a centre&#39;s roles may do by facility type, for example no request moderation at a private plasma centre by default (<code>OD-04</code>). Feature flags and kill switches (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815"><code>CFG-06</code></a>) block actions whatever the role [02 R-7].</li>
+<li><strong>Medical authority.</strong> Only <code>centre_physician</code> records medical decisions; the rules engine and donor self-assessment stay advisory ([02 R-11], <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313"><code>RUL-01</code></a>).</li>
+<li><strong>Staff safeguards.</strong> Every centre, regional, hospital and platform role needs an accepted undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>) and a second factor (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057"><code>ACC-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>). Every read of personal data and every change is audited (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557479"><code>PRV-03</code></a>).</li>
+<li><strong>Own account.</strong> Every account holder, whatever their roles, manages their own account, sign-in, identity level, preferences, consents, inbox, reports and block list (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495"><code>ACC-06</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66287"><code>NTF-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819249"><code>NTF-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465"><code>PRV-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819329"><code>SAF-02</code></a>). The matrix in section 4.6 lists rights over shared objects and other people&#39;s data only.</li>
+<li><strong>Visibility inside a capability.</strong> The matrix says which capability a role may use. Which fields the role sees inside it is decided by <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447"><code>PRV-02</code></a> and by the &quot;Visible to whom&quot; columns of <code>02-lifecycles</code>.</li>
+</ol>
+<h3>4.2 Identity levels</h3>
+<p><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a> defines the levels and <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a> adds state verification at V1. The level belongs to the account (<code>identity_level</code> in <code>02-lifecycles</code> §8.4, whose display names this table uses). An account whose identity is disputed is in <code>identity_level.under_review</code> and acts as level 0 for gated actions until the review ends. Each role in section 4.3 states the minimum level its holder needs; some capabilities inside a role need a higher level than the role itself.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>How it is reached</th>
+<th>From</th>
+<th>What it unlocks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Phone only (<code>identity_level.level_0</code>)</td>
+<td>A phone number confirmed by a one-time code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>); non-+998 numbers through Telegram-linked verification</td>
+<td>MVP</td>
+<td>Registration, the self-check, walk-in intents and bookings, anonymised requests</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Self-declared (<code>identity_level.level_1</code>)</td>
+<td>A self-declared PINFL plus an identity document (passport, ID card, new-format driving licence, foreign passport or citizenship document); foreigners without a PINFL are keyed on the document number (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a>)</td>
+<td>MVP</td>
+<td>Named requests and patient photos (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>), accepting a delegation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>); pledging, receiving certificates and counting toward Faxriy progress (proposed reading of the gates <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025"><code>ACC-03</code></a> lists); every staff, hospital, regional and platform role</td>
+</tr>
+<tr>
+<td>2</td>
+<td>State-verified (<code>identity_level.level_2</code>)</td>
+<td>A one-time OneID login or MyID face check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a>); Bedonor keeps the result, never images or biometric templates</td>
+<td>V1</td>
+<td>Nothing at MVP. From V1: sex and date of birth read from the PINFL replace the declared values, which ends the stricter interval assumption ([01 §3.1] R-INT-08); the electronic-signature route for health-data consent (<code>OD-09</code>); and what section 4.3 marks &quot;2 once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a> is live&quot; ([02 §8.4])</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p>No capability requires level 2 before <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a> is live; a requirement written as &quot;2 once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a> is live&quot; accepts level 1 until then. The former names &quot;Phone-verified&quot; and &quot;Document-declared&quot; are retired (section 2.17).</p>
+<h3>4.3 Role catalogue</h3>
+<p>Every role lists its key, working Uzbek and Russian names, a definition PRDs use verbatim, its scope, the minimum identity level, who grants it and the release in which it first matters.</p>
+<p><strong>Donor and Recipient Portal (DON) and partner roles.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Name (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Scope</th>
+<th>Minimum identity level</th>
+<th>Granted by</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>guest</code></td>
+<td>Guest (mehmon / гость)</td>
+<td>A person using Bedonor without signing in: public pages, the request board, the self-check, invitation links and the guest request. The role ends when the person registers or claims a guest request.</td>
+<td>Public surfaces</td>
+<td>None; a guest request needs a phone confirmed by a one-time code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>)</td>
+<td>Nobody (default)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>donor</code></td>
+<td>Donor (donor / донор)</td>
+<td>A registered person with a donor profile who plans, books, pledges and donates and holds their own history, documents and recognition. A donor also acts through this role as <code>family_proxy</code>, <code>team_champion</code> or <code>event_volunteer</code> on their own objects.</td>
+<td>Own account and profile</td>
+<td>0 to register, plan and book; 1 to pledge, receive certificates and count toward Faxriy progress (section 4.2)</td>
+<td>Self-registration (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233"><code>ACC-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688290"><code>DPR-01</code></a>); a desk record for an unregistered walk-in (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457"><code>DNR-01</code></a>); a claimed legacy record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819521"><code>DNR-07</code></a>)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>requester</code></td>
+<td>Requester (so&#39;rov muallifi / автор запроса)</td>
+<td>The author or manager of a specific blood request: the patient, a relative, a legal representative, an accepted delegate or a guest who claimed a guest request. Held per request; any account holder becomes the requester of a request they submit, claim or accept. Organisations and hospital departments author requests through <code>org_lead</code> and <code>hospital_dept_user</code>, and desk staff through their centre roles (section 2.1 Requester).</td>
+<td>Own requests and their replacement cases</td>
+<td>0 for an anonymised request; 1 to name the patient or show a photo (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041"><code>PRV-05</code></a>) and to accept a delegation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>)</td>
+<td>Submitting or claiming a request (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351"><code>REQ-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386"><code>MOD-06</code></a>); accepting a delegation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688338"><code>REQ-03</code></a>)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>family_proxy</code></td>
+<td>Proxy (ishonchli vakil / доверенное лицо)</td>
+<td>A verified account that creates and manages dependant profiles: books, receives reminders, documents and recognition on the dependant&#39;s behalf. Uses the <code>donor</code> column of the matrix on each dependant&#39;s profile; the two ledgers stay separate.</td>
+<td>Own dependants</td>
+<td>1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a> asks for a verified account)</td>
+<td>Creating a dependant profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a>)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>team_champion</code></td>
+<td>Team champion (jamoa sardori / капитан команды)</td>
+<td>The donor who creates and manages a team: members, sub-teams, pledges and the link to a request.</td>
+<td>Own teams</td>
+<td>1 (proposed)</td>
+<td>Creating a team (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>org_lead</code></td>
+<td>Organisation lead (tashkilot rahbari / руководитель организации на платформе)</td>
+<td>Runs an organisation&#39;s presence: profile, members, drive requests, teams, volunteer pools and, under a confidentiality undertaking, the roster of its events; books or registers intents on behalf of members. The inventory says &quot;organisation coordinator&quot;.</td>
+<td>Own organisation and its events</td>
+<td>1, plus organisation verification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66751"><code>USR-05</code></a>) and the undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>) before any roster access</td>
+<td>Registering the organisation (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66335"><code>ACC-09</code></a>); further leads invited by an existing lead (proposed)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>event_volunteer</code></td>
+<td>Event volunteer (tadbir ko&#39;ngillisi / волонтёр акции)</td>
+<td>Works a non-medical shift at a mobile session or drive (registration desk, navigation, refreshments, photo, Telegram outreach); sees the roster only when the shift needs it.</td>
+<td>Own shifts</td>
+<td>0 to sign up; 1 and the undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>) for roster access</td>
+<td>A shift sign-up accepted by the event&#39;s <code>centre_coordinator</code> or <code>org_lead</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623298"><code>DRV-08</code></a>)</td>
+<td>V1</td>
+</tr>
+<tr>
+<td><code>hospital_dept_user</code></td>
+<td>Hospital department user (shifoxona bo&#39;limi foydalanuvchisi / пользователь отделения больницы)</td>
+<td>A verified representative of a clinical department who posts and manages the department&#39;s requests, confirms that a patient case exists and follows credited units and the remaining quota. Works in a department workspace reached through the web portal (proposed); the features stay in <code>HOS</code>.</td>
+<td>Own department</td>
+<td>1, plus department verification (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>), the undertaking (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>) and a second factor (proposed)</td>
+<td>The serving centre&#39;s <code>centre_admin</code>, or <code>platform_admin</code> for a hospital without a serving centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>)</td>
+<td>V1</td>
+</tr>
+</tbody></table>
+<p><strong>Blood Center Portal (BCP) roles.</strong> All are invited and granted as the table shows (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786513"><code>ACC-08</code></a>), need identity level 1, an accepted undertaking and a second factor, and are scoped to one or more sites of one centre unless the table says otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Name (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Scope</th>
+<th>Minimum identity level</th>
+<th>Granted by</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>centre_registrar</code></td>
+<td>Registrar (registrator / регистратор)</td>
+<td>Works the desk: identifies and checks in donors, records category and relation, creates walk-in records, staff-created bookings and intents, desk requests and replacement cases, credits pledges and cases, verifies self-reported donations, issues documents and prepares the close-out.</td>
+<td>Sites</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_nurse</code> (proposed)</td>
+<td>Screening and collection nurse (hamshira / медицинская сестра)</td>
+<td>Takes vitals and haemoglobin, performs express typing, prepares the questionnaire review, collects blood, records the attendance outcome and donation, and records adverse reactions. Makes no medical decision. Split from the inventory&#39;s &quot;screener/physician&quot; so that decision rights stay with physicians.</td>
+<td>Sites</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_physician</code></td>
+<td>Centre physician (markaz shifokori; shifokor-terapevt (legal) / врач-терапевт)</td>
+<td>The licensed physician who makes the medical decisions of a visit: accept, defer, refer, override a rule with justification, reinstate. Manages deferrals, positive results, look-back and programme qualification, and can do everything <code>centre_nurse</code> does.</td>
+<td>Sites</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_lab</code></td>
+<td>Laboratory staff (laboratoriya xodimi / сотрудник лаборатории)</td>
+<td>Records and imports results, runs confirmatory and retest steps, confirms blood groups at laboratory level and works plasma release and unit withdrawal with inventory. Most of its capabilities arrive with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012"><code>DEF-02</code></a> (V1).</td>
+<td>Sites</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP (assignable), V1 (main use)</td>
+</tr>
+<tr>
+<td><code>centre_inventory</code></td>
+<td>Inventory manager (zaxira mas&#39;uli / ответственный за запас компонентов)</td>
+<td>Keeps stock levels and the published need level, expiry, unit status and issue events, and withdraws units for look-back.</td>
+<td>Sites</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_moderator</code></td>
+<td>Centre moderator (so&#39;rovlar moderatori / модератор запросов центра)</td>
+<td>Reviews requests addressed to the centre: verifies, asks for information, approves, rejects and transfers; works replacement cases, desk requests and pledge crediting; may hold the on-call designation.</td>
+<td>The centre for moderation; sites for desk work</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_coordinator</code></td>
+<td>Centre coordinator (markaz koordinatori / координатор центра)</td>
+<td>Runs outreach and organised collection: the outreach composer, call lists, recall and shortage appeals, mobile sessions, drives, typing events and volunteers; writes the contact log. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a> says &quot;coordinator&quot;; some briefs say &quot;outreach&quot;.</td>
+<td>Centre</td>
+<td>1</td>
+<td><code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>centre_admin</code></td>
+<td>Centre administrator (markaz administratori / администратор центра)</td>
+<td>Runs the centre on the platform: profile, sites, settings and policies, slot templates, staff and roles, the on-call rota, KPIs, legacy import, nominations and the verification of departments of the hospitals it serves; usually the director or a deputy.</td>
+<td>Whole centre</td>
+<td>1</td>
+<td>First holder: <code>platform_admin</code> at onboarding (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543"><code>ONB-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241"><code>CTR-02</code></a>); others: a <code>centre_admin</code></td>
+<td>MVP</td>
+</tr>
+</tbody></table>
+<p><strong>Regional role.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Name (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Scope</th>
+<th>Minimum identity level</th>
+<th>Granted by</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>regional_coordinator</code></td>
+<td>Regional coordinator (hududiy koordinator / региональный координатор)</td>
+<td>Sees all centres of one viloyat in aggregate, is the second after-hours escalation step, hears appeals of centre rejections, coordinates cross-centre cases and publishes regional honour lists; works in the regional views of the Admin Portal (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786673"><code>CTR-04</code></a>). Which body employs or nominates the coordinator is (unverified).</td>
+<td>One viloyat, Karakalpakstan or Tashkent city</td>
+<td>1, an undertaking and a second factor</td>
+<td><code>platform_admin</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418"><code>USR-03</code></a>)</td>
+<td>V1</td>
+</tr>
+</tbody></table>
+<p><strong>Admin Portal (ADM) roles.</strong> All are held by people working for the platform operator, need identity level 1, an accepted undertaking and a second factor, and have national scope.</p>
+<table>
+<thead>
+<tr>
+<th>Role key</th>
+<th>Name (uz-Latn / ru)</th>
+<th>Definition</th>
+<th>Scope</th>
+<th>Minimum identity level</th>
+<th>Granted by</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>super_admin</code> (proposed)</td>
+<td>Super administrator (bosh administrator / главный администратор)</td>
+<td>Administers platform roles, including <code>platform_admin</code> and <code>compliance_officer</code>, and grants break-glass access; holds no day-to-day duties. Split from the inventory&#39;s &quot;platform admin&quot;.</td>
+<td>National</td>
+<td>1; 2 once <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481"><code>ACC-04</code></a> is live (proposed)</td>
+<td>Two existing super administrators (proposed)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_admin</code></td>
+<td>Platform administrator (platforma administratori / администратор платформы)</td>
+<td>Runs the centre network and configuration: centre registry, onboarding approvals, capability policy, hospital directory, rule profiles and catalogues after medical sign-off, reference data, templates, flags and kill switches, reason codes, gamification definitions, content and national campaigns, integrations and imports; assigns centre first administrators, regional coordinators and the platform roles other than <code>super_admin</code> and <code>compliance_officer</code>.</td>
+<td>National</td>
+<td>1</td>
+<td><code>super_admin</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688418"><code>USR-03</code></a>)</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_moderator</code></td>
+<td>Platform moderator (platforma moderatori / модератор платформы)</td>
+<td>Works the global moderation queue, oversees and routes requests nationally, is the last after-hours escalation step with authority to approve on a centre&#39;s behalf (<code>OD-06</code>), applies sanctions, investigates fraud and impersonation, moderates leaderboards and works the platform evidence queue. <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> says &quot;trust moderator&quot;.</td>
+<td>National</td>
+<td>1</td>
+<td><code>platform_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>support_agent</code></td>
+<td>Support agent (qo&#39;llab-quvvatlash xodimi / специалист поддержки)</td>
+<td>Answers the support inbox and uses the support console: user lookup, delivery log, resend code, phone change with re-verification, unlock, unlink Telegram, open-pledge resolution; handles complaints and reports of deceased users from V1; acts on a user&#39;s behalf only under audit.</td>
+<td>National</td>
+<td>1</td>
+<td><code>platform_admin</code></td>
+<td>MVP</td>
+</tr>
+<tr>
+<td><code>platform_analyst</code> (proposed)</td>
+<td>Analyst (tahlilchi / аналитик)</td>
+<td>Builds national, regional and centre analytics and scheduled reports from aggregated, suppressed data; never sees record-level personal data and sends no messages. Not in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>.</td>
+<td>National, aggregates only</td>
+<td>1</td>
+<td><code>platform_admin</code></td>
+<td>V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410"><code>ANA-01</code></a>); before that <code>platform_admin</code> exports the national counters of <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197060"><code>RPT-01</code></a></td>
+</tr>
+<tr>
+<td><code>compliance_officer</code> (proposed)</td>
+<td>Compliance officer (muvofiqlik mas&#39;uli / комплаенс-офицер)</td>
+<td>Owns legal texts and consent versions, the agreements and undertakings register, data-subject and disclosure requests, the breach register, access reviews and the audit viewer; approves minimised exports. The key replaces <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>&#39;s &quot;privacy officer&quot; because the duties also cover agreements, disclosures and access reviews.</td>
+<td>National</td>
+<td>1</td>
+<td><code>super_admin</code> (proposed, so that compliance does not depend on the administrators it reviews)</td>
+<td>MVP (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786721"><code>PRA-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>), V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377"><code>PRA-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721393"><code>PRA-04</code></a>..<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721425"><code>PRA-06</code></a>)</td>
+</tr>
+</tbody></table>
+<h3>4.4 Designations</h3>
+<p>A designation is a marker on an existing role assignment that adds one duty; it is not a role and grants nothing outside the role it sits on.</p>
+<table>
+<thead>
+<tr>
+<th>Designation</th>
+<th>Held on</th>
+<th>What it adds</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physician in charge (mas&#39;ul shifokor / ответственный врач смены)</td>
+<td><code>centre_physician</code></td>
+<td>Signs off a site&#39;s daily or session close-out, after which the records lock</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657"><code>RPT-05</code></a></td>
+</tr>
+<tr>
+<td>On-call moderator (navbatchi moderator / дежурный модератор)</td>
+<td><code>centre_moderator</code></td>
+<td>Receives urgent requests outside the centre&#39;s moderation hours as the first escalation step</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a>, <code>OD-06</code></td>
+</tr>
+<tr>
+<td>First centre administrator</td>
+<td><code>centre_admin</code></td>
+<td>Is invited when the centre is onboarded and completes the onboarding checklist to go-live</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543"><code>ONB-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754241"><code>CTR-02</code></a></td>
+</tr>
+<tr>
+<td>Authorised signatory</td>
+<td><code>centre_admin</code></td>
+<td>Accepts the platform terms and the data-processing or joint-operator agreement for the centre; as facility director signs the Donor guvohnomasi (Regulation 2556 Art. 40)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623394"><code>PRA-03</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543"><code>ONB-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687"><code>DNR-06</code></a></td>
+</tr>
+<tr>
+<td>Second approver</td>
+<td><code>centre_admin</code> or <code>centre_physician</code>, never the person who made the entry</td>
+<td>Approves corrections and reversals of donation records after the close-out</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226"><code>SHD-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786641"><code>DNR-04</code></a></td>
+</tr>
+<tr>
+<td>Outreach approver</td>
+<td><code>centre_admin</code></td>
+<td>Approves centre outreach that the centre&#39;s approval rules or the recipient threshold require</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819473"><code>OUT-01</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a></td>
+</tr>
+<tr>
+<td>Mobile team member</td>
+<td>Any centre role</td>
+<td>Works a mobile session under their own roles, scoped to the session&#39;s site; records offline under <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a> from V1</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154"><code>SCH-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819441"><code>SCH-07</code></a></td>
+</tr>
+<tr>
+<td>Attesting physician</td>
+<td><code>hospital_dept_user</code></td>
+<td>A treating physician who attests that a department request or case is genuine</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688194"><code>HOS-02</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622930"><code>HOS-03</code></a></td>
+</tr>
+<tr>
+<td>Broadcast co-approver</td>
+<td><code>platform_admin</code></td>
+<td>Gives the second approval of national or above-threshold broadcasts</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688258"><code>NTF-05</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783"><code>CNT-03</code></a></td>
+</tr>
+<tr>
+<td>Evidence reviewer</td>
+<td><code>platform_moderator</code></td>
+<td>Is the assigned reviewer of an item in the platform evidence queue</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688450"><code>GMA-08</code></a></td>
+</tr>
+<tr>
+<td>Disclosure approvers</td>
+<td><code>compliance_officer</code> with a second approver from <code>super_admin</code> or <code>platform_admin</code> (proposed)</td>
+<td>Give the two-person approval of an authority or third-party disclosure</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721393"><code>PRA-04</code></a></td>
+</tr>
+<tr>
+<td>Ambassador</td>
+<td><code>donor</code></td>
+<td>Joins the ambassador programme with initiatives and &quot;people brought&quot; metrics; reviewed by a community manager, a duty <code>platform_admin</code> holds until a role is defined (proposed)</td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623138"><code>GRW-07</code></a> (V2)</td>
+</tr>
+</tbody></table>
+<h3>4.5 Names used in the inventory and retired actor codes</h3>
+<p>The inventory (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a>) names roles differently from the role keys, and early drafts of <code>02-lifecycles</code> used short actor codes that are now retired: <code>02-lifecycles</code> §1.3 writes the role keys, plus <code>invitee</code> and <code>system</code>, which are not roles. PRDs write the role key; this table maps every other name to it, and section 2.17 lists the retired names as words to avoid.</p>
+<table>
+<thead>
+<tr>
+<th>Name in <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819281"><code>ACC-07</code></a> or <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754097"><code>ONB-04</code></a></th>
+<th>Retired actor code</th>
+<th>Role key used in <code>02-lifecycles</code> §1.3</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>—</td>
+<td>—</td>
+<td><code>guest</code></td>
+<td></td>
+</tr>
+<tr>
+<td>donor</td>
+<td>—</td>
+<td><code>donor</code></td>
+<td>A proxy acting for a dependant is <code>family_proxy</code> (V1)</td>
+</tr>
+<tr>
+<td>requester</td>
+<td>—</td>
+<td><code>requester</code></td>
+<td>Includes an accepted delegate</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td><code>invitee</code> (not a role)</td>
+<td>A holder of a request&#39;s family invitation link or code who acts as <code>guest</code> or <code>donor</code> (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576"><code>REQ-05</code></a>)</td>
+</tr>
+<tr>
+<td>organisation coordinator</td>
+<td><code>org_coordinator</code></td>
+<td><code>org_lead</code></td>
+<td>Section 2.1 Organisation lead</td>
+</tr>
+<tr>
+<td>event volunteer</td>
+<td><code>volunteer</code></td>
+<td><code>event_volunteer</code></td>
+<td></td>
+</tr>
+<tr>
+<td>hospital department user</td>
+<td><code>hospital_user</code></td>
+<td><code>hospital_dept_user</code></td>
+<td></td>
+</tr>
+<tr>
+<td>centre registrar; registrar</td>
+<td><code>registrar</code></td>
+<td><code>centre_registrar</code></td>
+<td></td>
+</tr>
+<tr>
+<td>screener/physician</td>
+<td><code>physician</code></td>
+<td><code>centre_physician</code>; <code>centre_nurse</code> (proposed)</td>
+<td>Nurses who screen and collect without deciding hold <code>centre_nurse</code></td>
+</tr>
+<tr>
+<td>lab</td>
+<td><code>lab</code></td>
+<td><code>centre_lab</code></td>
+<td></td>
+</tr>
+<tr>
+<td>inventory manager; inventory</td>
+<td><code>inventory</code></td>
+<td><code>centre_inventory</code></td>
+<td></td>
+</tr>
+<tr>
+<td>request moderator; moderator</td>
+<td><code>moderator</code></td>
+<td><code>centre_moderator</code></td>
+<td>Includes the on-call designation</td>
+</tr>
+<tr>
+<td>coordinator</td>
+<td>—</td>
+<td><code>centre_coordinator</code></td>
+<td>Outreach, sessions and events</td>
+</tr>
+<tr>
+<td>centre admin; admin</td>
+<td>—</td>
+<td><code>centre_admin</code></td>
+<td></td>
+</tr>
+<tr>
+<td>regional coordinator</td>
+<td>—</td>
+<td><code>regional_coordinator</code></td>
+<td></td>
+</tr>
+<tr>
+<td>platform admin</td>
+<td>—</td>
+<td><code>platform_admin</code>; <code>super_admin</code> (proposed)</td>
+<td>Role administration and break-glass move to <code>super_admin</code></td>
+</tr>
+<tr>
+<td>trust moderator</td>
+<td><code>trust_moderator</code></td>
+<td><code>platform_moderator</code></td>
+<td><a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721297"><code>MOD-07</code></a> and <code>OD-06</code> say &quot;platform moderator&quot;</td>
+</tr>
+<tr>
+<td>support</td>
+<td><code>support</code></td>
+<td><code>support_agent</code></td>
+<td></td>
+</tr>
+<tr>
+<td>privacy officer</td>
+<td><code>privacy_officer</code></td>
+<td><code>compliance_officer</code> (proposed)</td>
+<td></td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td><code>platform_analyst</code> (proposed)</td>
+<td>New</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td><code>system</code> (not a role)</td>
+<td>An automatic rule, count or timer</td>
+</tr>
+<tr>
+<td>team champion (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511"><code>GRW-02</code></a>)</td>
+<td>—</td>
+<td><code>team_champion</code></td>
+<td></td>
+</tr>
+<tr>
+<td>proxy (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592"><code>DPR-09</code></a>)</td>
+<td>—</td>
+<td><code>family_proxy</code></td>
+<td></td>
+</tr>
+</tbody></table>

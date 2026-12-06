@@ -1,0 +1,736 @@
+<p>Draft of 13 October 2026, built on docs/research (uzbekistan-context first); gaps checked the same day against Golden Pages, the dhp.uz FHIR guide, lex.uz and Wikipedia.</p>
+<h2>How to use this document</h2>
+<p>PRDs cite this page instead of restating country facts, in the citation format of 00-glossary-and-roles.md §5.5, for example [03 §5]. Values the state can change, such as BRV, minimum wage, thresholds and holiday dates, seed reference data (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a>) or the rule profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313">RUL-01</a>) and never live in PRD prose. Tags [U1] to [U15] mark unverified facts listed in §14; a PRD relying on one cites the tag as [03 U5] and keeps the value configurable. OD-nn refers to the open decisions register (document 04). Architecture is out of scope.</p>
+<h2>1. Legal basis and product implications</h2>
+<table>
+<thead>
+<tr>
+<th>Act</th>
+<th>What it sets</th>
+<th>Product implications</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Law 402-II &quot;On donation of blood and its components&quot; (2002, last amended 30.12.2025)</td>
+<td>Voluntary donation (Art. 4); free (begʻaraz) or paid (pulli), autologous allowed (Art. 8); 18+ after a free examination (Art. 9); at most 5 donations a year, 500 ml plus 40 ml samples (Art. 19); employers release donors (Art. 15); NGOs may recruit (Art. 16)</td>
+<td>Free or paid basis on every ledger record (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688226">SHD-05</a>); under-18 registration blocked (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819233">ACC-01</a>); caps in the rule profile (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622978">RUL-02</a>); organisations recruit, centres collect</td>
+</tr>
+<tr>
+<td>Ministry of Health Regulation 2556 (registered 15.01.2014, amended 2016 and 2022)</td>
+<td>Documents (Art. 12), thresholds (Arts. 23-24), intervals and volumes (Arts. 36, 43, 46-47), questionnaire and contraindications (Apps. 1-2), certificates (Arts. 40, 42); donor cards kept 50 years, other records 5 (Art. 17)</td>
+<td>Rule profile citing articles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819313">RUL-01</a> to <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819345">RUL-06</a>); statutory registers (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786657">RPT-05</a>); centre records outlive account deletion (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>)</td>
+</tr>
+<tr>
+<td>Cabinet Resolution 202 (23.07.2014), Law Art. 21, ZRU-1041 (2025)</td>
+<td>Faxriy donor: 40 free whole-blood or 60 free component donations, paid excluded, foreigners eligible, awarded once by ministerial order, badge on 14 June; 15 BRV, leave when convenient, free urban transport except route taxis, sanatorium priority</td>
+<td>Exact counters and application-ready state (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623106">GAM-06</a>); nominations (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623234">RPT-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>)</td>
+</tr>
+<tr>
+<td>Presidential Resolution PP-348 (09.08.2022)</td>
+<td>Meal allowance 3% of minimum wage; 3+ donations a year earn free hospital blood for the donor and close relatives; no hazardous work on the donation day and the next; Donor Week each second week of the month; live stock and a &quot;your blood was used&quot; notice within 5 days; tickets and sport passes as rewards</td>
+<td>Regular-donor status (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a>); benefits (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010">DPR-06</a>); impact message (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721233">LCY-04</a>); need indicator (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66655">STK-02</a>); campaigns (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>); non-cash perks only (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196964">GRW-06</a>)</td>
+</tr>
+<tr>
+<td>Presidential Resolution PP-19 (20.01.2026)</td>
+<td>2030 targets: 900,000 donors, 1 million donations a year, 30 per 1,000; more mobile collection; two-stage ELISA plus PCR and unified SOPs from 01.10.2026; electronic blood-products accounting from 01.03.2027</td>
+<td>Targets (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623410">ANA-01</a>); mobile venues (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>); two-stage results (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197012">DEF-02</a>); PINFL and INN/SHIF keys, no rival ordering system (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197092">RPT-04</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688242">HOS-05</a>)</td>
+</tr>
+<tr>
+<td>Labor Code ZRU-798 Art. 283; Law Art. 20</td>
+<td>Paid release on examination and donation days, plus a paid rest day after each donation (attachable to leave; replaced when the donation falls on leave, a weekend or a holiday); students and military too</td>
+<td>Employer certificate with both dates (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66687">DNR-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623010">DPR-06</a>)</td>
+</tr>
+<tr>
+<td>Personal Data Law ZRU-547 (2019)</td>
+<td>Health is special data (Art. 25): written or electronic-document consent, withdrawn the same way; parental consent for minors (Art. 21); State Register filing, purpose-bound deletion, access, correction, 3-day notice of transfers to third parties (Art. 31); since 26.03.2026 only biometric, genetic and telecom-user data must stay in-country (Art. 27-1); regulator: State Personalization Center</td>
+<td>Tiered consent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786465">PRV-01</a>, OD-09); deletion from launch (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557495">ACC-06</a>); transfer notices (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721377">PRA-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>); State Register filing gates launch (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753889">PRV-04</a>); no biometrics held (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>); hosting and processors set by legal (OD-14)</td>
+</tr>
+<tr>
+<td>Health Law 265-I Art. 45</td>
+<td>Medical secrecy (tibbiy sir) covers seeking care, health status and diagnosis; disclosure without consent only in listed cases</td>
+<td>Visibility rules (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557447">PRV-02</a>); no diagnosis on requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66351">REQ-01</a>); content-free health messages (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>); deferral reasons stay with the issuing centre (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623186">DEF-01</a>, OD-05)</td>
+</tr>
+</tbody></table><div data-type="extension" data-extension-key="toc" data-extension-type="com.atlassian.confluence.macro.core" data-parameters='{"macroParams":{"minLevel":{"value":"2"},"maxLevel":{"value":"3"}},"macroMetadata":{"schemaVersion":{"value":"1"},"title":"Table of Contents"}}'></div>
+<p>Constants for <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a> (BRV and MROT per buxgalter.uz):</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BRV (base calculation amount)</td>
+<td>440,000 soʻm from 01.09.2026 (412,000 before)</td>
+</tr>
+<tr>
+<td>MROT (minimum wage)</td>
+<td>1,360,000 soʻm from 01.09.2026 (1,271,000 before)</td>
+</tr>
+<tr>
+<td>Meal allowance</td>
+<td>3% of MROT, about 40,800 soʻm [U2]</td>
+</tr>
+</tbody></table>
+<h2>2. National blood service</h2>
+<p>The Ministry of Health (Sogʻliqni saqlash vazirligi) regulates; the Republican Blood Transfusion Center (RBTC) runs the network and co-owns most OD rows. Counts per Anhor.uz, January 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Count</th>
+<th>Role and platform treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RBTC (Respublika qon quyish markazi), Tashkent, Telegram @SaxiyQahramon</td>
+<td>1</td>
+<td>Collects in Tashkent, runs qonber.uz; in the Tashkent pilot (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66815">CFG-06</a>)</td>
+</tr>
+<tr>
+<td>Regional stations (viloyat qon quyish stansiyasi)</td>
+<td>13</td>
+<td>One per region outside Tashkent city (§3): collect, test, issue, run mobile teams, moderate requests (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196980">MOD-01</a>); mostly no donor system, so Bedonor is the donor record (OD-13)</td>
+</tr>
+<tr>
+<td>Republican stations</td>
+<td>2</td>
+<td>Not identified [U3]</td>
+</tr>
+<tr>
+<td>Hospital blood departments</td>
+<td>13</td>
+<td>Centre sites tied to their hospital (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819393">ONB-03</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>)</td>
+</tr>
+<tr>
+<td>Departmental stations (Railway, Military Clinical Hospital)</td>
+<td>several</td>
+<td>Own facility type (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66735">CTR-05</a>)</td>
+</tr>
+<tr>
+<td>Mobile units, three donors at a time</td>
+<td>13, plus 14 under PP-19</td>
+<td>Sessions are venues (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623154">SCH-05</a>)</td>
+</tr>
+<tr>
+<td>&quot;Qon preparatlari&quot; production enterprise</td>
+<td>1</td>
+<td>Registry entry only</td>
+</tr>
+<tr>
+<td>Private plasma centres (Haemalogic, Haematech)</td>
+<td>2</td>
+<td>Paid plasma, profile only (OD-04)</td>
+</tr>
+<tr>
+<td>Unified Donor Centre (Yagona donorlik markazi; the inventory&#39;s &quot;National Donor Centre&quot;)</td>
+<td>n/a</td>
+<td>The national donor information base of Regulation 2556 Arts. 13 and 41: checked before the questionnaire and told of exclusions by the centres; placement unknown [U3]</td>
+</tr>
+</tbody></table>
+<p>The inventory&#39;s &quot;14 stations&quot; are qonber.uz&#39;s 14 collection points: the RBTC plus 13 regional stations [U3]. Weekday hours: RBTC 08:00-16:00, regional stations 09:00-17:00; Saturdays until 15:00. Stations often list personal email and mobile contacts: expect low digital maturity (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>).</p>
+<h2>3. Regions (reference data)</h2>
+<p>Fourteen first-level units; below them about 175 districts (tuman) and 31 cities (shahar), then about 9,000-10,000 mahallas. ISO 3166-2 codes key the first level; districts take national SOATO codes [U4].</p>
+<table>
+<thead>
+<tr>
+<th>ISO</th>
+<th>Uzbek Latin</th>
+<th>Uzbek Cyrillic</th>
+<th>Russian</th>
+<th>Station city</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UZ-QR</td>
+<td>Qoraqalpogʻiston Respublikasi</td>
+<td>Қорақалпоғистон Республикаси</td>
+<td>Республика Каракалпакстан</td>
+<td>Nukus</td>
+</tr>
+<tr>
+<td>UZ-AN</td>
+<td>Andijon viloyati</td>
+<td>Андижон вилояти</td>
+<td>Андижанская область</td>
+<td>Andijon</td>
+</tr>
+<tr>
+<td>UZ-BU</td>
+<td>Buxoro viloyati</td>
+<td>Бухоро вилояти</td>
+<td>Бухарская область</td>
+<td>Buxoro</td>
+</tr>
+<tr>
+<td>UZ-JI</td>
+<td>Jizzax viloyati</td>
+<td>Жиззах вилояти</td>
+<td>Джизакская область</td>
+<td>Jizzax</td>
+</tr>
+<tr>
+<td>UZ-QA</td>
+<td>Qashqadaryo viloyati</td>
+<td>Қашқадарё вилояти</td>
+<td>Кашкадарьинская область</td>
+<td>Qarshi</td>
+</tr>
+<tr>
+<td>UZ-NW</td>
+<td>Navoiy viloyati</td>
+<td>Навоий вилояти</td>
+<td>Навоийская область</td>
+<td>Navoiy</td>
+</tr>
+<tr>
+<td>UZ-NG</td>
+<td>Namangan viloyati</td>
+<td>Наманган вилояти</td>
+<td>Наманганская область</td>
+<td>Namangan</td>
+</tr>
+<tr>
+<td>UZ-SA</td>
+<td>Samarqand viloyati</td>
+<td>Самарқанд вилояти</td>
+<td>Самаркандская область</td>
+<td>Samarqand</td>
+</tr>
+<tr>
+<td>UZ-SU</td>
+<td>Surxondaryo viloyati</td>
+<td>Сурхондарё вилояти</td>
+<td>Сурхандарьинская область</td>
+<td>Termiz</td>
+</tr>
+<tr>
+<td>UZ-SI</td>
+<td>Sirdaryo viloyati</td>
+<td>Сирдарё вилояти</td>
+<td>Сырдарьинская область</td>
+<td>Guliston</td>
+</tr>
+<tr>
+<td>UZ-TO</td>
+<td>Toshkent viloyati</td>
+<td>Тошкент вилояти</td>
+<td>Ташкентская область</td>
+<td>Chirchiq</td>
+</tr>
+<tr>
+<td>UZ-FA</td>
+<td>Fargʻona viloyati</td>
+<td>Фарғона вилояти</td>
+<td>Ферганская область</td>
+<td>Fargʻona</td>
+</tr>
+<tr>
+<td>UZ-XO</td>
+<td>Xorazm viloyati</td>
+<td>Хоразм вилояти</td>
+<td>Хорезмская область</td>
+<td>Urganch</td>
+</tr>
+<tr>
+<td>UZ-TK</td>
+<td>Toshkent shahri</td>
+<td>Тошкент шаҳри</td>
+<td>город Ташкент</td>
+<td>Toshkent (RBTC)</td>
+</tr>
+</tbody></table>
+<p>The station cities of Qoraqalpogʻiston Respublikasi and of the Qashqadaryo, Surxondaryo, Sirdaryo, Toshkent and Xorazm viloyats come from qonber.uz; the rest are assumed capitals, and Cyrillic spellings need confirming [U4]. The station of Toshkent viloyati is in Chirchiq, not in its seat Nurafshon, so never derive a station from a capital. Karakalpak names come with <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753873">LOC-04</a>.</p>
+<h2>4. Identity</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Format and rules</th>
+<th>Product use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PINFL (JShShIR)</td>
+<td>14 digits, assigned at birth, never changes; on the ID card back (&quot;Shaxsiy raqami&quot;) and passport data page. Digit 1 sex and century (3 or 4: man or woman born in the 1900s; 5 or 6: 2000s), 2-7 birth date DDMMYY, 8-10 region, 11-13 serial, 14 check digit (weights 7-3-1 on digits 1-13, modulo 10; the dhp.uz example 30211975910033 passes) [U1]</td>
+<td>Person key (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>): hard-validate 14 digits; a failed check digit or birth date only prompts a re-check until [U1] is confirmed; derive sex and birth date only at level 2</td>
+</tr>
+<tr>
+<td>Passport and ID card</td>
+<td>2 Latin letters plus 7 digits (AC1234567) for both; ID cards mandatory 2023-2030, old passports void from 01.01.2031</td>
+<td>Level-1 document (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>)</td>
+</tr>
+<tr>
+<td>Other documents</td>
+<td>New-format driving licence, military ID; foreigners&#39; passport, ID card or citizenship document (Regulation 2556 Art. 12)</td>
+<td>Document picker (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819457">DNR-01</a>); foreigners without PINFL are keyed on document number</td>
+</tr>
+<tr>
+<td>OneID (id.egov.uz)</td>
+<td>State single sign-on, open to commercial operators after approval and testing; returns PINFL, passport data, name, birth date, phone, address</td>
+<td>One-time level-2 upgrade (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786481">ACC-04</a>), not a login per action; e-signature route for health consent (OD-09)</td>
+</tr>
+<tr>
+<td>MyID (UZINFOCOM)</td>
+<td>Remote face check against state records; 22 million users; price not public</td>
+<td>Keep only the result; images stay with the processor</td>
+</tr>
+<tr>
+<td>Organisation codes</td>
+<td>INN, 9-digit tax number; SHIF, health facility code of 3 letters and 6 digits (OAA000024)</td>
+<td>Centre and hospital identifiers (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66543">ONB-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819217">HOS-01</a>)</td>
+</tr>
+</tbody></table>
+<h2>5. Phone numbers and SMS</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Format</td>
+<td>+998, 2-digit code, 7 digits (+998 90 123 45 67); store E.164 (+998901234567); accept spaces, dashes, brackets or no +998; landlines (+998 71 in Tashkent) are valid contacts but never receive codes</td>
+</tr>
+<tr>
+<td>Mobile codes (Golden Pages)</td>
+<td>Beeline 90, 91, 92; Ucell 93, 94, 50; Mobiuz 87, 88, 97; Uzmobile 77, 99, 95; Perfectum 98, 80; Humans 33. Keep as reference data; never infer the operator for routing or price [U5]</td>
+</tr>
+<tr>
+<td>Dormant and shared numbers</td>
+<td>Numbers are reissued after inactivity and households share phones [U5]: re-verify dormant numbers (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721057">ACC-05</a>); message bodies reveal nothing sensitive (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>)</td>
+</tr>
+<tr>
+<td>Gateways</td>
+<td>Eskiz.uz (about 85 soʻm per SMS), PlayMobile, OperSMS (transactional 115, promotional 160, untyped 365 soʻm), TextUp, Sayqal; Telegram Gateway codes cost about $0.01, up to 50 times less</td>
+</tr>
+<tr>
+<td>Sender name</td>
+<td>Alphanumeric sender registered per legal entity via the gateway, templates pre-approved [U6]; sender and SMS budget are centre settings (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66607">ONB-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>)</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>oʻ, gʻ, ʼ and Cyrillic are outside GSM-7, cutting a segment from 160 to 70 characters: each template gets a plain-apostrophe Latin variant (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>); Cyrillic only by choice; no health terms</td>
+</tr>
+</tbody></table>
+<h2>6. Telegram and other channels</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Norm and implication</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reach</td>
+<td>76% of the internet audience (about 25 million users), about 124,000 Uzbek channels: primary channel for donors and staff (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753809">NTF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688370">ONB-06</a>)</td>
+</tr>
+<tr>
+<td>Bots</td>
+<td>A bot writes only after the user presses Start; deep links join web, posters and request codes (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623074">BOT-01</a>); a shared Telegram contact may differ from the registered number (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688210">ACC-02</a>)</td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td>Login Widget on the web; the mini app signs users in from Telegram launch data (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623122">BOT-04</a>) [U7]</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Official regional channels post approved requests and schedules, then edit or delete them when requests close (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753905">NTF-06</a>)</td>
+</tr>
+<tr>
+<td>Impersonation</td>
+<td>Expect look-alike bots and channels: official-handle footer on every message, takedowns (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197188">TRS-03</a>)</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>YouTube has the widest reach, Instagram 11.7-14.1 million users, TikTok is blocked; share cards fit Telegram and Instagram stories (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721249">GRW-08</a>)</td>
+</tr>
+</tbody></table>
+<h2>7. Maps and addresses</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Providers</td>
+<td>Of Uzbek sites with maps, 65.3% use Google, 33.9% Yandex, 2.1% OpenStreetMap; Yandex navigates Tashkent, Andijon and Namangan in detail; 2GIS maps Tashkent in 3D and lists stations. One provider at launch (OD-11), fallback at V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753825">SHD-02</a>)</td>
+</tr>
+<tr>
+<td>Independence</td>
+<td>Store coordinates and address text, not provider IDs; offer &quot;open in Yandex, Google or 2GIS&quot; links</td>
+</tr>
+<tr>
+<td>Hierarchy</td>
+<td>Viloyat (or the Republic, or Tashkent city), tuman or shahar, mahalla, street (koʻcha), house (uy), flat (xonadon)</td>
+</tr>
+<tr>
+<td>Donor address</td>
+<td>Region and district required, mahalla optional, no street or postal code (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622914">SHD-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66447">RSP-06</a>); a missing location falls back to the district centroid</td>
+</tr>
+<tr>
+<td>Venue address</td>
+<td>Full address in both scripts plus a landmark (moʻljal), which locals use for directions; Tashkent often numbers quarters (kvartal, massiv) [U8]</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>Districts get created and renamed: geography carries effective dates and records keep the code valid at capture</td>
+</tr>
+</tbody></table>
+<h2>8. Language, script and names</h2>
+<table>
+<thead>
+<tr>
+<th>Locale</th>
+<th>Audience</th>
+<th>Launch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uz-Latn, default</td>
+<td>Official script since 1993</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>uz-Cyrl</td>
+<td>Still used by much of the population, media and web</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>ru</td>
+<td>Russian speakers; state sites also publish in Russian</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>en</td>
+<td>Centre and admin portals, later donors</td>
+<td>MVP staff, V1 donors</td>
+</tr>
+<tr>
+<td>kaa, Karakalpak (Latin and Cyrillic)</td>
+<td>Co-official in Karakalpakstan; extra Latin letters such as á, ó, ú, ı, ń, ǵ [U9]</td>
+<td>V1 (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753873">LOC-04</a>)</td>
+</tr>
+</tbody></table>
+<p>Script is a per-user choice, never inferred from region; Telegram language &quot;uz&quot; maps to uz-Latn. The Senate approved a revised Latin alphabet without digraphs in September 2026 and old spellings stay valid [U9], so accept both (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688178">LOC-01</a>). Store oʻ and gʻ with U+02BB, the tutuq belgisi with U+02BC, and match straight, curly and backtick apostrophes alike in search.</p>
+<p>Transliteration pitfalls (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753841">LOC-02</a>) [U9]:</p>
+<table>
+<thead>
+<tr>
+<th>Cyrillic</th>
+<th>Latin</th>
+<th>Pitfall</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ш, ч</td>
+<td>sh, ch</td>
+<td>Reverse is ambiguous: s plus h is written sʼh (Исҳоқ, Isʼhoq)</td>
+</tr>
+<tr>
+<td>ў, ғ</td>
+<td>oʻ, gʻ</td>
+<td>Apostrophe glyphs vary; Russian spellings turn ў into у (Ўткир, Уткир)</td>
+</tr>
+<tr>
+<td>х, ҳ</td>
+<td>x, h</td>
+<td>Two letters; Russian romanisation gives kh (Xorazm, Khorezm)</td>
+</tr>
+<tr>
+<td>е, э</td>
+<td>ye or e, e</td>
+<td>е is ye at word start and after vowels (ер, yer)</td>
+</tr>
+<tr>
+<td>ц</td>
+<td>s or ts</td>
+<td>Russian loanwords (цирк, sirk)</td>
+</tr>
+<tr>
+<td>ъ</td>
+<td>ʼ</td>
+<td>маълумот, maʼlumot</td>
+</tr>
+</tbody></table>
+<p>Russian spellings also shift vowels in Uzbek names (Тошкент and Ташкент, Шоҳруҳ and Шахрух) and document Latin may drop apostrophes [U10]: transliteration aids search; PINFL decides identity.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Pattern</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Order</td>
+<td>Familiya, Ism, Otasining ismi (surname, given name, patronymic)</td>
+<td>Documents and certificates; messages use the given name</td>
+</tr>
+<tr>
+<td>Surname</td>
+<td>-ov or -ova, -ev or -eva (Karimov, Karimova)</td>
+<td>Form follows sex, so relatives differ; keep previous surnames for certificate matching (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754225">DNR-08</a>)</td>
+</tr>
+<tr>
+<td>Patronymic</td>
+<td>Russian style (Karimovich, Karimovna) or Uzbek style (Karim oʻgʻli, son of Karim; Karim qizi, daughter of Karim) [U10]</td>
+<td>Optional free text, never parsed; may be absent</td>
+</tr>
+</tbody></table>
+<h2>9. Date, time and numbers</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Time zone</td>
+<td>Asia/Tashkent, UTC+5, no daylight saving; deadlines, quiet hours, &quot;today&quot; and midnight expiries use it</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>DD.MM.YYYY everywhere; long forms &quot;13-oktabr, 2026-yil&quot; and &quot;13 октября 2026 г.&quot; [U11]</td>
+</tr>
+<tr>
+<td>Time and week</td>
+<td>24-hour clock; weeks start on Monday</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>Space between thousands, decimal comma: 1 360 000; 12,5 [U11]</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>Soʻm (UZS) in whole amounts: soʻm, сўм (uz-Cyrl), сум (ru) [U11]</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>From birth date in local time; registration opens on the 18th birthday</td>
+</tr>
+</tbody></table>
+<h2>10. Public holidays and donor days</h2>
+<p>Labor Code Art. 208 lists the holidays; the government also shifts working days around them yearly [U12], so <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197156">CFG-03</a> keeps a yearly calendar.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Day</th>
+<th>Platform effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Jan</td>
+<td>Yangi yil (New Year)</td>
+<td>Holiday, low-supply window (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>)</td>
+</tr>
+<tr>
+<td>8 Mar</td>
+<td>Xalqaro xotin-qizlar kuni (Women&#39;s Day)</td>
+<td>Holiday</td>
+</tr>
+<tr>
+<td>21 Mar</td>
+<td>Navroʻz</td>
+<td>Holiday, low-supply window</td>
+</tr>
+<tr>
+<td>9 May</td>
+<td>Xotira va qadrlash kuni (Remembrance)</td>
+<td>Holiday</td>
+</tr>
+<tr>
+<td>1 Sep</td>
+<td>Mustaqillik kuni (Independence)</td>
+<td>Holiday</td>
+</tr>
+<tr>
+<td>1 Oct</td>
+<td>Oʻqituvchi va murabbiylar kuni (Teachers&#39; Day)</td>
+<td>Holiday</td>
+</tr>
+<tr>
+<td>8 Dec</td>
+<td>Konstitutsiya kuni (Constitution)</td>
+<td>Holiday</td>
+</tr>
+<tr>
+<td>Movable</td>
+<td>Ramazon hayiti, about 10 Mar 2027; Qurbon hayiti, about 16 May 2027 [U12]</td>
+<td>Holidays announced yearly</td>
+</tr>
+<tr>
+<td>Movable</td>
+<td>Ramazon, about 8 Feb to 9 Mar 2027 [U12]</td>
+<td>Evening sessions, fasting guidance (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754065">SCH-01</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623042">APT-04</a>)</td>
+</tr>
+<tr>
+<td>14 Jun</td>
+<td>World Blood Donor Day</td>
+<td>Faxriy ceremony, honour lists (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721345">GMA-04</a>)</td>
+</tr>
+<tr>
+<td>Second week monthly</td>
+<td>Qon donorligi haftaligi (Donor Week, PP-348)</td>
+<td>Campaign rhythm (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66783">CNT-03</a>)</td>
+</tr>
+<tr>
+<td>February</td>
+<td>&quot;Biz donormiz!&quot; (Yuksalish; 19-25 Feb 2025, all regions, walk-in)</td>
+<td>Event template (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/622946">SHD-07</a>)</td>
+</tr>
+<tr>
+<td>Recurring</td>
+<td>Monthly &quot;Together we save lives&quot; campaign; workplace, military and police donor days (PP-19); &quot;Mehr ulash&quot; (Ministry of Justice, yearly; 1 Nov in 2024)</td>
+<td>Campaign calendar, events (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754161">DRV-01</a>)</td>
+</tr>
+</tbody></table>
+<h2>11. Replacement donation today</h2>
+<table>
+<thead>
+<tr>
+<th>Today</th>
+<th>What Bedonor must respect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hospitals ask families to bring donors (qarindosh donorlar) before surgery and in oncology and transplant care; relatives gave 85% of donations a decade ago, 50-70% now [U13]</td>
+<td>A first-class case (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819265">SHD-06</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688386">MOD-06</a>)</td>
+</tr>
+<tr>
+<td>The relative donates at a station or hospital department, gets a certificate, and the hospital marks the patient&#39;s quota replenished [U13]</td>
+<td>The centre confirms, credits and certifies each donation; the hospital is told by phone or printout at launch (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819425">MOD-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/196900">PUB-10</a>)</td>
+</tr>
+<tr>
+<td>Blood need not match the patient and joins general supply; transfusion follows clinical need [U13]</td>
+<td>Any group by default; requests say treatment never waits for donors (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753937">REQ-04</a>)</td>
+</tr>
+<tr>
+<td>Hospitals state a quota</td>
+<td>Units stored, donors needed shown (OD-08)</td>
+</tr>
+<tr>
+<td>Relatives elsewhere donate locally</td>
+<td>Cross-centre crediting with hospital consent (OD-01)</td>
+</tr>
+<tr>
+<td>Families sometimes pay strangers; stations once paid about 25-30 USD [U13]</td>
+<td>No money between users, scam warnings, repeat &quot;unknown relation&quot; donors flagged (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819297">SAF-01</a>)</td>
+</tr>
+<tr>
+<td>Replacement donors are screened normally</td>
+<td>Same rules; families hear only &quot;could not donate today&quot;</td>
+</tr>
+<tr>
+<td>Policy favours voluntary donors; regular donors&#39; families get free blood</td>
+<td>Count as free donations (OD-02); pitch regular donation as family cover (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754081">GAM-07</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721169">REQ-08</a>)</td>
+</tr>
+</tbody></table>
+<h2>12. Existing services and groups</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Today</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>qonber.uz (RBTC)</td>
+<td>Email-based form and registration without PINFL, consent or OTP; stock dates from July 2025 to October 2026</td>
+<td>Link to it; Bedonor adds freshness (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754145">STK-01</a>)</td>
+</tr>
+<tr>
+<td>Telegram and Facebook groups</td>
+<td>Families post &quot;qon kerak&quot; (blood needed); hospital channels relay them; stations announce mobile teams [U14]</td>
+<td>Intake of outside posts (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/754305">TRS-05</a>); official channels (§6)</td>
+</tr>
+<tr>
+<td>Donortop.uz</td>
+<td>Volunteer matching, stopped</td>
+<td>No live competitor</td>
+</tr>
+<tr>
+<td>2GIS, Golden Pages, Top.uz</td>
+<td>List stations</td>
+<td>Keep listings consistent (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623282">CTR-01</a>)</td>
+</tr>
+<tr>
+<td>my.soliq.uz, dhp.uz</td>
+<td>PINFL lookup by document and birth date; PINFL-keyed health platform</td>
+<td>Help text (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721025">ACC-03</a>); later cross-check (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/623266">DEF-09</a>)</td>
+</tr>
+<tr>
+<td>&quot;Qon xizmati&quot; (PP-348, due 2023)</td>
+<td>No launched system found [U14]</td>
+<td>Coexist, do not duplicate</td>
+</tr>
+<tr>
+<td>Blood-products accounting (PP-19)</td>
+<td>Due 01.03.2027</td>
+<td>Consume or integrate (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688242">HOS-05</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/197092">RPT-04</a>)</td>
+</tr>
+</tbody></table>
+<h2>13. Cultural notes</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Note</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Family</td>
+<td>Families mobilise relatives and friends and post requests; elders often lack smartphones [U15]</td>
+<td>Relationship and legal basis (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721041">PRV-05</a>); proxy profiles (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557592">DPR-09</a>); family link (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557576">REQ-05</a>); compassionate closure (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/753857">SHD-04</a>)</td>
+</tr>
+<tr>
+<td>Mahalla</td>
+<td>About 3,000 residents each; not an administrative tier but the main mobilisation channel (PP-348)</td>
+<td>Optional on profiles; mahalla teams and tops with minimum sizes (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66511">GRW-02</a>, <a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819377">GAM-05</a>)</td>
+</tr>
+<tr>
+<td>Gender</td>
+<td>Social media identities are 68% male; women have longer intervals and lower Hb thresholds; some prefer contact through family or female staff [U15]</td>
+<td>Alias by default (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/66431">DPR-08</a>); safe message bodies, quiet hours (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/786497">SHD-08</a>); optional gender-adjusted tiers (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721217">GAM-02</a>)</td>
+</tr>
+<tr>
+<td>Ramadan</td>
+<td>Many donors fast from dawn to sunset; supply drops [U15]</td>
+<td>Evening sessions, fasting question (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/557543">RUL-05</a>), Ramadan challenges (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/819409">GAM-09</a>); never rule whether donating breaks the fast</td>
+</tr>
+<tr>
+<td>Paid donation</td>
+<td>Paid plasma is legal and pays up to about 400,000 soʻm; informal paid replacement persists; many feel donating &quot;takes something away&quot;</td>
+<td>Paid chip, excluded from tops and Faxriy counts (OD-03); myths in the knowledge base (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/688274">PUB-02</a>); no cash rewards</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Campaigns use officials, athletes, celebrities and religious leaders (PP-348)</td>
+<td>Official, non-emotive voice (<a href="https://sardorkhuja.atlassian.net/wiki/spaces/~62e957511323922c61e1ad94/pages/721009">NTF-03</a>)</td>
+</tr>
+</tbody></table>
+<h2>14. Unverified facts</h2>
+<ol>
+<li>[U1] PINFL digit layout and 7-3-1 check digit (one example tested). Owner: State Personalization Center.</li>
+<li>[U2] Meal allowance of about 40,800 soʻm (computed).</li>
+<li>[U3] The 2 republican stations, the Unified Donor Centre (the inventory&#39;s National Donor Centre), qonber.uz&#39;s 14 points. Owner: RBTC.</li>
+<li>[U4] Seven station cities; Uzbek Cyrillic region spellings; SOATO as the district code source.</li>
+<li>[U5] Operator code completeness; number reissue; shared phones.</li>
+<li>[U6] Sender-name registration and template approval.</li>
+<li>[U7] Login Widget and share-contact as usual local sign-in.</li>
+<li>[U8] Landmark and quarter-based addressing.</li>
+<li>[U9] 2026 alphabet letters and dates; Karakalpak letters; transliteration rules.</li>
+<li>[U10] Patronymic styles; apostrophes dropped in document Latin.</li>
+<li>[U11] Long date and number formats (check CLDR).</li>
+<li>[U12] 2027 Islamic dates (arithmetic estimate); yearly shifted working days.</li>
+<li>[U13] Replacement shares (85%, 70%, about 50% by source), quota and group mechanics, paid-donor market. Owner: RBTC.</li>
+<li>[U14] Hospital channels relaying requests; &quot;Qon xizmati&quot; status.</li>
+<li>[U15] Family, elder and gender contact preferences; Ramadan supply drop; religious views on donating while fasting.</li>
+</ol>
