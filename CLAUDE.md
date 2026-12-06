@@ -55,7 +55,9 @@ Each app is its own private GitHub repo, added to this repo as a git submodule t
 | `backend/` | `bedonor-backend` | `backend/CLAUDE.md`: NestJS + Prisma, DDD + Clean Architecture, all backend commands and conventions |
 | `dev-center/` | `bedonor-dev-center` | `dev-center/CLAUDE.md`: the progress, grill and implementation console |
 | `web/` | `bedonor-web` | Donor and recipient portal UI; placeholder until the frontend stack is decided (ENG-03, BEDONOR-40) |
-| `admin-web/` | `bedonor-admin-web` | Admin portal UI; placeholder until ENG-03 |
+| `admin-web/` | `bedonor-admin-web` | Admin portal UI; React + Vite + MUI per ADR-003 |
+
+ADR-003 (`docs/architecture/adr-003-frontend-stack-and-app-split.md`) fixes the frontend stack (React + Vite SPA, MUI, no shared code) and adds two more apps, `centre-web/` (`bedonor-centre-web`, Blood Center Portal) and `mini-app/` (`bedonor-mini-app`, Telegram mini app). Their repos and submodules are not created yet.
 
 Run the console with `cd dev-center && npm run dev` (127.0.0.1:3100). It finds this checkout through `BEDONOR_ROOT` (default: the parent of `dev-center/`).
 
