@@ -1,0 +1,16 @@
+[submodule "backend"]
+	path = backend
+	url = https://github.com/Khuzha/bedonor-backend.git
+	branch = main
+[submodule "web"]
+	path = web
+	url = https://github.com/Khuzha/bedonor-web.git
+	branch = main
+[submodule "admin-web"]
+	path = admin-web
+	url = https://github.com/Khuzha/bedonor-admin-web.git
+	branch = main
+[submodule "dev-center"]
+	path = dev-center
+	url = https://github.com/Khuzha/bedonor-dev-center.git
+	branch = main
